@@ -1,6 +1,9 @@
 node_modules
+.next
+.vercel
 dist
 dist-ssr
+out
 *.local
 .env
 .env.*
