@@ -34,14 +34,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMenu }) => {
       <button
         type="button"
         onClick={handleMenuClick}
-        className="flex items-center gap-3 sm:gap-4 group cursor-pointer focus:outline-none"
+        className="flex items-center gap-3 sm:gap-3.5 group cursor-pointer focus:outline-none select-none"
         aria-label="Open navigation menu"
       >
         <span className="font-['Inter:Medium'] font-medium text-[16px] leading-[24px] text-[#163300] select-none group-hover:text-black transition-colors">
           Menu
         </span>
-        <div className="bg-white rounded-full size-[48px] sm:size-[56px] lg:size-[64px] flex items-center justify-center shadow-sm group-hover:shadow group-hover:scale-105 active:scale-95 transition-all duration-200">
-          <div className="size-[16px] relative">
+        <div className="bg-white rounded-full size-[38px] sm:size-[42px] lg:size-[44px] flex items-center justify-center shadow-xs group-hover:shadow group-hover:scale-105 active:scale-95 transition-all duration-200 border border-black/[0.04]">
+          <div className="size-[14px] sm:size-[15px] relative">
             <img
               src="/assets/396fe.svg"
               alt=""
