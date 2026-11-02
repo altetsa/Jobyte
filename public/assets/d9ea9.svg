@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Emoji" filter="url(#filter0_d_0_683)">
+<rect x="10" y="10" width="50" height="50" rx="12" fill="#0077FF"/>
+<rect x="11.5" y="11.5" width="47" height="47" rx="10.5" stroke="white" stroke-width="3"/>
+<mask id="stroke0_0_683" fill="white">
+<path d="M36.0327 42.5C28.1318 42.5 23.6253 36.8694 23.4375 27.5L27.3952 27.5C27.5252 34.3769 30.4428 37.2898 32.7539 37.8904L32.7539 27.5L36.4806 27.5L36.4806 33.4309C38.7627 33.1756 41.1601 30.473 41.969 27.5L45.6957 27.5C45.0746 31.1637 42.4747 33.8663 40.6258 34.9774C42.4747 35.8783 45.4359 38.2357 46.5625 42.5L42.4603 42.5C41.5792 39.6471 39.3838 37.4399 36.4806 37.1396L36.4806 42.5L36.0327 42.5Z"/>
+</mask>
+<path id="Vector" d="M36.0327 42.5C28.1318 42.5 23.6253 36.8694 23.4375 27.5L27.3952 27.5C27.5252 34.3769 30.4428 37.2898 32.7539 37.8904L32.7539 27.5L36.4806 27.5L36.4806 33.4309C38.7627 33.1756 41.1601 30.473 41.969 27.5L45.6957 27.5C45.0746 31.1637 42.4747 33.8663 40.6258 34.9774C42.4747 35.8783 45.4359 38.2357 46.5625 42.5L42.4603 42.5C41.5792 39.6471 39.3838 37.4399 36.4806 37.1396L36.4806 42.5L36.0327 42.5Z" stroke-width="7.33697" stroke="white" mask="url(#stroke0_0_683)"/>
+</g>
+<defs>
+<filter id="filter0_d_0_683" x="0" y="0" width="80" height="80" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="5" dy="5"/>
+<feGaussianBlur stdDeviation="7.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_683"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_683" result="shape"/>
+</filter>
+</defs>
+</svg>
