@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json.schemastore.org/skills.json",
+  "name": "Jobyte Skills Collection",
+  "version": "1.0.0",
+  "paths": [
+    "./.kilo/skills/frontend-development",
+    "./.kilo/skills/web-design-ui-ux",
+    "./.kilo/skills/web-animation-interactive",
+    "./.kilo/skills/antilop-system"
+  ]
+}
