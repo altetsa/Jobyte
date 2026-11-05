@@ -1,0 +1,7 @@
+{
+  "name": "Jobyte",
+  "description": "Платформа для карьеры в IT: закрытые вакансии, опытные менторы и решения для HR.",
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

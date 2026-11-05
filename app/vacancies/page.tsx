@@ -1,0 +1,981 @@
+"use client"
+
+import React, { useState, useMemo } from "react"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
+import {
+  VACANCIES_DATA,
+  Vacancy,
+  FILTER_PROFESSIONS,
+  FILTER_GRADES,
+  FILTER_LOCATIONS,
+  FILTER_FORMATS,
+  FILTER_SALARY_RANGES,
+  FILTER_CURRENCIES,
+  FILTER_EMPLOYMENT_TYPES,
+  FILTER_CONTRACT_TYPES,
+  FILTER_PERKS,
+  FILTER_STACKS,
+  FILTER_CONTACTS,
+} from "./data"
+import { VacancyModal } from "./VacancyModal"
+import { DirectApplyModal } from "./DirectApplyModal"
+import { Header } from "../components/Header"
+import { NavigationModal } from "../components/NavigationModal"
+import { AstryxSortDropdown, SortOption } from "../components/AstryxSortDropdown"
+import { useCardWidth } from "../components/useCardWidth"
+import { CompanyLogo } from "../components/CompanyLogo"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { Input } from "@/components/ui/input"
+import {
+  Search,
+  MapPin,
+  Briefcase,
+  ArrowUpRight,
+  ShieldCheck,
+  RotateCcw,
+  SlidersHorizontal,
+  X,
+  Send,
+  Building2,
+  Sparkles,
+  Clock,
+  Eye,
+  Code2,
+} from "lucide-react"
+
+/**
+ * FilterTagPill Component
+ * High-contrast pill tag:
+ * - Inactive: Clean white background, crisp dark green text and tinted bold counter badge.
+ * - Active: Deep forest green background, white text and bright lime counter badge.
+ */
+function FilterTagPill({
+  label,
+  count,
+  isActive,
+  onClick,
+}: {
+  label: string
+  count: number
+  isActive: boolean
+  onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer select-none ${
+        isActive
+          ? "bg-[#163300] text-white border-[#163300] font-semibold shadow-xs"
+          : "bg-white text-[#163300] border-black/[0.12] hover:border-[#163300]/50 hover:bg-[#f6f8f6] shadow-2xs"
+      }`}
+    >
+      <span>{label}</span>
+      <span
+        className={`text-[11px] px-1.5 py-0.5 rounded-md font-bold transition-colors ${
+          isActive
+            ? "bg-[#9fe870] text-[#163300]"
+            : "bg-[#163300]/[0.08] text-[#163300]"
+        }`}
+      >
+        {count}
+      </span>
+    </button>
+  )
+}
+
+const VACANCY_SORT_OPTIONS: SortOption<"relevance" | "salary_desc" | "salary_asc" | "newest">[] = [
+  { value: "relevance", label: "По релевантности" },
+  { value: "salary_desc", label: "По зарплате (выше)" },
+  { value: "salary_asc", label: "По зарплате (ниже)" },
+  { value: "newest", label: "Сначала новые" },
+]
+
+/**
+ * Formats salary compactly for cards so it doesn't wrap or collide with the date:
+ * - "380 000 — 540 000 ₽" -> "380–540 тыс. ₽"
+ * - "от 240 000 ₽" -> "от 240 тыс. ₽"
+ * - "от 350 000 ₽ + квартальный бонус" -> "от 350 тыс. ₽"
+ * - "4 200 — 5 500 $" -> "4.2k–5.5k $"
+ */
+function formatCardSalary(raw?: string): string {
+  if (!raw) return "от 90 тыс. ₽"
+  let s = raw.split("+")[0].trim()
+
+  if (s.includes("₽")) {
+    s = s.replace(/(\d+)\s*000\s*[—–-]\s*(\d+)\s*000\s*₽/, "$1–$2 тыс. ₽")
+    s = s.replace(/от\s*(\d+)\s*000\s*₽/, "от $1 тыс. ₽")
+    s = s.replace(/до\s*(\d+)\s*000\s*₽/, "до $1 тыс. ₽")
+    s = s.replace(/(\d+)\s*000\s*₽/, "$1 тыс. ₽")
+  } else if (s.includes("$")) {
+    s = s.replace(/(\d+)\s*(\d{3})\s*[—–-]\s*(\d+)\s*(\d{3})\s*\$/, (m, a1, a2, b1, b2) => {
+      const v1 = a2 === "000" ? a1 : (parseInt(a1 + a2) / 1000).toFixed(1).replace(".0", "")
+      const v2 = b2 === "000" ? b1 : (parseInt(b1 + b2) / 1000).toFixed(1).replace(".0", "")
+      return `${v1}k–${v2}k $`
+    })
+    s = s.replace(/от\s*(\d+)\s*(\d{3})\s*\$/, (m, a1, a2) => {
+      const v1 = a2 === "000" ? a1 : (parseInt(a1 + a2) / 1000).toFixed(1).replace(".0", "")
+      return `от ${v1}k $`
+    })
+  } else if (s.includes("€")) {
+    s = s.replace(/(\d+)\s*(\d{3})\s*[—–-]\s*(\d+)\s*(\d{3})\s*€/, (m, a1, a2, b1, b2) => {
+      const v1 = a2 === "000" ? a1 : (parseInt(a1 + a2) / 1000).toFixed(1).replace(".0", "")
+      const v2 = b2 === "000" ? b1 : (parseInt(b1 + b2) / 1000).toFixed(1).replace(".0", "")
+      return `${v1}k–${v2}k €`
+    })
+  } else if (s.includes("USDT")) {
+    s = s.replace(/(\d+)\s*(\d{3})\s*[—–-]\s*(\d+)\s*(\d{3})\s*USDT/, (m, a1, a2, b1, b2) => {
+      const v1 = a2 === "000" ? a1 : (parseInt(a1 + a2) / 1000).toFixed(1).replace(".0", "")
+      const v2 = b2 === "000" ? b1 : (parseInt(b1 + b2) / 1000).toFixed(1).replace(".0", "")
+      return `${v1}k–${v2}k USDT`
+    })
+  }
+  return s
+}
+
+function cleanPublishedAt(dateStr?: string): string {
+  if (!dateStr) return "Вчера"
+  return dateStr.replace(/^опубликовано:?\s*/i, "").trim() || "Вчера"
+}
+
+/**
+ * Vacancies Page
+ * - Top Row: Search bar + Counter & Sorting combined in ONE horizontal line
+ * - Left Sidebar (Filters) and Right Grid (Vacancies) start at the exact same vertical height
+ * - Container max-w-[1720px] 2xl:max-w-[1840px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16
+ */
+export default function VacanciesPage() {
+  const router = useRouter()
+  const { cardRef, gridRef, cardWidthStyle } = useCardWidth()
+
+  // Search & Sorting
+  const [searchQuery, setSearchQuery] = useState("")
+  const [sortBy, setSortBy] = useState<"relevance" | "salary_desc" | "salary_asc" | "newest">("relevance")
+  const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false)
+
+  // 11 Multi-Select Filter States
+  const [selectedProfessions, setSelectedProfessions] = useState<string[]>([])
+  const [selectedGrades, setSelectedGrades] = useState<string[]>([])
+  const [selectedLocations, setSelectedLocations] = useState<string[]>([])
+  const [selectedFormats, setSelectedFormats] = useState<string[]>([])
+  const [selectedSalaries, setSelectedSalaries] = useState<string[]>([])
+  const [selectedCurrencies, setSelectedCurrencies] = useState<string[]>([])
+  const [selectedEmployment, setSelectedEmployment] = useState<string[]>([])
+  const [selectedContracts, setSelectedContracts] = useState<string[]>([])
+  const [selectedPerks, setSelectedPerks] = useState<string[]>([])
+  const [selectedStacks, setSelectedStacks] = useState<string[]>([])
+  const [selectedContacts, setSelectedContacts] = useState<string[]>([])
+
+  // Modals for Detail (Screen 2) & Direct Apply (Screen 3)
+  const [detailVacancy, setDetailVacancy] = useState<Vacancy | null>(null)
+  const [applyVacancy, setApplyVacancy] = useState<Vacancy | null>(null)
+  const [isNavOpen, setIsNavOpen] = useState(false)
+
+  // Generic toggle helper
+  const toggleItem = (
+    current: string[],
+    setter: React.Dispatch<React.SetStateAction<string[]>>,
+    value: string
+  ) => {
+    setter((prev) =>
+      prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]
+    )
+  }
+
+  // Active filter count calculation
+  const totalActiveFilters =
+    selectedProfessions.length +
+    selectedGrades.length +
+    selectedLocations.length +
+    selectedFormats.length +
+    selectedSalaries.length +
+    selectedCurrencies.length +
+    selectedEmployment.length +
+    selectedContracts.length +
+    selectedPerks.length +
+    selectedStacks.length +
+    selectedContacts.length +
+    (searchQuery.trim() ? 1 : 0)
+
+  // Clear all filters handler
+  const handleResetAllFilters = () => {
+    setSearchQuery("")
+    setSelectedProfessions([])
+    setSelectedGrades([])
+    setSelectedLocations([])
+    setSelectedFormats([])
+    setSelectedSalaries([])
+    setSelectedCurrencies([])
+    setSelectedEmployment([])
+    setSelectedContracts([])
+    setSelectedPerks([])
+    setSelectedStacks([])
+    setSelectedContacts([])
+  }
+
+  // Dynamic Counters for each tag
+  const getCountProfession = (p: string) =>
+    VACANCIES_DATA.filter((v) => v.profession === p).length
+
+  const getCountGrade = (g: string) =>
+    VACANCIES_DATA.filter((v) => v.grade.toLowerCase().includes(g.toLowerCase())).length
+
+  const getCountLocation = (loc: string) =>
+    VACANCIES_DATA.filter(
+      (v) =>
+        loc.includes(v.country) ||
+        v.location.includes(loc) ||
+        (loc.includes("Весь мир") && v.country.includes("Весь мир"))
+    ).length
+
+  const getCountFormat = (fmt: string) =>
+    VACANCIES_DATA.filter((v) => v.workType === fmt).length
+
+  const getCountSalary = (s: string) =>
+    VACANCIES_DATA.filter((v) => v.salaryRange === s).length
+
+  const getCountCurrency = (c: string) =>
+    c === "Не имеет значения"
+      ? VACANCIES_DATA.length
+      : VACANCIES_DATA.filter((v) => v.currency === c).length
+
+  const getCountEmployment = (e: string) =>
+    VACANCIES_DATA.filter((v) => v.employmentType === e).length
+
+  const getCountContract = (ct: string) =>
+    VACANCIES_DATA.filter((v) => v.contractType === ct).length
+
+  const getCountPerk = (pk: string) =>
+    VACANCIES_DATA.filter((v) => v.perks?.includes(pk)).length
+
+  const getCountStack = (st: string) =>
+    VACANCIES_DATA.filter(
+      (v) =>
+        v.stack?.includes(st) ||
+        v.tags.some((t) => t.toLowerCase().includes(st.toLowerCase()))
+    ).length
+
+  const getCountContact = (ct: string) =>
+    VACANCIES_DATA.filter((v) => v.contactTypes?.includes(ct as any)).length
+
+  // Filtered Vacancies
+  const filteredVacancies = useMemo(() => {
+    return VACANCIES_DATA.filter((v) => {
+      // Search query
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase().trim()
+        const inTitle = v.title.toLowerCase().includes(q)
+        const inCompany = v.company.toLowerCase().includes(q)
+        const inLocation = v.location.toLowerCase().includes(q)
+        const inTags = v.tags.some((t) => t.toLowerCase().includes(q))
+        const inStack = v.stack?.some((s) => s.toLowerCase().includes(q))
+        const inDesc = v.description.toLowerCase().includes(q)
+        if (!inTitle && !inCompany && !inLocation && !inTags && !inStack && !inDesc) {
+          return false
+        }
+      }
+
+      // 1. Profession
+      if (
+        selectedProfessions.length > 0 &&
+        !selectedProfessions.includes(v.profession)
+      ) {
+        return false
+      }
+
+      // 2. Grade
+      if (
+        selectedGrades.length > 0 &&
+        !selectedGrades.some((g) => v.grade.toLowerCase().includes(g.toLowerCase()))
+      ) {
+        return false
+      }
+
+      // 3. Location
+      if (selectedLocations.length > 0) {
+        const match = selectedLocations.some(
+          (loc) =>
+            loc.includes(v.country) ||
+            v.location.includes(loc) ||
+            (loc.includes("Весь мир") && v.country.includes("Весь мир"))
+        )
+        if (!match) return false
+      }
+
+      // 4. Format
+      if (
+        selectedFormats.length > 0 &&
+        !selectedFormats.includes(v.workType)
+      ) {
+        return false
+      }
+
+      // 5. Salary range
+      if (
+        selectedSalaries.length > 0 &&
+        !selectedSalaries.includes(v.salaryRange)
+      ) {
+        return false
+      }
+
+      // 6. Currency
+      if (
+        selectedCurrencies.length > 0 &&
+        !selectedCurrencies.includes("Не имеет значения") &&
+        !selectedCurrencies.includes(v.currency)
+      ) {
+        return false
+      }
+
+      // 7. Employment type
+      if (
+        selectedEmployment.length > 0 &&
+        !selectedEmployment.includes(v.employmentType)
+      ) {
+        return false
+      }
+
+      // 8. Contract type
+      if (
+        selectedContracts.length > 0 &&
+        !selectedContracts.includes(v.contractType)
+      ) {
+        return false
+      }
+
+      // 9. Perks
+      if (
+        selectedPerks.length > 0 &&
+        !selectedPerks.some((p) => v.perks?.includes(p))
+      ) {
+        return false
+      }
+
+      // 10. Stack
+      if (selectedStacks.length > 0) {
+        const match = selectedStacks.some(
+          (st) =>
+            v.stack?.includes(st) ||
+            v.tags.some((t) => t.toLowerCase().includes(st.toLowerCase()))
+        )
+        if (!match) return false
+      }
+
+      // 11. Contact types
+      if (
+        selectedContacts.length > 0 &&
+        !selectedContacts.some((c) => v.contactTypes?.includes(c as any))
+      ) {
+        return false
+      }
+
+      return true
+    }).sort((a, b) => {
+      if (sortBy === "salary_desc") {
+        return b.salaryNumber - a.salaryNumber
+      }
+      if (sortBy === "salary_asc") {
+        return a.salaryNumber - b.salaryNumber
+      }
+      return 0
+    })
+  }, [
+    searchQuery,
+    selectedProfessions,
+    selectedGrades,
+    selectedLocations,
+    selectedFormats,
+    selectedSalaries,
+    selectedCurrencies,
+    selectedEmployment,
+    selectedContracts,
+    selectedPerks,
+    selectedStacks,
+    selectedContacts,
+    sortBy,
+  ])
+
+  // Reusable Sidebar Content
+  const renderSidebarFilters = () => (
+    <>
+      {/* 1. Моя профессия */}
+      <div className="flex flex-col gap-2">
+        <label className="text-xs font-semibold text-[#868685]">
+          Моя профессия
+        </label>
+        <div className="flex flex-wrap gap-1.5">
+          {FILTER_PROFESSIONS.map((prof) => (
+            <FilterTagPill
+              key={prof}
+              label={prof}
+              count={getCountProfession(prof)}
+              isActive={selectedProfessions.includes(prof)}
+              onClick={() => toggleItem(selectedProfessions, setSelectedProfessions, prof)}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* 2. Мой уровень */}
+      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
+        <label className="text-xs font-semibold text-[#868685]">
+          Мой уровень
+        </label>
+        <div className="flex flex-wrap gap-1.5">
+          {FILTER_GRADES.map((grade) => (
+            <FilterTagPill
+              key={grade}
+              label={grade}
+              count={getCountGrade(grade)}
+              isActive={selectedGrades.includes(grade)}
+              onClick={() => toggleItem(selectedGrades, setSelectedGrades, grade)}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* 3. Локация */}
+      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
+        <label className="text-xs font-semibold text-[#868685]">
+          Локация
+        </label>
+        <div className="flex flex-wrap gap-1.5">
+          {FILTER_LOCATIONS.map((loc) => (
+            <FilterTagPill
+              key={loc}
+              label={loc}
+              count={getCountLocation(loc)}
+              isActive={selectedLocations.includes(loc)}
+              onClick={() => toggleItem(selectedLocations, setSelectedLocations, loc)}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* 4. Вид формата */}
+      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
+        <label className="text-xs font-semibold text-[#868685]">
+          Вид формата
+        </label>
+        <div className="flex flex-wrap gap-1.5">
+          {FILTER_FORMATS.map((fmt) => (
+            <FilterTagPill
+              key={fmt}
+              label={fmt}
+              count={getCountFormat(fmt)}
+              isActive={selectedFormats.includes(fmt)}
+              onClick={() => toggleItem(selectedFormats, setSelectedFormats, fmt)}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* 5. Уровень зарплаты */}
+      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
+        <label className="text-xs font-semibold text-[#868685]">
+          Уровень зарплаты
+        </label>
+        <div className="flex flex-wrap gap-1.5">
+          {FILTER_SALARY_RANGES.map((range) => (
+            <FilterTagPill
+              key={range}
+              label={range}
+              count={getCountSalary(range)}
+              isActive={selectedSalaries.includes(range)}
+              onClick={() => toggleItem(selectedSalaries, setSelectedSalaries, range)}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* 6. Валюта зарплаты */}
+      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
+        <label className="text-xs font-semibold text-[#868685]">
+          Валюта зарплаты
+        </label>
+        <div className="flex flex-wrap gap-1.5">
+          {FILTER_CURRENCIES.map((cur) => (
+            <FilterTagPill
+              key={cur}
+              label={cur}
+              count={getCountCurrency(cur)}
+              isActive={selectedCurrencies.includes(cur)}
+              onClick={() => toggleItem(selectedCurrencies, setSelectedCurrencies, cur)}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* 7. Тип занятости */}
+      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
+        <label className="text-xs font-semibold text-[#868685]">
+          Тип занятости
+        </label>
+        <div className="flex flex-wrap gap-1.5">
+          {FILTER_EMPLOYMENT_TYPES.map((emp) => (
+            <FilterTagPill
+              key={emp}
+              label={emp}
+              count={getCountEmployment(emp)}
+              isActive={selectedEmployment.includes(emp)}
+              onClick={() => toggleItem(selectedEmployment, setSelectedEmployment, emp)}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* 8. Оформление / договор */}
+      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
+        <label className="text-xs font-semibold text-[#868685]">
+          Оформление / договор
+        </label>
+        <div className="flex flex-wrap gap-1.5">
+          {FILTER_CONTRACT_TYPES.map((ct) => (
+            <FilterTagPill
+              key={ct}
+              label={ct}
+              count={getCountContract(ct)}
+              isActive={selectedContracts.includes(ct)}
+              onClick={() => toggleItem(selectedContracts, setSelectedContracts, ct)}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* 9. Условия и бонусы */}
+      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
+        <label className="text-xs font-semibold text-[#868685]">
+          Условия и бонусы
+        </label>
+        <div className="flex flex-wrap gap-1.5">
+          {FILTER_PERKS.map((pk) => (
+            <FilterTagPill
+              key={pk}
+              label={pk}
+              count={getCountPerk(pk)}
+              isActive={selectedPerks.includes(pk)}
+              onClick={() => toggleItem(selectedPerks, setSelectedPerks, pk)}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* 10. Популярный стек */}
+      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
+        <label className="text-xs font-semibold text-[#868685]">
+          Популярный стек
+        </label>
+        <div className="flex flex-wrap gap-1.5">
+          {FILTER_STACKS.map((st) => (
+            <FilterTagPill
+              key={st}
+              label={st}
+              count={getCountStack(st)}
+              isActive={selectedStacks.includes(st)}
+              onClick={() => toggleItem(selectedStacks, setSelectedStacks, st)}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* 11. Вид контакта */}
+      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
+        <label className="text-xs font-semibold text-[#868685]">
+          Вид контакта
+        </label>
+        <div className="flex flex-wrap gap-1.5">
+          {FILTER_CONTACTS.map((ct) => (
+            <FilterTagPill
+              key={ct}
+              label={ct}
+              count={getCountContact(ct)}
+              isActive={selectedContacts.includes(ct)}
+              onClick={() => toggleItem(selectedContacts, setSelectedContacts, ct)}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Safety badge */}
+      <div className="flex items-start gap-2 bg-[#f8f7f1] rounded-xl p-3 border border-black/[0.06] text-[11px] text-[#454745] leading-relaxed mt-2">
+        <ShieldCheck className="size-4 shrink-0 text-emerald-800 mt-0.5" />
+        <span>
+          Все вакансии проверены модераторами Jobyte и имеют прямое подтверждение от нанимающих команд.
+        </span>
+      </div>
+    </>
+  )
+
+  return (
+    <div className="min-h-screen w-full bg-[#f2f5f4] text-[#163300] relative overflow-x-hidden flex flex-col selection:bg-[#9fe870] selection:text-[#163300]">
+      {/* Background Texture */}
+      <div className="fixed inset-0 mix-blend-overlay opacity-60 pointer-events-none z-0">
+        <img
+          src="/assets/9ff3d.png"
+          alt=""
+          className="w-full h-full object-cover block"
+        />
+      </div>
+
+      {/* Main Wide Container */}
+      <div className="relative z-10 w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 pt-3 sm:pt-4 pb-20 flex flex-col gap-6 sm:gap-8">
+        {/* Header */}
+        <Header
+          activePage="vacancies"
+          onOpenMenu={() => setIsNavOpen(true)}
+        />
+
+        {/* ================= HERO SECTION (Strictly Meta Astryx / Figma Typography Standard) ================= */}
+        <section className="w-full flex flex-col items-center justify-center text-center pt-2 sm:pt-4 pb-2 gap-2.5 sm:gap-3.5 select-none">
+          {/* H1 Heading (Figma 117:3251) */}
+          <h1 className="font-['Inter:Semi_Bold'] font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-[48px] leading-[1.1] sm:leading-[1.15] text-[#163300] tracking-[-0.5px] flex items-center justify-center flex-wrap gap-2.5 sm:gap-3">
+            {/* Click / Hand Avatar Icon Badge (Figma 117:3253: 60x60 in #163300) */}
+            <span className="size-11 sm:size-13 md:size-[54px] lg:size-[60px] rounded-full overflow-hidden shrink-0 shadow-xs hover:scale-105 transition-transform flex items-center justify-center bg-[#163300]">
+              <img
+                src="/assets/vacancy-circle-badge.svg"
+                alt=""
+                className="size-full object-contain block"
+              />
+            </span>
+
+            <span>IT.</span>
+
+            {/* "Вакансии." with hand-drawn lime curve underline (Figma 132:3056 / 132:3057) */}
+            <span className="relative inline-block px-1">
+              <span>Вакансии.</span>
+              <img
+                src="/assets/vacancy-underline.svg"
+                alt=""
+                className="absolute -bottom-1.5 sm:-bottom-2.5 left-0 w-full h-auto pointer-events-none"
+              />
+            </span>
+
+            <span>Здесь.</span>
+          </h1>
+
+          {/* Subtitle */}
+          <p className="font-['Inter:Regular'] font-normal text-xs sm:text-sm md:text-base text-[#868685] max-w-2xl mx-auto leading-relaxed">
+            Поиск актуальных предложений от аккредитованных IT-компаний и технологических стартапов
+          </p>
+        </section>
+
+        {/* Top Row: Search input on left + Sort button on right matching card width */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 w-full">
+          {/* Search Input (flexible width) */}
+          <div className="relative flex-1 min-w-0">
+            <input
+              type="text"
+              placeholder="Поиск по вакансиям: должность, стек, компания (UI/UX, Go, Python, Ozon, Альфа...)"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full h-14 pl-12 pr-10 text-sm sm:text-base rounded-2xl bg-white border border-black/[0.08] shadow-xs focus:outline-none focus:border-[#163300] focus:ring-1 focus:ring-[#163300] placeholder:text-[#868685] text-[#163300] transition-all"
+            />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-[#163300]/60 pointer-events-none z-10" />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 size-7 rounded-full flex items-center justify-center text-[#868685] hover:text-[#163300] hover:bg-black/5 cursor-pointer transition-colors z-10"
+              >
+                <X className="size-4" />
+              </button>
+            )}
+          </div>
+
+          {/* Mobile Filter Button (visible only on mobile below lg) */}
+          <Button
+            variant="outline"
+            onClick={() => setIsMobileFilterOpen(true)}
+            className="lg:hidden h-14 px-5 rounded-2xl bg-white border border-black/[0.08] shadow-xs gap-2 text-sm font-semibold text-[#163300] shrink-0 hover:bg-[#FAF9F5]"
+          >
+            <SlidersHorizontal className="size-4" />
+            <span>Фильтры</span>
+            {totalActiveFilters > 0 && (
+              <span className="size-5 rounded-full bg-[#163300] text-white text-[11px] flex items-center justify-center font-bold">
+                {totalActiveFilters}
+              </span>
+            )}
+          </Button>
+
+          {/* Standalone Astryx Sort Dropdown: Exactly h-14, card width, aligned with the right-most card boundary */}
+          <AstryxSortDropdown
+            value={sortBy}
+            onChange={setSortBy}
+            options={VACANCY_SORT_OPTIONS}
+            label="Сортировка"
+            variant="search"
+            style={cardWidthStyle}
+            className="w-full sm:w-[260px] md:w-[280px] lg:w-[280px] xl:w-[290px] 2xl:w-[300px] shrink-0"
+          />
+        </div>
+
+        {/* ================= 2-COLUMN LAYOUT: STRICTLY FILTERS ON THE LEFT ================= */}
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start w-full">
+          {/* ================= LEFT SIDEBAR (Desktop) ================= */}
+          <aside className="hidden lg:flex w-[280px] xl:w-[300px] 2xl:w-[320px] shrink-0 bg-white rounded-2xl p-4 sm:p-5 border border-black/[0.06] shadow-xs flex-col gap-4 sticky top-4 z-20 self-start">
+            {/* Sidebar Top: Title + Reset Button */}
+            <div className="flex items-center justify-between pb-3 border-b border-black/[0.06]">
+              <div className="flex items-center gap-2">
+                <SlidersHorizontal className="size-4 text-[#163300]" />
+                <h3 className="font-['Inter:Bold'] font-bold text-base text-[#163300]">
+                  Фильтры
+                </h3>
+                {totalActiveFilters > 0 && (
+                  <span className="size-5 rounded-full bg-[#163300] text-white text-[11px] font-bold flex items-center justify-center">
+                    {totalActiveFilters}
+                  </span>
+                )}
+              </div>
+
+              {totalActiveFilters > 0 && (
+                <button
+                  type="button"
+                  onClick={handleResetAllFilters}
+                  className="inline-flex items-center gap-1 text-xs text-[#868685] hover:text-[#163300] transition-colors cursor-pointer font-medium"
+                >
+                  <RotateCcw className="size-3" />
+                  <span>Сбросить все</span>
+                </button>
+              )}
+            </div>
+
+            {/* Sidebar Filter Categories */}
+            {renderSidebarFilters()}
+          </aside>
+
+          {/* ================= RIGHT MAIN AREA: VACANCIES ================= */}
+          {/* Vacancies start at the EXACT SAME TOP BASELINE as the filters sidebar */}
+          <main className="flex-1 min-w-0 w-full flex flex-col gap-4">
+            {/* Vacancies Grid: 4 in a horizontal row on large desktop screens matching Figma 117:3354 */}
+            <div
+              ref={gridRef}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-4 sm:gap-5"
+            >
+              {filteredVacancies.map((vacancy, index) => (
+                <a
+                  key={vacancy.id}
+                  ref={index === 0 ? cardRef : undefined}
+                  href={`/vacancies/${vacancy.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-white rounded-[16px] p-5 border border-black/[0.06] shadow-xs hover:shadow-md hover:border-black/15 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[380px] sm:min-h-[399px] h-full group select-none no-underline text-inherit"
+                >
+                  {/* Top content */}
+                  <div className="flex flex-col gap-5 sm:gap-6">
+                    {/* 1. Header: Salary (Left) & Published At + Clock (Right) (Figma 117:3356) */}
+                    <div className="flex items-center justify-between gap-2 text-sm">
+                      <span className="font-['Inter'] font-semibold text-sm text-[#0A0A0A] leading-5 truncate">
+                        {formatCardSalary(vacancy.salary)}
+                      </span>
+                      <div className="flex items-center gap-1.5 text-[#737373] text-sm font-medium shrink-0">
+                        <span>{cleanPublishedAt(vacancy.publishedAt)}</span>
+                        <Clock className="size-4 text-[#737373] stroke-[1.8]" />
+                      </div>
+                    </div>
+
+                    {/* 2. Main Title & Badges (Figma 117:3362) */}
+                    <div className="flex flex-col gap-5 sm:gap-6">
+                      <h3 className="font-['Inter'] font-normal sm:font-medium text-2xl sm:text-[26px] lg:text-[28px] xl:text-[30px] leading-[32px] sm:leading-[34px] lg:leading-[36px] text-[#0A0A0A] tracking-[-0.01em] group-hover:text-black transition-colors break-words">
+                        {vacancy.title}
+                      </h3>
+
+                      {/* Badges Container matching Figma 117:3364 (Frame 8) */}
+                      <div className="flex flex-wrap gap-2">
+                        {/* Badge 1: Grade / Level */}
+                        <span className="inline-flex items-center gap-1.5 h-7 px-3 py-1 rounded-[6px] bg-[#F2F5F4] text-xs font-medium text-[#0A0A0A]">
+                          <Briefcase className="size-3.5 text-[#0A0A0A]" />
+                          <span>{vacancy.grade === "Senior" ? "Senior Lead" : vacancy.grade || "Middle"}</span>
+                        </span>
+
+                        {/* Badge 2: Stack / Tag with counter */}
+                        <span className="inline-flex items-center gap-1.5 h-7 px-3 py-1 rounded-[6px] bg-[#F2F5F4] text-xs font-medium text-[#0A0A0A]">
+                          <Code2 className="size-3.5 text-[#0A0A0A]" />
+                          <span>{vacancy.stack?.[0] || vacancy.tags?.[0] || "Frontend"}</span>
+                          <span className="font-mono text-[#737373] text-[11px] font-normal">
+                            {vacancy.stack && vacancy.stack.length > 1 ? `+${vacancy.stack.length - 1}` : "20+"}
+                          </span>
+                        </span>
+
+                        {/* Badge 3: City */}
+                        <span className="inline-flex items-center gap-1.5 h-7 px-2.5 sm:px-3 py-1 rounded-[6px] bg-[#F2F5F4] text-xs font-medium text-[#0A0A0A]">
+                          <MapPin className="size-3.5 text-[#0A0A0A]" />
+                          <span>{vacancy.location || "Москва"}</span>
+                        </span>
+
+                        {/* Badge 4: Format */}
+                        <span className="inline-flex items-center gap-1.5 h-7 px-2.5 sm:px-3 py-1 rounded-[6px] bg-[#F2F5F4] text-xs font-medium text-[#0A0A0A]">
+                          <span>{vacancy.workType || "Гибрид"}</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 3. Bottom Group: Equal 20px spacing matching card edge padding (p-5) */}
+                  <div className="mt-auto pt-5 flex flex-col">
+                    {/* Divider line with equal 20px gap (mb-5) to company logo */}
+                    <div className="w-full border-t border-[#F0F0F0] mb-5" />
+
+                    {/* 4. Bottom Footer: Company Logo + Name & Profession + Views Counter (Figma 117:3370) */}
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        {/* Logo 40x40 full square ("как квадратик полностью") */}
+                        <div className="size-10 rounded-[8px] overflow-hidden shrink-0 shadow-2xs">
+                          <CompanyLogo
+                            company={vacancy.company}
+                            logoUrl={vacancy.companyLogo}
+                          />
+                        </div>
+
+                        {/* Name & Profession */}
+                        <div className="flex flex-col min-w-0">
+                          <span
+                            onClick={(e) => {
+                              e.preventDefault()
+                              e.stopPropagation()
+                              const compSlug = vacancy.company.toLowerCase().includes("яндекс")
+                                ? "yandex"
+                                : vacancy.company.toLowerCase().includes("ozon")
+                                ? "ozon"
+                                : vacancy.company.toLowerCase().includes("банк")
+                                ? "tbank"
+                                : vacancy.company.toLowerCase().includes("авито")
+                                ? "avito"
+                                : "yandex"
+                              window.open(`/companies/${compSlug}`, "_blank")
+                            }}
+                            className="font-['Inter'] font-semibold text-base leading-6 text-[#0A0A0A] truncate hover:underline cursor-pointer"
+                          >
+                            {vacancy.company}
+                          </span>
+                          <span className="font-['Inter'] font-medium text-xs leading-4 text-[#737373] truncate">
+                            {vacancy.profession || vacancy.categoryName || "Developer"}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Views counter with Eye icon */}
+                      <div className="flex items-center gap-1.5 text-[#737373] shrink-0">
+                        <Eye className="size-4 text-[#737373] stroke-[1.8]" />
+                        <span className="font-['Inter'] font-medium text-xs text-[#737373]">
+                          {vacancy.viewsCount || 58}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            {/* Empty State: Container never shrinks */}
+            {filteredVacancies.length === 0 && (
+              <div className="bg-white rounded-2xl p-12 sm:p-16 text-center flex flex-col items-center justify-center gap-3.5 border border-black/[0.06] w-full min-h-[380px] shadow-xs">
+                <div className="size-14 rounded-full bg-[#f8f7f1] flex items-center justify-center text-[#868685]">
+                  <Search className="size-6" />
+                </div>
+                <h4 className="font-['Inter:Bold'] font-bold text-lg text-[#163300]">
+                  По заданным фильтрам вакансий не найдено
+                </h4>
+                <p className="text-xs text-[#868685] max-w-[420px] leading-relaxed">
+                  Попробуйте изменить поисковый запрос, выбрать другие теги или сбросить активные фильтры.
+                </p>
+                <Button
+                  variant="default"
+                  size="sm"
+                  onClick={handleResetAllFilters}
+                  className="mt-2 font-semibold text-xs h-9 px-4 gap-1.5"
+                >
+                  <RotateCcw className="size-3.5" />
+                  <span>Сбросить все фильтры</span>
+                </Button>
+              </div>
+            )}
+          </main>
+        </div>
+      </div>
+
+      {/* Mobile Drawer for Filters */}
+      {isMobileFilterOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div
+            className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
+            onClick={() => setIsMobileFilterOpen(false)}
+          />
+          <div className="relative ml-auto w-full max-w-md bg-white h-full shadow-2xl p-5 overflow-y-auto flex flex-col gap-5 z-10">
+            <div className="flex items-center justify-between pb-3 border-b border-black/[0.08]">
+              <div className="flex items-center gap-2">
+                <SlidersHorizontal className="size-4 text-[#163300]" />
+                <h3 className="font-bold text-base text-[#163300]">Фильтры</h3>
+                {totalActiveFilters > 0 && (
+                  <span className="size-5 rounded-full bg-[#163300] text-white text-[11px] font-bold flex items-center justify-center">
+                    {totalActiveFilters}
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsMobileFilterOpen(false)}
+                className="size-8 rounded-full flex items-center justify-center text-[#868685] hover:bg-black/5"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
+
+            {/* Filter tags in drawer */}
+            {renderSidebarFilters()}
+
+            <div className="pt-4 border-t border-black/[0.08] flex items-center gap-2 mt-auto">
+              {totalActiveFilters > 0 && (
+                <Button
+                  variant="outline"
+                  onClick={handleResetAllFilters}
+                  className="flex-1 text-xs"
+                >
+                  Сбросить
+                </Button>
+              )}
+              <Button
+                variant="default"
+                onClick={() => setIsMobileFilterOpen(false)}
+                className="flex-1 text-xs font-semibold"
+              >
+                Показать ({filteredVacancies.length})
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Screen 2: Detailed Vacancy Modal */}
+      <VacancyModal
+        isOpen={Boolean(detailVacancy)}
+        vacancy={detailVacancy}
+        onClose={() => setDetailVacancy(null)}
+        onApplyClick={(v) => {
+          setDetailVacancy(null)
+          setApplyVacancy(v)
+        }}
+      />
+
+      {/* Screen 3: Direct Application & HR Contacts Modal */}
+      <DirectApplyModal
+        isOpen={Boolean(applyVacancy)}
+        vacancy={applyVacancy}
+        onClose={() => setApplyVacancy(null)}
+      />
+
+      {/* Navigation Modal Drawer */}
+      <NavigationModal
+        isOpen={isNavOpen}
+        onClose={() => setIsNavOpen(false)}
+        onNavigate={(sec) => {
+          if (sec === "Главная") router.push("/")
+          else if (sec === "Менторы") router.push("/mentors")
+          else if (sec === "Компании") router.push("/companies")
+          else if (sec.includes("Рекрутер") || sec.includes("B2B")) router.push("/recruiters")
+        }}
+      />
+    </div>
+  )
+}

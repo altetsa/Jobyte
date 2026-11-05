@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>О нас — Jobyte · AI HR-Tech Platform</title>
+  <meta name="description" content="Узнайте больше о платформе Jobyte, нашей миссии и технологиях искусственного интеллекта для найма в IT." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Webflow Styles -->
+  <link rel="stylesheet" href="/css/jobyte-site.webflow.shared.min.css" />
+  <link rel="stylesheet" href="/css/jobyte-site.webflow.min.css" />
+  
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #f3f4f6;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 24px 60px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 9999px;
+      color: #818cf8;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .title {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #ffffff 0%, #9ca3af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+    .subtitle {
+      font-size: 20px;
+      color: #9ca3af;
+      max-width: 720px;
+      margin: 0 auto 48px;
+      line-height: 1.6;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 100px;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 32px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #374151;
+    }
+    .card-icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    .card-desc {
+      font-size: 15px;
+      color: #9ca3af;
+      line-height: 1.6;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      color: #ffffff;
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+      transition: opacity 0.2s;
+    }
+    .cta-btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <div class="hero-container">
+    <div class="badge">🚀 Webflow & DevLink Ready</div>
+    <h1 class="title">О платформе Jobyte</h1>
+    <p class="subtitle">
+      Jobyte — это инновационная экосистема для автоматизации IT-найма, парсинга резюме и интеллектуального агрегирования вакансий из Telegram и веб-источников.
+    </p>
+    <a href="/" class="cta-btn">На главную</a>
+  </div>
+
+  <!-- Features Grid -->
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3 class="card-title">AI Matchmaking</h3>
+      <p class="card-desc">Автоматическое сопоставление навыков кандидатов с требованиями вакансий с помощью искусственного интеллекта.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📡</div>
+      <h3 class="card-title">Telegram Mesh Sync</h3>
+      <p class="card-desc">Агрегация и парсинг IT-вакансий из сотен профильных Telegram-каналов в режиме реального времени.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛠</div>
+      <h3 class="card-title">DevLink React Integration</h3>
+      <p class="card-desc">Полная интеграция Webflow UI-компонентов с React/Next.js веб-приложениями.</p>
+    </div>
+  </div>
+
+</body>
+</html>

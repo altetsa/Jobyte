@@ -1,0 +1,237 @@
+export interface Recruiter {
+  id: string
+  name: string
+  role: string
+  company: string
+  avatar: string
+  specialization: "dev" | "executive" | "gamedev" | "fintech" | "mass" | "ai"
+  specializationLabel: string
+  experienceYears: number
+  experienceLabel: string
+  format: "inhouse" | "agency" | "freelance" | "outstaff"
+  formatLabel: string
+  locations: string[]
+  locationLabel: string
+  rating: number
+  reviewsCount: number
+  closedVacanciesCount: number
+  avgClosingDays: number
+  tags: string[]
+  priceModel: string
+  priceNumber: number
+  about: string
+  telegram: string
+  email: string
+  verified: boolean
+}
+
+export const RECRUITERS_DATA: Recruiter[] = [
+  {
+    id: "olga-smirnova",
+    name: "Ольга Смирнова",
+    role: "Lead IT Headhunter & Executive Search",
+    company: "ex-Yandex, TechRecruit Partner",
+    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=160&auto=format&fit=crop&q=80",
+    specialization: "executive",
+    specializationLabel: "Executive Search / C-Level",
+    experienceYears: 8,
+    experienceLabel: "8+ лет опыта",
+    format: "agency",
+    formatLabel: "Рекрутинговое агентство",
+    locations: ["Россия", "Сербия", "Весь мир"],
+    locationLabel: "Global (РФ / СНГ / ЕС)",
+    rating: 4.95,
+    reviewsCount: 38,
+    closedVacanciesCount: 94,
+    avgClosingDays: 16,
+    tags: ["CTO", "Head of Engineering", "Staff/Principal", "Go", "Python", "AI/ML"],
+    priceModel: "15% от годового дохода",
+    priceNumber: 150000,
+    about: "Специализируюсь на поиске ключевых технических лидеров: CTO, VP of Eng, Staff/Principal инженеров и Tech Lead команд разработки. Закрыла более 90 сложных позиций в BigTech и быстрорастущих единорогах.",
+    telegram: "https://t.me/olga_smirnova_hr",
+    email: "olga.recruit@techpartner.io",
+    verified: true
+  },
+  {
+    id: "dmitry-vasiliev",
+    name: "Дмитрий Васильев",
+    role: "Senior Backend & DevOps Recruiter",
+    company: "Freelance / B2B",
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160&auto=format&fit=crop&q=80",
+    specialization: "dev",
+    specializationLabel: "Разработка (Backend / DevOps)",
+    experienceYears: 5,
+    experienceLabel: "5 лет опыта",
+    format: "freelance",
+    formatLabel: "Фриланс / B2B контракт",
+    locations: ["Россия", "Грузия", "Армения"],
+    locationLabel: "Россия / СНГ (Удаленно)",
+    rating: 4.88,
+    reviewsCount: 29,
+    closedVacanciesCount: 62,
+    avgClosingDays: 12,
+    tags: ["Go", "Kubernetes", "Rust", "Python", "DevOps", "HighLoad"],
+    priceModel: "Фикс 120 000 ₽ за найм",
+    priceNumber: 120000,
+    about: "Точечный сорсинг сильных Middle+ и Senior бэкендеров. Провожу глубокий технический скрининг, говорю с кандидатами на одном инженерном языке, исключая пустые собеседования.",
+    telegram: "https://t.me/dmitry_vasiliev_rec",
+    email: "d.vasiliev@jobyte-experts.ru",
+    verified: true
+  },
+  {
+    id: "anna-belova",
+    name: "Анна Белова",
+    role: "FinTech & Blockchain Talent Partner",
+    company: "CryptoTalent Hub",
+    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=160&auto=format&fit=crop&q=80",
+    specialization: "fintech",
+    specializationLabel: "FinTech & Web3 / Crypto",
+    experienceYears: 6,
+    experienceLabel: "6 лет опыта",
+    format: "agency",
+    formatLabel: "Рекрутинговое агентство",
+    locations: ["Весь мир", "ОАЭ", "Сербия"],
+    locationLabel: "Международный рынок (Global)",
+    rating: 4.92,
+    reviewsCount: 44,
+    closedVacanciesCount: 78,
+    avgClosingDays: 18,
+    tags: ["FinTech", "Solidity", "Rust", "Go", "Trading Systems", "Quant"],
+    priceModel: "18% от годового дохода",
+    priceNumber: 180000,
+    about: "Эксперт по формированию продуктовых и инфраструктурных команд в финтехе, необанках и DeFi-протоколах. Собственная теплая база из 4000+ разработчиков в Европе, Азии и на Кипре.",
+    telegram: "https://t.me/anna_belova_crypto",
+    email: "anna@cryptotalent.co",
+    verified: true
+  },
+  {
+    id: "mikhail-kravtsov",
+    name: "Михаил Кравцов",
+    role: "Head of GameDev Recruitment",
+    company: "PlayHunters Agency",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&auto=format&fit=crop&q=80",
+    specialization: "gamedev",
+    specializationLabel: "GameDev & 3D Графика",
+    experienceYears: 7,
+    experienceLabel: "7 лет опыта",
+    format: "agency",
+    formatLabel: "Рекрутинговое агентство",
+    locations: ["Кипр", "Сербия", "Россия"],
+    locationLabel: "СНГ / Кипр / Сербия",
+    rating: 4.9,
+    reviewsCount: 31,
+    closedVacanciesCount: 54,
+    avgClosingDays: 15,
+    tags: ["C++", "Unreal Engine 5", "Unity", "Tech Art", "Lead 3D"],
+    priceModel: "Фикс 150 000 ₽ за закрытие",
+    priceNumber: 150000,
+    about: "Игровая индустрия от инди до AAA-студий. Нахожу редких специалистов по Unreal Engine 5, Unity, C++ и процедурной графике под мобильные и кроссплатформенные тайтлы.",
+    telegram: "https://t.me/kravtsov_gamedev",
+    email: "mikhail@playhunters.games",
+    verified: true
+  },
+  {
+    id: "ekaterina-morozova",
+    name: "Екатерина Морозова",
+    role: "AI / ML & Data Science Recruiter",
+    company: "ex-Sber AI Lab, MindTech",
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160&auto=format&fit=crop&q=80",
+    specialization: "ai",
+    specializationLabel: "AI / ML & Data Science",
+    experienceYears: 4,
+    experienceLabel: "4 года опыта",
+    format: "freelance",
+    formatLabel: "Фриланс / B2B контракт",
+    locations: ["Россия", "Казахстан", "Весь мир"],
+    locationLabel: "Россия / СНГ (Удаленно)",
+    rating: 4.86,
+    reviewsCount: 22,
+    closedVacanciesCount: 41,
+    avgClosingDays: 14,
+    tags: ["LLM", "NLP", "Computer Vision", "PyTorch", "MLOps", "Data Engineering"],
+    priceModel: "14% от годового дохода",
+    priceNumber: 140000,
+    about: "Специализируюсь исключительно на AI/ML: исследователи (Research Scientists), инженеры машинного обучения, специалисты по MLOps и архитекторы больших языковых моделей.",
+    telegram: "https://t.me/kate_ai_recruiter",
+    email: "morozova.ai@mindtech.team",
+    verified: true
+  },
+  {
+    id: "artem-zakharov",
+    name: "Артем Захаров",
+    role: "Frontend & Fullstack Talent Lead",
+    company: "In-house Recruiter, FastScale",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&auto=format&fit=crop&q=80",
+    specialization: "dev",
+    specializationLabel: "Разработка (Frontend / Fullstack)",
+    experienceYears: 6,
+    experienceLabel: "6 лет опыта",
+    format: "inhouse",
+    formatLabel: "In-house рекрутер / Консалтинг",
+    locations: ["Россия", "Беларусь"],
+    locationLabel: "РФ & Беларусь",
+    rating: 4.89,
+    reviewsCount: 35,
+    closedVacanciesCount: 82,
+    avgClosingDays: 10,
+    tags: ["React", "Next.js", "TypeScript", "Node.js", "UI/UX", "Mobile"],
+    priceModel: "Фикс 90 000 ₽ за закрытие",
+    priceNumber: 90000,
+    about: "Быстрый найм во фронтенд и фуллстек команды. Средний срок вывода кандидата на оффер — до 10 рабочих дней. Высокая конверсия благодаря точечному мэтчингу со стеком.",
+    telegram: "https://t.me/artem_zakharov_hr",
+    email: "artem@fastscale.agency",
+    verified: true
+  },
+  {
+    id: "polina-lebedeva",
+    name: "Полина Лебедева",
+    role: "IT Mass Hiring & Junior/Middle Program Manager",
+    company: "TalentFlow Solutions",
+    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=160&auto=format&fit=crop&q=80",
+    specialization: "mass",
+    specializationLabel: "Массовый IT-найм & Стажировки",
+    experienceYears: 5,
+    experienceLabel: "5 лет опыта",
+    format: "agency",
+    formatLabel: "Рекрутинговое агентство",
+    locations: ["Россия", "Казахстан", "Беларусь"],
+    locationLabel: "РФ и страны СНГ",
+    rating: 4.82,
+    reviewsCount: 48,
+    closedVacanciesCount: 160,
+    avgClosingDays: 8,
+    tags: ["Массовый подбор", "Junior/Middle", "QA", "Frontend", "Support Tech"],
+    priceModel: "Пакет: 55 000 ₽ за специалиста",
+    priceNumber: 55000,
+    about: "Масштабирование продуктовых и сервисных команд от 10 до 50 человек за квартал. Автоматизированные воронки, оценка soft/hard skills и гарантированная замена в испытательный срок.",
+    telegram: "https://t.me/polina_talentflow",
+    email: "polina@talentflow.ru",
+    verified: true
+  },
+  {
+    id: "kirill-semenov",
+    name: "Кирилл Семенов",
+    role: "Outstaff & Dedicated Teams Matchmaker",
+    company: "CodeBridge Global",
+    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=160&auto=format&fit=crop&q=80",
+    specialization: "dev",
+    specializationLabel: "Разработка / Аутстаффинг",
+    experienceYears: 9,
+    experienceLabel: "9+ лет опыта",
+    format: "outstaff",
+    formatLabel: "Аутстаффинг / Выделенные команды",
+    locations: ["Весь мир", "ОАЭ", "Сербия", "Грузия"],
+    locationLabel: "Global (РФ / ОАЭ / ЕС)",
+    rating: 4.96,
+    reviewsCount: 52,
+    closedVacanciesCount: 110,
+    avgClosingDays: 5,
+    tags: ["Выделенные команды", "Staff Augmentation", "Java", "React", "Postgres"],
+    priceModel: "Почасовая ставка / Retainer",
+    priceNumber: 200000,
+    about: "Подключение сеньорных инженеров и готовых scrum-команд в ваш проект за 48 часов. Официальный зарубежный контракт (B2B), прозрачные таймшиты и нулевая головная боль с онбордингом.",
+    telegram: "https://t.me/kirill_codebridge",
+    email: "k.semenov@codebridge.tech",
+    verified: true
+  }
+]

@@ -1,0 +1,393 @@
+@scope (.wf-devlink-3df72c461418dfaacf83e76480627553) {
+  body {
+    background-color: hsla(132.72727272727272, 0%, 0%, 1);
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    color: #333;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  @media screen and (max-width: 991px) {
+    body {
+      --_typography---eyebrow--eyebrow-font\<deleted\|variable-c282b280-23f7-5554-6afa-100fe7f53115\>: var(
+        --_typography---font--body-font\<deleted\|variable-5013f8bf-87bf-ab4b-60f0-3af5573f9b82\>
+      );
+      --_typography---eyebrow--eyebrow-size\<deleted\|variable-f85ce070-5eb9-178e-5014-a7df3cc11ac3\>: 0.9rem;
+      --_typography---eyebrow--eyebrow-line-height\<deleted\|variable-5f84ceaf-c34e-d3b3-fff4-c69a98a4e6e3\>: 1.3em;
+      --_typography---base-typography--base-font-weight\<deleted\|variable-b25992e2-46af-5923-dc50-a0807b037262\>: 400;
+      --_typography---eyebrow--eyebrow-letter-spacing\<deleted\|variable-8b24202b-3572-4f08-507a-caf8f87e93f9\>: 0.01em;
+      --_typography---h0-heading--h0-margin-bottom\<deleted\|variable-44b37bbc-d26f-d8e2-eb7f-7058f7710adb\>: 0.3em;
+      --_typography---font--heading-font\<deleted\|variable-8a4d810e-95bc-3cea-45ef-a51d1a99109a\>: "Plus Jakarta Sans",
+        sans-serif;
+      --_typography---h0-heading--h0-size\<deleted\|variable-fa6f74b9-20fc-8d34-5848-41505f8b1efd\>: 4.49rem;
+      --_typography---h0-heading--h0-line-height\<deleted\|variable-e6be96ed-7238-4b4b-f86a-bf8ee0a7f041\>: 1.04em;
+      --_typography---h0-heading--h0-weight\<deleted\|variable-ebe572f3-d18b-354f-3cd7-6fd7f67d63aa\>: 600;
+      --_typography---h0-heading--h0-letter-spacing\<deleted\|variable-35a972cb-f813-329c-20d7-d801a15c8b71\>: -0.01em;
+      --_typography---h1-heading--h1-margin-bottom\<deleted\|variable-e3d8c500-83db-f395-310d-9c7e6cdfb8e5\>: 0.3em;
+      --_typography---h1-heading--h1-size\<deleted\|variable-c5c887ac-cb05-900e-010f-440d19d73897\>: 3.37rem;
+      --_typography---h1-heading--h1-line-height\<deleted\|variable-96a60bd5-04aa-977d-4fe0-ffb15316ec89\>: 1.04em;
+      --_typography---h1-heading--h1-weight\<deleted\|variable-12109737-4984-0219-9d40-6fb07fa63123\>: 600;
+      --_typography---h1-heading--h1-letter-spacing\<deleted\|variable-51af70e6-c6f8-4308-0f10-f8115dee22ec\>: -0.01em;
+      --_typography---h2-heading--h2-margin-bottom\<deleted\|variable-45593710-d188-f32e-abfc-42e3bb4f6e67\>: 0.35em;
+      --_typography---h2-heading--h2-size\<deleted\|variable-99f5e6d0-b4ef-72fe-a3fc-ba5e3027b22b\>: 1.89rem;
+      --_typography---h2-heading--h2-line-height\<deleted\|variable-cc60588e-8775-38b2-5299-cb643261a287\>: 1.04em;
+      --_typography---h2-heading--h2-weight\<deleted\|variable-ba1f1f0a-df59-dc02-3062-7781b5f544eb\>: 600;
+      --_typography---h2-heading--h2-letter-spacing\<deleted\|variable-d295dd98-e578-024e-361c-010016f0ef15\>: -0.01em;
+      --_typography---h3-heading--h3-margin-bottom\<deleted\|variable-62961c24-1054-9e54-b791-74bbf8d4e937\>: 0.5em;
+      --_typography---h3-heading--h3-size\<deleted\|variable-7658f57a-a30b-62cd-fae5-9a006af02a38\>: 1.42rem;
+      --_typography---h3-heading--h3-line-height\<deleted\|variable-c43b4e84-bc5c-2c5d-8902-7e4c35d1aa4f\>: 1.04em;
+      --_typography---h3-heading--h3-weight\<deleted\|variable-73aa8b7c-8815-d2f5-c98b-052e2d08b552\>: 600;
+      --_typography---h3-heading--h3-letter-spacing\<deleted\|variable-093fd42b-5271-c002-8842-b1f3f2267acf\>: -0.01em;
+      --_typography---h4-heading--h4-margin-bottom\<deleted\|variable-22bc9768-3888-5e32-80a2-b2736fe18f63\>: 0.5em;
+      --_typography---h4-heading--h4-size\<deleted\|variable-c549c516-6102-fc92-78ed-867df8276120\>: 1.2rem;
+      --_typography---h4-heading--h4-line-height\<deleted\|variable-50c4f1a6-da57-e330-d398-152405c9c4c6\>: 1.3em;
+      --_typography---h4-heading--h4-weight\<deleted\|variable-c9516af2-628d-6761-100d-237f73710493\>: 600;
+      --_typography---h4-heading--h4-letter-spacing\<deleted\|variable-dd7430da-1a5e-c911-d467-1c45fa1fe69b\>: -0.01em;
+      --_typography---h6-heading--h6-margin-bottom\<deleted\|variable-453fbc11-776a-c243-acbb-4986e0d637f1\>: 0.5em;
+      --_typography---h6-heading--h6-size\<deleted\|variable-c018a432-1806-6f2f-32d4-45de13c9851c\>: 0.75rem;
+      --_typography---h6-heading--h6-line-height\<deleted\|variable-fdafd25a-f427-2ce3-00a4-086463afd823\>: 1.3em;
+      --_typography---h6-heading--h6-weight\<deleted\|variable-b95ee89c-c7db-0710-475a-702c5488728a\>: 600;
+      --_typography---h6-heading--h6-letter-spacing\<deleted\|variable-cb7517d8-65c9-6123-465c-f97d02f9f62e\>: 0.1em;
+      --_typography---base-typography--base-margin-bottom\<deleted\|variable-863ed195-5cf4-7032-d8a5-87b3f12e27d1\>: 0.75em;
+      --_typography---font--body-font\<deleted\|variable-5013f8bf-87bf-ab4b-60f0-3af5573f9b82\>: "Instrument Sans",
+        sans-serif;
+      --_typography---text-lg--lg-text-size\<deleted\|variable-01c0d2af-6bca-afd7-b0e4-6363e55c6b79\>: 1.13rem;
+      --_typography---text-lg--lg-text-line-height\<deleted\|variable-00d8950c-d7df-3ed5-3888-a10b486d2e75\>: 1.6em;
+      --_typography---text-lg--lg-text-letter-spacing\<deleted\|variable-0e4fc900-c928-3227-1664-21fcc7b2b60f\>: 0em;
+      --_typography---text-xl--xl-text-size\<deleted\|variable-41138960-da5f-0cee-c799-4e2a51eae4fc\>: 1.4rem;
+      --_typography---text-xl--xl-text-line-height\<deleted\|variable-cf9ea864-1d9a-6fe0-adcc-1107b8d5ad78\>: 1.6em;
+      --_typography---text-xl--xl-text-letter-spacing\<deleted\|variable-05654652-772b-94a8-9297-421f839d3c8c\>: 0em;
+      --_typography---text-sm--sm-text-size\<deleted\|variable-6b61a110-861d-f86e-aaf1-862003a3584a\>: 0.88rem;
+      --_typography---text-sm--sm-text-line-height\<deleted\|variable-ffbe6256-401e-ca58-2d8c-9f1654cf1a0a\>: 1.6em;
+      --_typography---text-sm--sm-text-letter-spacing\<deleted\|variable-049a4879-14e7-bf90-64c7-0b70c08debde\>: 0em;
+      --_typography---button--button-font\<deleted\|variable-1e70b97c-0a7b-0327-3080-ab06ce04e878\>: var(
+        --_typography---font--button-font\<deleted\|variable-90acfb11-9bdc-5511-2403-302c5df1e82f\>
+      );
+      --_typography---base-typography--base-font-size\<deleted\|variable-b7dc3fff-2778-d916-9912-2478a5e84c2a\>: 1rem;
+      --_typography---tag--tag-size\<deleted\|variable-e712f014-3432-2ba3-c520-3021097cc53a\>: 0.75rem;
+      --_typography---h5-heading--h5-weight\<deleted\|variable-4bc08b44-ba2c-72eb-e4ff-dbecb73123b0\>: 600;
+      --_typography---base-typography--base-font-weight-bold\<deleted\|variable-255129a5-1f67-f61b-eec7-2308f7ab4d8e\>: 600;
+      --_typography---blockquote--blockquote-font\<deleted\|variable-cb4e3431-76ef-d97a-080a-6ac560fa0d93\>: var(
+        --_typography---font--body-font\<deleted\|variable-5013f8bf-87bf-ab4b-60f0-3af5573f9b82\>
+      );
+      --_typography---blockquote--blockquote-size\<deleted\|variable-57374c63-26ac-6e18-bcf3-765c723aaee0\>: ;
+      --_typography---blockquote--blockquote-line-height\<deleted\|variable-4a69b609-cf94-f7cc-209a-f046276c28c6\>: 1.5em;
+      --_typography---blockquote--blockquote-letter-spacing\<deleted\|variable-7e7c0284-c412-809a-1123-f2cdeb50157c\>: 0.01em;
+      --_typography---text--text-size\<deleted\|variable-5c9a1815-77d3-fdbe-cd13-940ddc5a4f2a\>: 1rem;
+      --_typography---font--button-font\<deleted\|variable-90acfb11-9bdc-5511-2403-302c5df1e82f\>: "Instrument Sans",
+        sans-serif;
+      --_sizes---gap--lg-gap\<deleted\|variable-58f2af4d-9bc7-8e1d-6156-c813169d0f2a\>: 1.5625rem;
+      --_sizes---gap--sm-gap\<deleted\|variable-a5c3fd6a-6d9d-f781-46c5-32fcf74b6ec4\>: 1.1875rem;
+      --_sizes---spacing--3x\<deleted\|variable-6677e0d4-5937-96aa-9e51-9c560e247918\>: 3rem;
+      --_sizes---spacing--1-25x\<deleted\|variable-62402071-0de5-e348-93f6-ed3d7b4d0af9\>: 1.25rem;
+      --_sizes---spacing--0-5x\<deleted\|variable-7aa45ea7-9d77-e74b-0891-be025c73d3e8\>: 0.5rem;
+      --_sizes---spacing--1-5x\<deleted\|variable-b005bb75-1d6d-0490-a4d1-8447e9f122ba\>: 1.5rem;
+      --_sizes---card--card-radius\<deleted\|variable-d1d9def0-09b6-e085-adb4-415ff71b1837\>: 1rem;
+      --_sizes---container--container-width\<deleted\|variable-0f099dbf-3170-5df0-144f-09079c20e580\>: 1280px;
+      --_sizes---container--container-padding-horizontal\<deleted\|variable-c31b5680-5455-05ae-5793-894239d6eb82\>: var(
+        --_sizes---spacing--1x\<deleted\|variable-94f05e1f-30d4-35e4-7c09-b11a4890de82\>
+      );
+      --_sizes---container--container-lg-width\<deleted\|variable-2baaf0da-fce6-e871-67d0-ed384345d440\>: 1440px;
+      --_sizes---container--container-sm-width\<deleted\|variable-495ba2e1-b27f-0a58-60d3-d750b81dc018\>: 1000px;
+      --_sizes---section--section-padding-vertical\<deleted\|variable-403f1929-d9bb-fad2-10d8-e2d752e03228\>: var(
+        --_sizes---spacing--7x\<deleted\|variable-878978b1-1556-77bd-f096-cd93b36b2718\>
+      );
+      --_sizes---gap--xs-gap\<deleted\|variable-69d9a566-d03d-c686-6cc1-458d89af31ee\>: 1rem;
+      --_sizes---gap--md-gap\<deleted\|variable-c9d259d0-4dda-25e2-94db-cc70ba2a18da\>: 1.3125rem;
+      --_sizes---button--button-padding-vertical\<deleted\|variable-b4722a2d-68c3-5336-6d12-691e3c17353f\>: 1em;
+      --_sizes---button--button-padding-horizontal\<deleted\|variable-5d10fdc3-fad7-6dfe-c606-ad122eeeabb9\>: 1.5em;
+      --_sizes---button--button-radius\<deleted\|variable-f4a4102a-be74-95a5-8842-6b58a2d06980\>: 0.75rem;
+      --_sizes---spacing--0-75x\<deleted\|variable-41906af7-cd4e-77c2-d019-0b0a68630c99\>: 0.75rem;
+      --_sizes---input--input-padding-vertical\<deleted\|variable-92357c13-4872-b961-84af-a3883c76ddef\>: var(
+        --_sizes---spacing--1x\<deleted\|variable-94f05e1f-30d4-35e4-7c09-b11a4890de82\>
+      );
+      --_sizes---input--input-padding-horizontal\<deleted\|variable-62c15f5b-27cd-ecef-3786-ae68c48e0971\>: var(
+        --_sizes---spacing--1x\<deleted\|variable-94f05e1f-30d4-35e4-7c09-b11a4890de82\>
+      );
+      --_sizes---input--input-radius\<deleted\|variable-bfe07730-3c22-c8ec-8def-37574d82d5cb\>: 0.75rem;
+      --_sizes---spacing--1x\<deleted\|variable-94f05e1f-30d4-35e4-7c09-b11a4890de82\>: 1rem;
+      --_sizes---spacing--4x\<deleted\|variable-10bed8d9-1f24-3a4a-ef03-1b94e2f1d616\>: 4rem;
+      --_sizes---radius--round\<deleted\|variable-54d1b58c-1785-aa83-8181-4c4ceb632f20\>: 100rem;
+      --_sizes---spacing--2x\<deleted\|variable-e3765e73-940e-c629-3f79-079eb33de333\>: 2rem;
+      --_sizes---spacing--5x\<deleted\|variable-52c0e9d3-d68b-1ccc-0f8f-7aea9d33ed62\>: 5rem;
+      --_sizes---image--image-radius\<deleted\|variable-4795d331-425e-4c9d-b961-b85b1e4804c2\>: var(
+        --_sizes---card--card-radius\<deleted\|variable-d1d9def0-09b6-e085-adb4-415ff71b1837\>
+      );
+      --_sizes---card--card-padding\<deleted\|variable-2611e75a-0549-9bee-4528-e3dcfef5c03c\>: var(
+        --_sizes---spacing--2x\<deleted\|variable-e3765e73-940e-c629-3f79-079eb33de333\>
+      );
+      --_sizes---gap--xxs-gap\<deleted\|variable-734c38eb-e993-39b2-b94b-37b761011055\>: 0.125rem;
+      --_sizes---spacing--0-25x\<deleted\|variable-56135a8d-1e63-cb3f-3260-39ae27ab11b4\>: 0.25rem;
+      --_sizes---radius--sm-radius\<deleted\|variable-d33c3bd6-d068-5a1a-0743-c8a14edc0e53\>: 0.25rem;
+      --_sizes---tag--tag-padding-horizontal\<deleted\|variable-5b28ca4e-5ecd-8c65-92db-be919864938e\>: var(
+        --_sizes---spacing--0-5x\<deleted\|variable-7aa45ea7-9d77-e74b-0891-be025c73d3e8\>
+      );
+      --_sizes---tag--tag-radius\<deleted\|variable-b24eb7e1-86ac-43d5-2959-b81c21076b40\>: 0.75rem;
+      --_sizes---width--md\<deleted\|variable-a57a2aa5-4a3a-f768-916e-c7b8ae90e38f\>: 40rem;
+      --_sizes---gap--xl-gap\<deleted\|variable-d5710b51-4e84-9771-dd22-7808e4080de4\>: 1.8125rem;
+      --_sizes---width--xs\<deleted\|variable-6c1f2eb2-810d-c4ac-9768-6a161bf867eb\>: 25rem;
+      --_sizes---radius--md-radius\<deleted\|variable-53e19fea-07d6-fb5a-6f43-e27fd5269fca\>: 0.5rem;
+      --_sizes---card--card-padding-sm\<deleted\|variable-c9d97a8d-af5a-5c60-bca0-e4f94e0ea703\>: var(
+        --_sizes---spacing--1-25x\<deleted\|variable-62402071-0de5-e348-93f6-ed3d7b4d0af9\>
+      );
+      --_sizes---gap--xxl-gap\<deleted\|variable-0d588c77-aeec-859a-0558-22e9fc1224c0\>: 3.625rem;
+      --_sizes---spacing--8x\<deleted\|variable-73d8d66f-56b3-fd90-948a-1e48711ea322\>: 8rem;
+      --_sizes---spacing--7x\<deleted\|variable-878978b1-1556-77bd-f096-cd93b36b2718\>: 7rem;
+    }
+  }
+  @media screen and (max-width: 767px) {
+    body {
+      --_typography---eyebrow--eyebrow-font\<deleted\|variable-c282b280-23f7-5554-6afa-100fe7f53115\>: var(
+        --_typography---font--body-font\<deleted\|variable-5013f8bf-87bf-ab4b-60f0-3af5573f9b82\>
+      );
+      --_typography---eyebrow--eyebrow-size\<deleted\|variable-f85ce070-5eb9-178e-5014-a7df3cc11ac3\>: 0.8rem;
+      --_typography---eyebrow--eyebrow-line-height\<deleted\|variable-5f84ceaf-c34e-d3b3-fff4-c69a98a4e6e3\>: 1.3em;
+      --_typography---base-typography--base-font-weight\<deleted\|variable-b25992e2-46af-5923-dc50-a0807b037262\>: 400;
+      --_typography---eyebrow--eyebrow-letter-spacing\<deleted\|variable-8b24202b-3572-4f08-507a-caf8f87e93f9\>: 0.01em;
+      --_typography---h0-heading--h0-margin-bottom\<deleted\|variable-44b37bbc-d26f-d8e2-eb7f-7058f7710adb\>: 0.5em;
+      --_typography---font--heading-font\<deleted\|variable-8a4d810e-95bc-3cea-45ef-a51d1a99109a\>: "Plus Jakarta Sans",
+        sans-serif;
+      --_typography---h0-heading--h0-size\<deleted\|variable-fa6f74b9-20fc-8d34-5848-41505f8b1efd\>: 3.59rem;
+      --_typography---h0-heading--h0-line-height\<deleted\|variable-e6be96ed-7238-4b4b-f86a-bf8ee0a7f041\>: 1.2em;
+      --_typography---h0-heading--h0-weight\<deleted\|variable-ebe572f3-d18b-354f-3cd7-6fd7f67d63aa\>: 600;
+      --_typography---h0-heading--h0-letter-spacing\<deleted\|variable-35a972cb-f813-329c-20d7-d801a15c8b71\>: -0.01em;
+      --_typography---h1-heading--h1-margin-bottom\<deleted\|variable-e3d8c500-83db-f395-310d-9c7e6cdfb8e5\>: 0.5em;
+      --_typography---h1-heading--h1-size\<deleted\|variable-c5c887ac-cb05-900e-010f-440d19d73897\>: 2.69rem;
+      --_typography---h1-heading--h1-line-height\<deleted\|variable-96a60bd5-04aa-977d-4fe0-ffb15316ec89\>: 1.04em;
+      --_typography---h1-heading--h1-weight\<deleted\|variable-12109737-4984-0219-9d40-6fb07fa63123\>: 600;
+      --_typography---h1-heading--h1-letter-spacing\<deleted\|variable-51af70e6-c6f8-4308-0f10-f8115dee22ec\>: -0.01em;
+      --_typography---h2-heading--h2-margin-bottom\<deleted\|variable-45593710-d188-f32e-abfc-42e3bb4f6e67\>: 0.4em;
+      --_typography---h2-heading--h2-size\<deleted\|variable-99f5e6d0-b4ef-72fe-a3fc-ba5e3027b22b\>: 1.52rem;
+      --_typography---h2-heading--h2-line-height\<deleted\|variable-cc60588e-8775-38b2-5299-cb643261a287\>: 1.04em;
+      --_typography---h2-heading--h2-weight\<deleted\|variable-ba1f1f0a-df59-dc02-3062-7781b5f544eb\>: 600;
+      --_typography---h2-heading--h2-letter-spacing\<deleted\|variable-d295dd98-e578-024e-361c-010016f0ef15\>: -0.01em;
+      --_typography---h3-heading--h3-margin-bottom\<deleted\|variable-62961c24-1054-9e54-b791-74bbf8d4e937\>: 0.5em;
+      --_typography---h3-heading--h3-size\<deleted\|variable-7658f57a-a30b-62cd-fae5-9a006af02a38\>: 1.14rem;
+      --_typography---h3-heading--h3-line-height\<deleted\|variable-c43b4e84-bc5c-2c5d-8902-7e4c35d1aa4f\>: 1.04em;
+      --_typography---h3-heading--h3-weight\<deleted\|variable-73aa8b7c-8815-d2f5-c98b-052e2d08b552\>: 600;
+      --_typography---h3-heading--h3-letter-spacing\<deleted\|variable-093fd42b-5271-c002-8842-b1f3f2267acf\>: -0.01em;
+      --_typography---h4-heading--h4-margin-bottom\<deleted\|variable-22bc9768-3888-5e32-80a2-b2736fe18f63\>: 0.5em;
+      --_typography---h4-heading--h4-size\<deleted\|variable-c549c516-6102-fc92-78ed-867df8276120\>: 1.08rem;
+      --_typography---h4-heading--h4-line-height\<deleted\|variable-50c4f1a6-da57-e330-d398-152405c9c4c6\>: 1.3em;
+      --_typography---h4-heading--h4-weight\<deleted\|variable-c9516af2-628d-6761-100d-237f73710493\>: 600;
+      --_typography---h4-heading--h4-letter-spacing\<deleted\|variable-dd7430da-1a5e-c911-d467-1c45fa1fe69b\>: -0.01em;
+      --_typography---h6-heading--h6-margin-bottom\<deleted\|variable-453fbc11-776a-c243-acbb-4986e0d637f1\>: 0.5em;
+      --_typography---h6-heading--h6-size\<deleted\|variable-c018a432-1806-6f2f-32d4-45de13c9851c\>: 0.75rem;
+      --_typography---h6-heading--h6-line-height\<deleted\|variable-fdafd25a-f427-2ce3-00a4-086463afd823\>: 1.3em;
+      --_typography---h6-heading--h6-weight\<deleted\|variable-b95ee89c-c7db-0710-475a-702c5488728a\>: 600;
+      --_typography---h6-heading--h6-letter-spacing\<deleted\|variable-cb7517d8-65c9-6123-465c-f97d02f9f62e\>: 0.1em;
+      --_typography---base-typography--base-margin-bottom\<deleted\|variable-863ed195-5cf4-7032-d8a5-87b3f12e27d1\>: 0.75em;
+      --_typography---font--body-font\<deleted\|variable-5013f8bf-87bf-ab4b-60f0-3af5573f9b82\>: "Instrument Sans",
+        sans-serif;
+      --_typography---text-lg--lg-text-size\<deleted\|variable-01c0d2af-6bca-afd7-b0e4-6363e55c6b79\>: 1.1rem;
+      --_typography---text-lg--lg-text-line-height\<deleted\|variable-00d8950c-d7df-3ed5-3888-a10b486d2e75\>: 1.6em;
+      --_typography---text-lg--lg-text-letter-spacing\<deleted\|variable-0e4fc900-c928-3227-1664-21fcc7b2b60f\>: 0em;
+      --_typography---text-xl--xl-text-size\<deleted\|variable-41138960-da5f-0cee-c799-4e2a51eae4fc\>: 1.3rem;
+      --_typography---text-xl--xl-text-line-height\<deleted\|variable-cf9ea864-1d9a-6fe0-adcc-1107b8d5ad78\>: 1.6em;
+      --_typography---text-xl--xl-text-letter-spacing\<deleted\|variable-05654652-772b-94a8-9297-421f839d3c8c\>: 0em;
+      --_typography---text-sm--sm-text-size\<deleted\|variable-6b61a110-861d-f86e-aaf1-862003a3584a\>: 0.88rem;
+      --_typography---text-sm--sm-text-line-height\<deleted\|variable-ffbe6256-401e-ca58-2d8c-9f1654cf1a0a\>: 1.6em;
+      --_typography---text-sm--sm-text-letter-spacing\<deleted\|variable-049a4879-14e7-bf90-64c7-0b70c08debde\>: 0em;
+      --_typography---button--button-font\<deleted\|variable-1e70b97c-0a7b-0327-3080-ab06ce04e878\>: var(
+        --_typography---font--button-font\<deleted\|variable-90acfb11-9bdc-5511-2403-302c5df1e82f\>
+      );
+      --_typography---base-typography--base-font-size\<deleted\|variable-b7dc3fff-2778-d916-9912-2478a5e84c2a\>: 1rem;
+      --_typography---tag--tag-size\<deleted\|variable-e712f014-3432-2ba3-c520-3021097cc53a\>: 0.75rem;
+      --_typography---h5-heading--h5-weight\<deleted\|variable-4bc08b44-ba2c-72eb-e4ff-dbecb73123b0\>: 600;
+      --_typography---base-typography--base-font-weight-bold\<deleted\|variable-255129a5-1f67-f61b-eec7-2308f7ab4d8e\>: 600;
+      --_typography---blockquote--blockquote-font\<deleted\|variable-cb4e3431-76ef-d97a-080a-6ac560fa0d93\>: var(
+        --_typography---font--body-font\<deleted\|variable-5013f8bf-87bf-ab4b-60f0-3af5573f9b82\>
+      );
+      --_typography---blockquote--blockquote-size\<deleted\|variable-57374c63-26ac-6e18-bcf3-765c723aaee0\>: ;
+      --_typography---blockquote--blockquote-line-height\<deleted\|variable-4a69b609-cf94-f7cc-209a-f046276c28c6\>: 1.5em;
+      --_typography---blockquote--blockquote-letter-spacing\<deleted\|variable-7e7c0284-c412-809a-1123-f2cdeb50157c\>: 0.01em;
+      --_typography---text--text-size\<deleted\|variable-5c9a1815-77d3-fdbe-cd13-940ddc5a4f2a\>: 1rem;
+      --_typography---font--button-font\<deleted\|variable-90acfb11-9bdc-5511-2403-302c5df1e82f\>: "Instrument Sans",
+        sans-serif;
+      --_sizes---gap--lg-gap\<deleted\|variable-58f2af4d-9bc7-8e1d-6156-c813169d0f2a\>: 1.5625rem;
+      --_sizes---gap--sm-gap\<deleted\|variable-a5c3fd6a-6d9d-f781-46c5-32fcf74b6ec4\>: 1.1875rem;
+      --_sizes---spacing--3x\<deleted\|variable-6677e0d4-5937-96aa-9e51-9c560e247918\>: 3rem;
+      --_sizes---spacing--1-25x\<deleted\|variable-62402071-0de5-e348-93f6-ed3d7b4d0af9\>: 1.25rem;
+      --_sizes---spacing--0-5x\<deleted\|variable-7aa45ea7-9d77-e74b-0891-be025c73d3e8\>: 0.5rem;
+      --_sizes---spacing--1-5x\<deleted\|variable-b005bb75-1d6d-0490-a4d1-8447e9f122ba\>: 1.5rem;
+      --_sizes---card--card-radius\<deleted\|variable-d1d9def0-09b6-e085-adb4-415ff71b1837\>: 1rem;
+      --_sizes---container--container-width\<deleted\|variable-0f099dbf-3170-5df0-144f-09079c20e580\>: 1280px;
+      --_sizes---container--container-padding-horizontal\<deleted\|variable-c31b5680-5455-05ae-5793-894239d6eb82\>: var(
+        --_sizes---spacing--1x\<deleted\|variable-94f05e1f-30d4-35e4-7c09-b11a4890de82\>
+      );
+      --_sizes---container--container-lg-width\<deleted\|variable-2baaf0da-fce6-e871-67d0-ed384345d440\>: 1440px;
+      --_sizes---container--container-sm-width\<deleted\|variable-495ba2e1-b27f-0a58-60d3-d750b81dc018\>: 1000px;
+      --_sizes---section--section-padding-vertical\<deleted\|variable-403f1929-d9bb-fad2-10d8-e2d752e03228\>: var(
+        --_sizes---spacing--5x\<deleted\|variable-52c0e9d3-d68b-1ccc-0f8f-7aea9d33ed62\>
+      );
+      --_sizes---gap--xs-gap\<deleted\|variable-69d9a566-d03d-c686-6cc1-458d89af31ee\>: 1rem;
+      --_sizes---gap--md-gap\<deleted\|variable-c9d259d0-4dda-25e2-94db-cc70ba2a18da\>: 1.3125rem;
+      --_sizes---button--button-padding-vertical\<deleted\|variable-b4722a2d-68c3-5336-6d12-691e3c17353f\>: 1em;
+      --_sizes---button--button-padding-horizontal\<deleted\|variable-5d10fdc3-fad7-6dfe-c606-ad122eeeabb9\>: 1.5em;
+      --_sizes---button--button-radius\<deleted\|variable-f4a4102a-be74-95a5-8842-6b58a2d06980\>: 0.75rem;
+      --_sizes---spacing--0-75x\<deleted\|variable-41906af7-cd4e-77c2-d019-0b0a68630c99\>: 0.75rem;
+      --_sizes---input--input-padding-vertical\<deleted\|variable-92357c13-4872-b961-84af-a3883c76ddef\>: var(
+        --_sizes---spacing--1x\<deleted\|variable-94f05e1f-30d4-35e4-7c09-b11a4890de82\>
+      );
+      --_sizes---input--input-padding-horizontal\<deleted\|variable-62c15f5b-27cd-ecef-3786-ae68c48e0971\>: var(
+        --_sizes---spacing--1x\<deleted\|variable-94f05e1f-30d4-35e4-7c09-b11a4890de82\>
+      );
+      --_sizes---input--input-radius\<deleted\|variable-bfe07730-3c22-c8ec-8def-37574d82d5cb\>: 0.75rem;
+      --_sizes---spacing--1x\<deleted\|variable-94f05e1f-30d4-35e4-7c09-b11a4890de82\>: 1rem;
+      --_sizes---spacing--4x\<deleted\|variable-10bed8d9-1f24-3a4a-ef03-1b94e2f1d616\>: 4rem;
+      --_sizes---radius--round\<deleted\|variable-54d1b58c-1785-aa83-8181-4c4ceb632f20\>: 100rem;
+      --_sizes---spacing--2x\<deleted\|variable-e3765e73-940e-c629-3f79-079eb33de333\>: 2rem;
+      --_sizes---spacing--5x\<deleted\|variable-52c0e9d3-d68b-1ccc-0f8f-7aea9d33ed62\>: 5rem;
+      --_sizes---image--image-radius\<deleted\|variable-4795d331-425e-4c9d-b961-b85b1e4804c2\>: var(
+        --_sizes---card--card-radius\<deleted\|variable-d1d9def0-09b6-e085-adb4-415ff71b1837\>
+      );
+      --_sizes---card--card-padding\<deleted\|variable-2611e75a-0549-9bee-4528-e3dcfef5c03c\>: var(
+        --_sizes---spacing--1-5x\<deleted\|variable-b005bb75-1d6d-0490-a4d1-8447e9f122ba\>
+      );
+      --_sizes---gap--xxs-gap\<deleted\|variable-734c38eb-e993-39b2-b94b-37b761011055\>: 0.125rem;
+      --_sizes---spacing--0-25x\<deleted\|variable-56135a8d-1e63-cb3f-3260-39ae27ab11b4\>: 0.25rem;
+      --_sizes---radius--sm-radius\<deleted\|variable-d33c3bd6-d068-5a1a-0743-c8a14edc0e53\>: 0.25rem;
+      --_sizes---tag--tag-padding-horizontal\<deleted\|variable-5b28ca4e-5ecd-8c65-92db-be919864938e\>: var(
+        --_sizes---spacing--0-5x\<deleted\|variable-7aa45ea7-9d77-e74b-0891-be025c73d3e8\>
+      );
+      --_sizes---tag--tag-radius\<deleted\|variable-b24eb7e1-86ac-43d5-2959-b81c21076b40\>: 0.75rem;
+      --_sizes---width--md\<deleted\|variable-a57a2aa5-4a3a-f768-916e-c7b8ae90e38f\>: 40rem;
+      --_sizes---gap--xl-gap\<deleted\|variable-d5710b51-4e84-9771-dd22-7808e4080de4\>: 1.8125rem;
+      --_sizes---width--xs\<deleted\|variable-6c1f2eb2-810d-c4ac-9768-6a161bf867eb\>: 25rem;
+      --_sizes---radius--md-radius\<deleted\|variable-53e19fea-07d6-fb5a-6f43-e27fd5269fca\>: 0.5rem;
+      --_sizes---card--card-padding-sm\<deleted\|variable-c9d97a8d-af5a-5c60-bca0-e4f94e0ea703\>: var(
+        --_sizes---spacing--1x\<deleted\|variable-94f05e1f-30d4-35e4-7c09-b11a4890de82\>
+      );
+      --_sizes---gap--xxl-gap\<deleted\|variable-0d588c77-aeec-859a-0558-22e9fc1224c0\>: 3.625rem;
+      --_sizes---spacing--8x\<deleted\|variable-73d8d66f-56b3-fd90-948a-1e48711ea322\>: 8rem;
+      --_sizes---spacing--7x\<deleted\|variable-878978b1-1556-77bd-f096-cd93b36b2718\>: 7rem;
+    }
+  }
+  @media screen and (max-width: 479px) {
+    body {
+      --_typography---eyebrow--eyebrow-font\<deleted\|variable-c282b280-23f7-5554-6afa-100fe7f53115\>: var(
+        --_typography---font--body-font\<deleted\|variable-5013f8bf-87bf-ab4b-60f0-3af5573f9b82\>
+      );
+      --_typography---eyebrow--eyebrow-size\<deleted\|variable-f85ce070-5eb9-178e-5014-a7df3cc11ac3\>: 0.8rem;
+      --_typography---eyebrow--eyebrow-line-height\<deleted\|variable-5f84ceaf-c34e-d3b3-fff4-c69a98a4e6e3\>: 1.3em;
+      --_typography---base-typography--base-font-weight\<deleted\|variable-b25992e2-46af-5923-dc50-a0807b037262\>: 400;
+      --_typography---eyebrow--eyebrow-letter-spacing\<deleted\|variable-8b24202b-3572-4f08-507a-caf8f87e93f9\>: 0.01em;
+      --_typography---h0-heading--h0-margin-bottom\<deleted\|variable-44b37bbc-d26f-d8e2-eb7f-7058f7710adb\>: 0.5em;
+      --_typography---font--heading-font\<deleted\|variable-8a4d810e-95bc-3cea-45ef-a51d1a99109a\>: "Plus Jakarta Sans",
+        sans-serif;
+      --_typography---h0-heading--h0-size\<deleted\|variable-fa6f74b9-20fc-8d34-5848-41505f8b1efd\>: 2.87rem;
+      --_typography---h0-heading--h0-line-height\<deleted\|variable-e6be96ed-7238-4b4b-f86a-bf8ee0a7f041\>: 1.2em;
+      --_typography---h0-heading--h0-weight\<deleted\|variable-ebe572f3-d18b-354f-3cd7-6fd7f67d63aa\>: 600;
+      --_typography---h0-heading--h0-letter-spacing\<deleted\|variable-35a972cb-f813-329c-20d7-d801a15c8b71\>: -0.01em;
+      --_typography---h1-heading--h1-margin-bottom\<deleted\|variable-e3d8c500-83db-f395-310d-9c7e6cdfb8e5\>: 0.5em;
+      --_typography---h1-heading--h1-size\<deleted\|variable-c5c887ac-cb05-900e-010f-440d19d73897\>: 2.15rem;
+      --_typography---h1-heading--h1-line-height\<deleted\|variable-96a60bd5-04aa-977d-4fe0-ffb15316ec89\>: 1.2em;
+      --_typography---h1-heading--h1-weight\<deleted\|variable-12109737-4984-0219-9d40-6fb07fa63123\>: 600;
+      --_typography---h1-heading--h1-letter-spacing\<deleted\|variable-51af70e6-c6f8-4308-0f10-f8115dee22ec\>: -0.01em;
+      --_typography---h2-heading--h2-margin-bottom\<deleted\|variable-45593710-d188-f32e-abfc-42e3bb4f6e67\>: 0.5em;
+      --_typography---h2-heading--h2-size\<deleted\|variable-99f5e6d0-b4ef-72fe-a3fc-ba5e3027b22b\>: 1.21rem;
+      --_typography---h2-heading--h2-line-height\<deleted\|variable-cc60588e-8775-38b2-5299-cb643261a287\>: 1.04em;
+      --_typography---h2-heading--h2-weight\<deleted\|variable-ba1f1f0a-df59-dc02-3062-7781b5f544eb\>: 600;
+      --_typography---h2-heading--h2-letter-spacing\<deleted\|variable-d295dd98-e578-024e-361c-010016f0ef15\>: -0.01em;
+      --_typography---h3-heading--h3-margin-bottom\<deleted\|variable-62961c24-1054-9e54-b791-74bbf8d4e937\>: 0.5em;
+      --_typography---h3-heading--h3-size\<deleted\|variable-7658f57a-a30b-62cd-fae5-9a006af02a38\>: 0.91rem;
+      --_typography---h3-heading--h3-line-height\<deleted\|variable-c43b4e84-bc5c-2c5d-8902-7e4c35d1aa4f\>: 1.5em;
+      --_typography---h3-heading--h3-weight\<deleted\|variable-73aa8b7c-8815-d2f5-c98b-052e2d08b552\>: 600;
+      --_typography---h3-heading--h3-letter-spacing\<deleted\|variable-093fd42b-5271-c002-8842-b1f3f2267acf\>: -0.01em;
+      --_typography---h4-heading--h4-margin-bottom\<deleted\|variable-22bc9768-3888-5e32-80a2-b2736fe18f63\>: 0.5em;
+      --_typography---h4-heading--h4-size\<deleted\|variable-c549c516-6102-fc92-78ed-867df8276120\>: 0.97rem;
+      --_typography---h4-heading--h4-line-height\<deleted\|variable-50c4f1a6-da57-e330-d398-152405c9c4c6\>: 1.5em;
+      --_typography---h4-heading--h4-weight\<deleted\|variable-c9516af2-628d-6761-100d-237f73710493\>: 600;
+      --_typography---h4-heading--h4-letter-spacing\<deleted\|variable-dd7430da-1a5e-c911-d467-1c45fa1fe69b\>: -0.01em;
+      --_typography---h6-heading--h6-margin-bottom\<deleted\|variable-453fbc11-776a-c243-acbb-4986e0d637f1\>: 0.5em;
+      --_typography---h6-heading--h6-size\<deleted\|variable-c018a432-1806-6f2f-32d4-45de13c9851c\>: 0.75rem;
+      --_typography---h6-heading--h6-line-height\<deleted\|variable-fdafd25a-f427-2ce3-00a4-086463afd823\>: 1.5em;
+      --_typography---h6-heading--h6-weight\<deleted\|variable-b95ee89c-c7db-0710-475a-702c5488728a\>: 600;
+      --_typography---h6-heading--h6-letter-spacing\<deleted\|variable-cb7517d8-65c9-6123-465c-f97d02f9f62e\>: 0.1em;
+      --_typography---base-typography--base-margin-bottom\<deleted\|variable-863ed195-5cf4-7032-d8a5-87b3f12e27d1\>: 0.75em;
+      --_typography---font--body-font\<deleted\|variable-5013f8bf-87bf-ab4b-60f0-3af5573f9b82\>: "Instrument Sans",
+        sans-serif;
+      --_typography---text-lg--lg-text-size\<deleted\|variable-01c0d2af-6bca-afd7-b0e4-6363e55c6b79\>: 1.1rem;
+      --_typography---text-lg--lg-text-line-height\<deleted\|variable-00d8950c-d7df-3ed5-3888-a10b486d2e75\>: 1.6em;
+      --_typography---text-lg--lg-text-letter-spacing\<deleted\|variable-0e4fc900-c928-3227-1664-21fcc7b2b60f\>: 0em;
+      --_typography---text-xl--xl-text-size\<deleted\|variable-41138960-da5f-0cee-c799-4e2a51eae4fc\>: 1.2rem;
+      --_typography---text-xl--xl-text-line-height\<deleted\|variable-cf9ea864-1d9a-6fe0-adcc-1107b8d5ad78\>: 1.6em;
+      --_typography---text-xl--xl-text-letter-spacing\<deleted\|variable-05654652-772b-94a8-9297-421f839d3c8c\>: 0em;
+      --_typography---text-sm--sm-text-size\<deleted\|variable-6b61a110-861d-f86e-aaf1-862003a3584a\>: 0.88rem;
+      --_typography---text-sm--sm-text-line-height\<deleted\|variable-ffbe6256-401e-ca58-2d8c-9f1654cf1a0a\>: 1.6em;
+      --_typography---text-sm--sm-text-letter-spacing\<deleted\|variable-049a4879-14e7-bf90-64c7-0b70c08debde\>: 0em;
+      --_typography---button--button-font\<deleted\|variable-1e70b97c-0a7b-0327-3080-ab06ce04e878\>: var(
+        --_typography---font--button-font\<deleted\|variable-90acfb11-9bdc-5511-2403-302c5df1e82f\>
+      );
+      --_typography---base-typography--base-font-size\<deleted\|variable-b7dc3fff-2778-d916-9912-2478a5e84c2a\>: 1rem;
+      --_typography---tag--tag-size\<deleted\|variable-e712f014-3432-2ba3-c520-3021097cc53a\>: 0.75rem;
+      --_typography---h5-heading--h5-weight\<deleted\|variable-4bc08b44-ba2c-72eb-e4ff-dbecb73123b0\>: 600;
+      --_typography---base-typography--base-font-weight-bold\<deleted\|variable-255129a5-1f67-f61b-eec7-2308f7ab4d8e\>: 600;
+      --_typography---blockquote--blockquote-font\<deleted\|variable-cb4e3431-76ef-d97a-080a-6ac560fa0d93\>: var(
+        --_typography---font--body-font\<deleted\|variable-5013f8bf-87bf-ab4b-60f0-3af5573f9b82\>
+      );
+      --_typography---blockquote--blockquote-size\<deleted\|variable-57374c63-26ac-6e18-bcf3-765c723aaee0\>: ;
+      --_typography---blockquote--blockquote-line-height\<deleted\|variable-4a69b609-cf94-f7cc-209a-f046276c28c6\>: 1.5em;
+      --_typography---blockquote--blockquote-letter-spacing\<deleted\|variable-7e7c0284-c412-809a-1123-f2cdeb50157c\>: 0.01em;
+      --_typography---text--text-size\<deleted\|variable-5c9a1815-77d3-fdbe-cd13-940ddc5a4f2a\>: 1rem;
+      --_typography---font--button-font\<deleted\|variable-90acfb11-9bdc-5511-2403-302c5df1e82f\>: "Instrument Sans",
+        sans-serif;
+      --_sizes---gap--lg-gap\<deleted\|variable-58f2af4d-9bc7-8e1d-6156-c813169d0f2a\>: 1.5625rem;
+      --_sizes---gap--sm-gap\<deleted\|variable-a5c3fd6a-6d9d-f781-46c5-32fcf74b6ec4\>: 1.1875rem;
+      --_sizes---spacing--3x\<deleted\|variable-6677e0d4-5937-96aa-9e51-9c560e247918\>: 3rem;
+      --_sizes---spacing--1-25x\<deleted\|variable-62402071-0de5-e348-93f6-ed3d7b4d0af9\>: 1.25rem;
+      --_sizes---spacing--0-5x\<deleted\|variable-7aa45ea7-9d77-e74b-0891-be025c73d3e8\>: 0.5rem;
+      --_sizes---spacing--1-5x\<deleted\|variable-b005bb75-1d6d-0490-a4d1-8447e9f122ba\>: 1.5rem;
+      --_sizes---card--card-radius\<deleted\|variable-d1d9def0-09b6-e085-adb4-415ff71b1837\>: 1rem;
+      --_sizes---container--container-width\<deleted\|variable-0f099dbf-3170-5df0-144f-09079c20e580\>: 1280px;
+      --_sizes---container--container-padding-horizontal\<deleted\|variable-c31b5680-5455-05ae-5793-894239d6eb82\>: var(
+        --_sizes---spacing--1x\<deleted\|variable-94f05e1f-30d4-35e4-7c09-b11a4890de82\>
+      );
+      --_sizes---container--container-lg-width\<deleted\|variable-2baaf0da-fce6-e871-67d0-ed384345d440\>: 1440px;
+      --_sizes---container--container-sm-width\<deleted\|variable-495ba2e1-b27f-0a58-60d3-d750b81dc018\>: 1000px;
+      --_sizes---section--section-padding-vertical\<deleted\|variable-403f1929-d9bb-fad2-10d8-e2d752e03228\>: var(
+        --_sizes---spacing--4x\<deleted\|variable-10bed8d9-1f24-3a4a-ef03-1b94e2f1d616\>
+      );
+      --_sizes---gap--xs-gap\<deleted\|variable-69d9a566-d03d-c686-6cc1-458d89af31ee\>: 1rem;
+      --_sizes---gap--md-gap\<deleted\|variable-c9d259d0-4dda-25e2-94db-cc70ba2a18da\>: 1.3125rem;
+      --_sizes---button--button-padding-vertical\<deleted\|variable-b4722a2d-68c3-5336-6d12-691e3c17353f\>: 1em;
+      --_sizes---button--button-padding-horizontal\<deleted\|variable-5d10fdc3-fad7-6dfe-c606-ad122eeeabb9\>: 1.5em;
+      --_sizes---button--button-radius\<deleted\|variable-f4a4102a-be74-95a5-8842-6b58a2d06980\>: 0.75rem;
+      --_sizes---spacing--0-75x\<deleted\|variable-41906af7-cd4e-77c2-d019-0b0a68630c99\>: 0.75rem;
+      --_sizes---input--input-padding-vertical\<deleted\|variable-92357c13-4872-b961-84af-a3883c76ddef\>: var(
+        --_sizes---spacing--1x\<deleted\|variable-94f05e1f-30d4-35e4-7c09-b11a4890de82\>
+      );
+      --_sizes---input--input-padding-horizontal\<deleted\|variable-62c15f5b-27cd-ecef-3786-ae68c48e0971\>: var(
+        --_sizes---spacing--1x\<deleted\|variable-94f05e1f-30d4-35e4-7c09-b11a4890de82\>
+      );
+      --_sizes---input--input-radius\<deleted\|variable-bfe07730-3c22-c8ec-8def-37574d82d5cb\>: 0.75rem;
+      --_sizes---spacing--1x\<deleted\|variable-94f05e1f-30d4-35e4-7c09-b11a4890de82\>: 1rem;
+      --_sizes---spacing--4x\<deleted\|variable-10bed8d9-1f24-3a4a-ef03-1b94e2f1d616\>: 4rem;
+      --_sizes---radius--round\<deleted\|variable-54d1b58c-1785-aa83-8181-4c4ceb632f20\>: 100rem;
+      --_sizes---spacing--2x\<deleted\|variable-e3765e73-940e-c629-3f79-079eb33de333\>: 2rem;
+      --_sizes---spacing--5x\<deleted\|variable-52c0e9d3-d68b-1ccc-0f8f-7aea9d33ed62\>: 5rem;
+      --_sizes---image--image-radius\<deleted\|variable-4795d331-425e-4c9d-b961-b85b1e4804c2\>: var(
+        --_sizes---card--card-radius\<deleted\|variable-d1d9def0-09b6-e085-adb4-415ff71b1837\>
+      );
+      --_sizes---card--card-padding\<deleted\|variable-2611e75a-0549-9bee-4528-e3dcfef5c03c\>: var(
+        --_sizes---spacing--1x\<deleted\|variable-94f05e1f-30d4-35e4-7c09-b11a4890de82\>
+      );
+      --_sizes---gap--xxs-gap\<deleted\|variable-734c38eb-e993-39b2-b94b-37b761011055\>: 0.125rem;
+      --_sizes---spacing--0-25x\<deleted\|variable-56135a8d-1e63-cb3f-3260-39ae27ab11b4\>: 0.25rem;
+      --_sizes---radius--sm-radius\<deleted\|variable-d33c3bd6-d068-5a1a-0743-c8a14edc0e53\>: 0.25rem;
+      --_sizes---tag--tag-padding-horizontal\<deleted\|variable-5b28ca4e-5ecd-8c65-92db-be919864938e\>: var(
+        --_sizes---spacing--0-5x\<deleted\|variable-7aa45ea7-9d77-e74b-0891-be025c73d3e8\>
+      );
+      --_sizes---tag--tag-radius\<deleted\|variable-b24eb7e1-86ac-43d5-2959-b81c21076b40\>: 0.75rem;
+      --_sizes---width--md\<deleted\|variable-a57a2aa5-4a3a-f768-916e-c7b8ae90e38f\>: 40rem;
+      --_sizes---gap--xl-gap\<deleted\|variable-d5710b51-4e84-9771-dd22-7808e4080de4\>: 1.8125rem;
+      --_sizes---width--xs\<deleted\|variable-6c1f2eb2-810d-c4ac-9768-6a161bf867eb\>: 25rem;
+      --_sizes---radius--md-radius\<deleted\|variable-53e19fea-07d6-fb5a-6f43-e27fd5269fca\>: 0.5rem;
+      --_sizes---card--card-padding-sm\<deleted\|variable-c9d97a8d-af5a-5c60-bca0-e4f94e0ea703\>: var(
+        --_sizes---spacing--1-5x\<deleted\|variable-b005bb75-1d6d-0490-a4d1-8447e9f122ba\>
+      );
+      --_sizes---gap--xxl-gap\<deleted\|variable-0d588c77-aeec-859a-0558-22e9fc1224c0\>: 3.625rem;
+      --_sizes---spacing--8x\<deleted\|variable-73d8d66f-56b3-fd90-948a-1e48711ea322\>: 8rem;
+      --_sizes---spacing--7x\<deleted\|variable-878978b1-1556-77bd-f096-cd93b36b2718\>: 7rem;
+    }
+  }
+}
