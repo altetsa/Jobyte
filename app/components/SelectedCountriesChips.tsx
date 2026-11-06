@@ -22,9 +22,9 @@ export function SelectedCountriesChips({
       <button
         type="button"
         onClick={onOpenModal}
-        className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-white border border-black/[0.08] text-sm font-medium text-[#868685] hover:border-[#163300]/50 hover:bg-[#f6f8f6] hover:text-[#163300] transition-all cursor-pointer"
+        className="inline-flex items-center gap-2 h-10 px-4 rounded-[100px] bg-white border border-[#CED0D4] text-sm font-medium text-[#65676B] hover:border-[#0064E0] hover:bg-white hover:text-[#0064E0] hover:shadow-[0_0_0_3px_rgba(0,100,224,0.15)] transition-all cursor-pointer"
       >
-        <Globe className="size-4" />
+        <Globe className="size-4 text-[#0064E0]" />
         <span>Страна</span>
       </button>
     )
@@ -40,7 +40,7 @@ export function SelectedCountriesChips({
         return (
           <span
             key={code}
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-[#163300] text-white text-sm font-medium"
+            className="inline-flex items-center gap-1.5 h-10 px-3 rounded-[100px] bg-[#0064E0] text-white text-sm font-medium"
           >
             <span className="flex items-center gap-1">
               {country?.flag}
@@ -49,7 +49,7 @@ export function SelectedCountriesChips({
             <button
               type="button"
               onClick={() => onRemove(code)}
-              className="size-5 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+              className="size-6 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors"
               aria-label={`Убрать ${country?.name}`}
             >
               <X className="size-3.5" />
@@ -61,7 +61,7 @@ export function SelectedCountriesChips({
         <button
           type="button"
           onClick={onOpenModal}
-          className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-white border border-black/[0.08] text-sm font-medium text-[#868685] hover:border-[#163300]/50 hover:bg-[#f6f8f6] hover:text-[#163300] transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 h-10 px-3 rounded-[100px] bg-white border border-[#CED0D4] text-sm font-medium text-[#65676B] hover:border-[#0064E0] hover:bg-white hover:text-[#0064E0] hover:shadow-[0_0_0_3px_rgba(0,100,224,0.15)] transition-all cursor-pointer"
         >
           <span>+{hiddenCount}</span>
         </button>
@@ -70,9 +70,9 @@ export function SelectedCountriesChips({
         <button
           type="button"
           onClick={onOpenModal}
-          className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-white border border-black/[0.08] text-sm font-medium text-[#868685] hover:border-[#163300]/50 hover:bg-[#f6f8f6] hover:text-[#163300] transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 h-10 px-3 rounded-[100px] bg-white border border-[#CED0D4] text-sm font-medium text-[#65676B] hover:border-[#0064E0] hover:bg-white hover:text-[#0064E0] hover:shadow-[0_0_0_3px_rgba(0,100,224,0.15)] transition-all cursor-pointer"
         >
-          <Globe className="size-4" />
+          <Globe className="size-4 text-[#0064E0]" />
           <span>+ Добавить</span>
         </button>
       )}
