@@ -25,6 +25,9 @@ import { NavigationModal } from "../components/NavigationModal"
 import { AstryxSortDropdown, SortOption } from "../components/AstryxSortDropdown"
 import { useCardWidth } from "../components/useCardWidth"
 import { CompanyLogo } from "../components/CompanyLogo"
+import { CountrySelectorModal } from "../components/CountrySelectorModal"
+import { SelectedCountriesChips } from "../components/SelectedCountriesChips"
+import { COUNTRIES, type CountryCode } from "../components/countries"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
@@ -43,6 +46,8 @@ import {
   Clock,
   Eye,
   Code2,
+  Globe,
+  Check,
 } from "lucide-react"
 
 /**
@@ -158,7 +163,7 @@ export default function VacanciesPage() {
   // 11 Multi-Select Filter States
   const [selectedProfessions, setSelectedProfessions] = useState<string[]>([])
   const [selectedGrades, setSelectedGrades] = useState<string[]>([])
-  const [selectedLocations, setSelectedLocations] = useState<string[]>([])
+  const [selectedLocations, setSelectedLocations] = useState<CountryCode[]>([])
   const [selectedFormats, setSelectedFormats] = useState<string[]>([])
   const [selectedSalaries, setSelectedSalaries] = useState<string[]>([])
   const [selectedCurrencies, setSelectedCurrencies] = useState<string[]>([])
@@ -167,6 +172,9 @@ export default function VacanciesPage() {
   const [selectedPerks, setSelectedPerks] = useState<string[]>([])
   const [selectedStacks, setSelectedStacks] = useState<string[]>([])
   const [selectedContacts, setSelectedContacts] = useState<string[]>([])
+
+  // Modal states
+  const [isCountryModalOpen, setIsCountryModalOpen] = useState(false)
 
   // Modals for Detail (Screen 2) & Direct Apply (Screen 3)
   const [detailVacancy, setDetailVacancy] = useState<Vacancy | null>(null)
@@ -213,6 +221,7 @@ export default function VacanciesPage() {
     setSelectedPerks([])
     setSelectedStacks([])
     setSelectedContacts([])
+    setIsCountryModalOpen(false)
   }
 
   // Dynamic Counters for each tag
@@ -222,13 +231,16 @@ export default function VacanciesPage() {
   const getCountGrade = (g: string) =>
     VACANCIES_DATA.filter((v) => v.grade.toLowerCase().includes(g.toLowerCase())).length
 
-  const getCountLocation = (loc: string) =>
-    VACANCIES_DATA.filter(
+  const getCountLocation = (code: CountryCode) => {
+    const country = COUNTRIES.find((c) => c.code === code)
+    const countryName = country?.name ?? code
+    return VACANCIES_DATA.filter(
       (v) =>
-        loc.includes(v.country) ||
-        v.location.includes(loc) ||
-        (loc.includes("Весь мир") && v.country.includes("Весь мир"))
+        countryName === "Весь мир (Anywhere)"
+          ? v.country.includes("Весь мир")
+          : v.country === countryName || v.location.includes(countryName)
     ).length
+  }
 
   const getCountFormat = (fmt: string) =>
     VACANCIES_DATA.filter((v) => v.workType === fmt).length
@@ -295,12 +307,15 @@ export default function VacanciesPage() {
 
       // 3. Location
       if (selectedLocations.length > 0) {
-        const match = selectedLocations.some(
-          (loc) =>
-            loc.includes(v.country) ||
-            v.location.includes(loc) ||
-            (loc.includes("Весь мир") && v.country.includes("Весь мир"))
-        )
+        const match = selectedLocations.some((code) => {
+          const country = COUNTRIES.find((c) => c.code === code)
+          const countryName = country?.name ?? code
+          return (
+            countryName === "Весь мир (Anywhere)"
+              ? v.country.includes("Весь мир")
+              : v.country === countryName || v.location.includes(countryName)
+          )
+        })
         if (!match) return false
       }
 
@@ -441,17 +456,13 @@ export default function VacanciesPage() {
         <label className="text-xs font-semibold text-[#868685]">
           Локация
         </label>
-        <div className="flex flex-wrap gap-1.5">
-          {FILTER_LOCATIONS.map((loc) => (
-            <FilterTagPill
-              key={loc}
-              label={loc}
-              count={getCountLocation(loc)}
-              isActive={selectedLocations.includes(loc)}
-              onClick={() => toggleItem(selectedLocations, setSelectedLocations, loc)}
-            />
-          ))}
-        </div>
+        <SelectedCountriesChips
+          selectedCountries={selectedLocations}
+          onRemove={(code) =>
+            setSelectedLocations((prev) => prev.filter((c) => c !== code))
+          }
+          onOpenModal={() => setIsCountryModalOpen(true)}
+        />
       </div>
 
       {/* 4. Вид формата */}
@@ -975,6 +986,14 @@ export default function VacanciesPage() {
           else if (sec === "Компании") router.push("/companies")
           else if (sec.includes("Рекрутер") || sec.includes("B2B")) router.push("/recruiters")
         }}
+      />
+
+      {/* Country Selector Modal */}
+      <CountrySelectorModal
+        isOpen={isCountryModalOpen}
+        onClose={() => setIsCountryModalOpen(false)}
+        selectedCountries={selectedLocations}
+        onSelect={setSelectedLocations}
       />
     </div>
   )
