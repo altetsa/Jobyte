@@ -1,0 +1,33 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "jobyte",
+	"compatibility_date": "2026-11-06",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "jobyte"
+		}
+	],
+	"images": {
+		"binding": "IMAGES"
+	},
+	"kv_namespaces": [
+		{
+			"binding": "NEXT_INC_CACHE_KV",
+			"id": "eeff30e9834d4399bb6726131b5e69b7",
+			"preview_id": "9f2445d6c53f476f8a44579a407466e9"
+		}
+	],
+	"vars": {
+		"NEXT_PUBLIC_SUPABASE_URL": "https://brztvwvhipxvbtsoyhat.supabase.co"
+	}
+}
