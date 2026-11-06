@@ -2,9 +2,12 @@ import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  output: 'standalone',
+  images: {
+    remotePatterns: [
+      { protocol: 'https', hostname: '**.supabase.co' },
+      { protocol: 'https', hostname: 'assets.jobyte.ru' },
+    ],
+  },
 }
 
 export default nextConfig
-
-import('@opennextjs/cloudflare').then(m => m.initOpenNextCloudflareForDev());
