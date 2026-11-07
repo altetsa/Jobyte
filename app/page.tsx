@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { Header } from "./components/Header"
 import { Hero } from "./components/Hero"
@@ -32,6 +32,18 @@ export default function Page() {
     category: null,
     title: "",
   })
+
+  // Prevent any window/body scrolling on home page
+  useEffect(() => {
+    const origHtmlOverflow = document.documentElement.style.overflow
+    const origBodyOverflow = document.body.style.overflow
+    document.documentElement.style.overflow = "hidden"
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.documentElement.style.overflow = origHtmlOverflow
+      document.body.style.overflow = origBodyOverflow
+    }
+  }, [])
 
   const handleOpenVacancy = (title: string) => {
     router.push("/vacancies")
@@ -68,7 +80,7 @@ export default function Page() {
   }
 
   return (
-    <div className="h-screen h-dvh max-h-screen w-full bg-[#f2f5f4] text-[#163300] relative overflow-hidden flex flex-col justify-between selection:bg-[#9fe870] selection:text-[#163300]">
+    <div className="fixed inset-0 w-full h-full h-dvh max-h-dvh bg-[#f2f5f4] text-[#163300] overflow-hidden flex flex-col justify-between selection:bg-[#9fe870] selection:text-[#163300]">
       {/* Global Noise Overlay Texture */}
       <div className="fixed inset-0 mix-blend-overlay opacity-60 pointer-events-none z-0">
         <img
@@ -154,7 +166,7 @@ export default function Page() {
           </div>
 
           {/* Desktop 3-Column Grid (>= 1024px) with controlled max-width and equal spacing */}
-          <div className="hidden lg:grid lg:grid-cols-3 gap-4 lg:gap-5 xl:gap-5 w-full max-w-[1240px] xl:max-w-[1300px] 2xl:max-w-[1360px] mx-auto h-[430px] lg:h-[440px] xl:h-[460px] max-h-[min(480px,calc(100dvh-210px))] items-stretch">
+          <div className="hidden lg:grid lg:grid-cols-3 gap-4 lg:gap-5 xl:gap-5 w-full max-w-[1240px] xl:max-w-[1300px] 2xl:max-w-[1360px] mx-auto h-[390px] lg:h-[410px] xl:h-[430px] max-h-[min(450px,calc(100dvh-220px))] items-stretch">
             {/* 1. Vacancies Card */}
             <div className="w-full h-full min-w-0">
               <VacancyCard onSelectVacancy={handleOpenVacancy} />
