@@ -33,15 +33,20 @@ export default function Page() {
     title: "",
   })
 
-  // Prevent any window/body scrolling on home page
+  // Prevent any window/body scrolling and eliminate scrollbar gutter on home page
   useEffect(() => {
     const origHtmlOverflow = document.documentElement.style.overflow
     const origBodyOverflow = document.body.style.overflow
+    const origScrollbarGutter = document.documentElement.style.scrollbarGutter
     document.documentElement.style.overflow = "hidden"
     document.body.style.overflow = "hidden"
+    document.documentElement.style.scrollbarGutter = "auto"
+    document.body.style.scrollbarGutter = "auto"
     return () => {
       document.documentElement.style.overflow = origHtmlOverflow
       document.body.style.overflow = origBodyOverflow
+      document.documentElement.style.scrollbarGutter = origScrollbarGutter
+      document.body.style.overflow = ""
     }
   }, [])
 
@@ -80,13 +85,13 @@ export default function Page() {
   }
 
   return (
-    <div className="fixed inset-0 w-full h-full h-dvh max-h-dvh bg-[#f2f5f4] text-[#163300] overflow-hidden flex flex-col justify-between selection:bg-[#9fe870] selection:text-[#163300]">
-      {/* Global Noise Overlay Texture */}
-      <div className="fixed inset-0 mix-blend-overlay opacity-60 pointer-events-none z-0">
+    <div className="fixed inset-0 w-screen h-screen h-dvh max-h-dvh bg-[#f2f5f4] text-[#163300] overflow-hidden flex flex-col justify-between selection:bg-[#9fe870] selection:text-[#163300]">
+      {/* Global Noise Overlay Texture: 100vw x 100vh true full-screen */}
+      <div className="fixed inset-0 w-screen h-screen mix-blend-overlay opacity-60 pointer-events-none z-0">
         <img
           src="/assets/9ff3d.png"
           alt=""
-          className="w-full h-full object-cover block"
+          className="w-full h-full object-cover block min-w-full min-h-full"
         />
       </div>
 

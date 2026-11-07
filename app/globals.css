@@ -54,7 +54,6 @@
 
   html {
     overflow-y: auto;
-    scrollbar-gutter: stable;
   }
 
   html, body, #root {
