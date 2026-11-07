@@ -22,15 +22,6 @@ export const Hero: React.FC = () => {
         />
       </div>
 
-      {/* Decorative Right 3D Silver Chrome Arrow Cursor */}
-      <div className="absolute -right-2 sm:right-4 lg:right-[10%] xl:right-[15%] top-8 sm:top-12 lg:top-[50px] w-[45px] sm:w-[75px] lg:w-[120px] xl:w-[170px] pointer-events-none z-10 rotate-[18.04deg] transition-transform duration-500 hover:scale-105 hover:-translate-y-2 animate-bounce-subtle">
-        <img
-          src="/assets/62b76.png"
-          alt=""
-          className="w-full h-auto object-contain block drop-shadow-xl"
-        />
-      </div>
-
       {/* Main Typography Content */}
       <div className="relative z-10 flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 lg:gap-3 text-center px-2">
         {/* Line 1 (Desktop) / Split on Mobile */}
@@ -126,9 +117,20 @@ export const Hero: React.FC = () => {
             </div>
           </div>
 
-          {/* "в IT" */}
-          <span className="font-['Inter:Semi_Bold'] font-semibold text-[20px] sm:text-[28px] md:text-[34px] lg:text-[40px] xl:text-[46px] leading-[1.15] text-[#454745] tracking-[-0.576px]">
-            в IT
+          {/* "в IT" with tightly anchored 3D balloon arrow on 'T' */}
+          <span className="font-['Inter:Semi_Bold'] font-semibold text-[20px] sm:text-[28px] md:text-[34px] lg:text-[40px] xl:text-[46px] leading-[1.15] text-[#454745] tracking-[-0.576px] inline-flex items-center">
+            <span>в I</span>
+            <span className="relative inline-block ml-0.5">
+              T
+              {/* 3D Chrome Balloon Arrow Cursor: tightly positioned next to 'T' with slight overlap */}
+              <span className="absolute -top-3 sm:-top-4 md:-top-5 lg:-top-6 xl:-top-7 left-[32%] sm:left-[35%] w-[46px] sm:w-[66px] md:w-[82px] lg:w-[98px] xl:w-[114px] pointer-events-none z-20 rotate-[18.04deg] transition-transform duration-500 animate-bounce-subtle select-none block">
+                <img
+                  src="/assets/62b76.png"
+                  alt=""
+                  className="w-full h-auto object-contain block drop-shadow-xl"
+                />
+              </span>
+            </span>
           </span>
         </div>
       </div>
