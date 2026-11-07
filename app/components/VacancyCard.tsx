@@ -184,14 +184,6 @@ export const VacancyCard: React.FC<VacancyCardProps> = ({ onSelectVacancy }) => 
             </div>
           </div>
         </div>
-
-        {/* 4. "and more..." Link/Button */}
-        <a
-          href="/vacancies"
-          className="px-3 py-1 rounded-full text-[#163300] font-['Inter:Semi_Bold'] font-semibold text-[11px] sm:text-[12px] leading-[16px] hover:bg-black/5 active:scale-95 transition-all cursor-pointer"
-        >
-          and more...
-        </a>
       </div>
     </div>
   )
