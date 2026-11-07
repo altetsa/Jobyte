@@ -51,6 +51,8 @@ import {
   Globe,
   Check,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react"
 
 /**
@@ -345,19 +347,6 @@ function VacanciesContent() {
     }))
   }
 
-  const areAllCollapsed = useMemo(() => {
-    return ALL_FILTER_SECTIONS.every((key) => Boolean(collapsedSections[key]))
-  }, [collapsedSections])
-
-  const toggleAllSections = () => {
-    const nextState = !areAllCollapsed
-    const updated: Record<string, boolean> = {}
-    ALL_FILTER_SECTIONS.forEach((key) => {
-      updated[key] = nextState
-    })
-    setCollapsedSections(updated)
-  }
-
   // Generic toggle helper
   const toggleItem = (
     current: string[],
@@ -536,6 +525,58 @@ function VacanciesContent() {
     selectedStacks,
     selectedContacts,
   ])
+
+  // Active Filter Chips Horizontal Scroll Navigation
+  const chipsScrollRef = React.useRef<HTMLDivElement>(null)
+  const [canScrollLeft, setCanScrollLeft] = useState(false)
+  const [canScrollRight, setCanScrollRight] = useState(false)
+
+  const checkChipsScroll = React.useCallback(() => {
+    const el = chipsScrollRef.current
+    if (!el) return
+    const hasOverflow = el.scrollWidth > el.clientWidth + 2
+    setCanScrollLeft(el.scrollLeft > 4)
+    setCanScrollRight(hasOverflow && el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
+  }, [])
+
+  useEffect(() => {
+    // Initial check with short timeout to ensure layout/DOM calculation
+    const timer = setTimeout(checkChipsScroll, 50)
+    const el = chipsScrollRef.current
+    if (!el) return () => clearTimeout(timer)
+
+    el.addEventListener("scroll", checkChipsScroll, { passive: true })
+    window.addEventListener("resize", checkChipsScroll)
+
+    // Allow horizontal scrolling via vertical mouse wheel
+    const handleWheel = (e: WheelEvent) => {
+      if (e.deltaY !== 0 && el.scrollWidth > el.clientWidth) {
+        e.preventDefault()
+        el.scrollLeft += e.deltaY * 0.9
+        checkChipsScroll()
+      }
+    }
+    el.addEventListener("wheel", handleWheel, { passive: false })
+
+    return () => {
+      clearTimeout(timer)
+      el.removeEventListener("scroll", checkChipsScroll)
+      window.removeEventListener("resize", checkChipsScroll)
+      el.removeEventListener("wheel", handleWheel)
+    }
+  }, [checkChipsScroll, activeFilterChips.length])
+
+  const scrollChipsLeft = () => {
+    if (chipsScrollRef.current) {
+      chipsScrollRef.current.scrollBy({ left: -260, behavior: "smooth" })
+    }
+  }
+
+  const scrollChipsRight = () => {
+    if (chipsScrollRef.current) {
+      chipsScrollRef.current.scrollBy({ left: 260, behavior: "smooth" })
+    }
+  }
 
   // Dynamic Counters for each tag
   const getCountProfession = (p: string) =>
@@ -963,14 +1004,6 @@ function VacanciesContent() {
           ))}
         </div>
       </FilterSection>
-
-      {/* Safety badge */}
-      <div className="flex items-start gap-2 bg-[#f8f7f1] rounded-xl p-3 border border-black/[0.06] text-[11px] text-[#454745] leading-relaxed mt-2">
-        <ShieldCheck className="size-4 shrink-0 text-emerald-800 mt-0.5" />
-        <span>
-          Все вакансии проверены модераторами Jobyte и имеют прямое подтверждение от нанимающих команд.
-        </span>
-      </div>
     </>
   )
 
@@ -1105,38 +1138,35 @@ function VacanciesContent() {
                 )}
               </div>
 
-              <div className="flex items-center gap-2">
+              {totalActiveFilters > 0 && (
                 <button
                   type="button"
-                  onClick={toggleAllSections}
-                  className="text-xs text-[#868685] hover:text-[#163300] transition-colors cursor-pointer font-medium"
-                  title={areAllCollapsed ? "Развернуть все секции" : "Свернуть все секции"}
+                  onClick={handleResetAllFilters}
+                  className="inline-flex items-center gap-1 text-xs text-[#868685] hover:text-[#163300] transition-colors cursor-pointer font-medium"
+                  title="Сбросить все выбранные фильтры"
                 >
-                  {areAllCollapsed ? "Развернуть" : "Свернуть"}
+                  <RotateCcw className="size-3" />
+                  <span>Сбросить</span>
                 </button>
-                {totalActiveFilters > 0 && (
-                  <>
-                    <span className="text-black/20 text-xs">•</span>
-                    <button
-                      type="button"
-                      onClick={handleResetAllFilters}
-                      className="inline-flex items-center gap-1 text-xs text-[#868685] hover:text-[#163300] transition-colors cursor-pointer font-medium"
-                      title="Сбросить все выбранные фильтры"
-                    >
-                      <RotateCcw className="size-3" />
-                      <span>Сбросить</span>
-                    </button>
-                  </>
-                )}
-              </div>
+              )}
             </div>
 
             {/* Sidebar Filter Categories - Scrollable inner area */}
             <div
               style={{ scrollbarGutter: "stable" }}
-              className="flex-1 overflow-y-auto pr-1 pt-3 flex flex-col gap-4 min-h-0 [scrollbar-width:thin] [scrollbar-color:#d5dbd7_transparent]"
+              className="flex-1 overflow-y-auto pr-1 pt-3 pb-3 flex flex-col gap-4 min-h-0 [scrollbar-width:thin] [scrollbar-color:#d5dbd7_transparent]"
             >
               {renderSidebarFilters()}
+            </div>
+
+            {/* Safety badge - Always pinned at the very bottom of the sidebar */}
+            <div className="pt-3 border-t border-black/[0.06] shrink-0 mt-auto">
+              <div className="flex items-start gap-2 bg-[#f8f7f1] rounded-xl p-3 border border-black/[0.06] text-[11px] text-[#454745] leading-relaxed select-none">
+                <ShieldCheck className="size-4 shrink-0 text-emerald-800 mt-0.5" />
+                <span>
+                  Все вакансии проверены модераторами Jobyte и имеют прямое подтверждение от нанимающих команд.
+                </span>
+              </div>
             </div>
           </aside>
 
@@ -1145,7 +1175,7 @@ function VacanciesContent() {
           <main className="flex-1 min-w-0 w-full flex flex-col gap-4 min-h-[1000px]">
             {/* Active Filters Bar: matching search bar height (h-14), full width of vacancies container */}
             {activeFilterChips.length > 0 && (
-              <div className="w-full h-14 min-h-14 bg-white rounded-2xl border border-black/[0.08] shadow-xs px-3.5 sm:px-4 flex items-center justify-between gap-3 select-none animate-in fade-in-50 duration-200">
+              <div className="w-full h-14 min-h-14 bg-white rounded-2xl border border-black/[0.08] shadow-xs px-3 sm:px-4 flex items-center justify-between gap-2.5 sm:gap-3 select-none animate-in fade-in-50 duration-200">
                 {/* Left: Filter Icon & Count */}
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#163300] shrink-0">
                   <SlidersHorizontal className="size-4 text-[#163300]" />
@@ -1155,29 +1185,71 @@ function VacanciesContent() {
                   </span>
                 </div>
 
-                {/* Center: Scrollable Chips Row */}
-                <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden flex-1 min-w-0 py-1">
-                  {activeFilterChips.map((chip) => (
-                    <span
-                      key={chip.id}
-                      className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-[#f4f7f5] hover:bg-[#ebf0ec] text-[#163300] text-xs font-medium border border-black/[0.06] shrink-0 transition-colors"
+                {/* Center: Scrollable Chips Row with Left/Right Nav Buttons and Fades */}
+                <div className="relative flex-1 min-w-0 flex items-center gap-1 sm:gap-1.5">
+                  {/* Left Scroll Button */}
+                  {canScrollLeft && (
+                    <button
+                      type="button"
+                      onClick={scrollChipsLeft}
+                      className="size-7 rounded-full bg-white border border-black/10 shadow-xs hover:bg-[#f4f7f5] hover:border-black/20 text-[#163300] flex items-center justify-center shrink-0 cursor-pointer transition-all duration-150 active:scale-95 z-10"
+                      title="Листать фильтры влево"
+                      aria-label="Листать влево"
                     >
-                      {chip.category && (
-                        <span className="text-[#868685] text-[11px] font-normal hidden lg:inline">
-                          {chip.category}:
-                        </span>
-                      )}
-                      <span className="font-semibold text-[#163300]">{chip.label}</span>
-                      <button
-                        type="button"
-                        onClick={chip.onRemove}
-                        className="size-4 rounded-full flex items-center justify-center text-[#868685] hover:text-[#163300] hover:bg-black/10 transition-colors ml-0.5 cursor-pointer"
-                        title={`Удалить ${chip.label}`}
+                      <ChevronLeft className="size-4 stroke-[2.5]" />
+                    </button>
+                  )}
+
+                  {/* Left Gradient Edge Mask */}
+                  {canScrollLeft && (
+                    <div className="absolute left-8 top-0 bottom-0 w-5 bg-gradient-to-r from-white to-transparent pointer-events-none z-[5]" />
+                  )}
+
+                  {/* Chips Scroll Viewport */}
+                  <div
+                    ref={chipsScrollRef}
+                    className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden w-full py-1 scroll-smooth"
+                  >
+                    {activeFilterChips.map((chip) => (
+                      <span
+                        key={chip.id}
+                        className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-[#f4f7f5] hover:bg-[#ebf0ec] text-[#163300] text-xs font-medium border border-black/[0.06] shrink-0 transition-colors"
                       >
-                        <X className="size-3 stroke-[2.5]" />
-                      </button>
-                    </span>
-                  ))}
+                        {chip.category && (
+                          <span className="text-[#868685] text-[11px] font-normal hidden lg:inline">
+                            {chip.category}:
+                          </span>
+                        )}
+                        <span className="font-semibold text-[#163300]">{chip.label}</span>
+                        <button
+                          type="button"
+                          onClick={chip.onRemove}
+                          className="size-4 rounded-full flex items-center justify-center text-[#868685] hover:text-[#163300] hover:bg-black/10 transition-colors ml-0.5 cursor-pointer"
+                          title={`Удалить ${chip.label}`}
+                        >
+                          <X className="size-3 stroke-[2.5]" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Right Gradient Edge Mask */}
+                  {canScrollRight && (
+                    <div className="absolute right-8 top-0 bottom-0 w-5 bg-gradient-to-l from-white to-transparent pointer-events-none z-[5]" />
+                  )}
+
+                  {/* Right Scroll Button */}
+                  {canScrollRight && (
+                    <button
+                      type="button"
+                      onClick={scrollChipsRight}
+                      className="size-7 rounded-full bg-white border border-black/10 shadow-xs hover:bg-[#f4f7f5] hover:border-black/20 text-[#163300] flex items-center justify-center shrink-0 cursor-pointer transition-all duration-150 active:scale-95 z-10"
+                      title="Листать фильтры вправо"
+                      aria-label="Листать вправо"
+                    >
+                      <ChevronRight className="size-4 stroke-[2.5]" />
+                    </button>
+                  )}
                 </div>
 
                 {/* Right: Quick Reset Button & Found Count */}
@@ -1376,13 +1448,6 @@ function VacanciesContent() {
               <div className="flex items-center gap-3">
                 <button
                   type="button"
-                  onClick={toggleAllSections}
-                  className="text-xs text-[#868685] hover:text-[#163300] transition-colors cursor-pointer font-medium"
-                >
-                  {areAllCollapsed ? "Развернуть" : "Свернуть"}
-                </button>
-                <button
-                  type="button"
                   onClick={() => setIsMobileFilterOpen(false)}
                   className="size-8 rounded-full flex items-center justify-center text-[#868685] hover:bg-black/5"
                 >
@@ -1392,9 +1457,21 @@ function VacanciesContent() {
             </div>
 
             {/* Filter tags in drawer */}
-            {renderSidebarFilters()}
+            <div className="flex-1 overflow-y-auto flex flex-col gap-4 min-h-0 pr-1">
+              {renderSidebarFilters()}
+            </div>
 
-            <div className="pt-4 border-t border-black/[0.08] flex items-center gap-2 mt-auto">
+            {/* Safety badge in drawer */}
+            <div className="pt-2 shrink-0">
+              <div className="flex items-start gap-2 bg-[#f8f7f1] rounded-xl p-3 border border-black/[0.06] text-[11px] text-[#454745] leading-relaxed select-none">
+                <ShieldCheck className="size-4 shrink-0 text-emerald-800 mt-0.5" />
+                <span>
+                  Все вакансии проверены модераторами Jobyte и имеют прямое подтверждение от нанимающих команд.
+                </span>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-black/[0.08] flex items-center gap-2 shrink-0">
               {totalActiveFilters > 0 && (
                 <Button
                   variant="outline"
