@@ -401,6 +401,142 @@ function VacanciesContent() {
     setIsCountryModalOpen(false)
   }
 
+  // Active Filter Chips List for the full-width bar above vacancies
+  const activeFilterChips = useMemo(() => {
+    const chips: {
+      id: string
+      category?: string
+      label: string
+      onRemove: () => void
+    }[] = []
+
+    if (searchQuery.trim()) {
+      chips.push({
+        id: `search-${searchQuery}`,
+        category: "Поиск",
+        label: searchQuery.trim(),
+        onRemove: () => setSearchQuery(""),
+      })
+    }
+
+    selectedProfessions.forEach((prof) => {
+      chips.push({
+        id: `prof-${prof}`,
+        category: "Профессия",
+        label: prof,
+        onRemove: () => toggleItem(selectedProfessions, setSelectedProfessions, prof),
+      })
+    })
+
+    selectedGrades.forEach((grade) => {
+      chips.push({
+        id: `grade-${grade}`,
+        category: "Уровень",
+        label: grade,
+        onRemove: () => toggleItem(selectedGrades, setSelectedGrades, grade),
+      })
+    })
+
+    selectedLocations.forEach((code) => {
+      const country = COUNTRIES.find((c) => c.code === code)
+      const flag = country?.flag ? `${country.flag} ` : ""
+      const name = country?.name || code
+      chips.push({
+        id: `loc-${code}`,
+        category: "Локация",
+        label: `${flag}${name}`,
+        onRemove: () => setSelectedLocations((prev) => prev.filter((c) => c !== code)),
+      })
+    })
+
+    selectedFormats.forEach((fmt) => {
+      chips.push({
+        id: `fmt-${fmt}`,
+        category: "Формат",
+        label: fmt,
+        onRemove: () => toggleItem(selectedFormats, setSelectedFormats, fmt),
+      })
+    })
+
+    selectedSalaries.forEach((sal) => {
+      chips.push({
+        id: `sal-${sal}`,
+        category: "Зарплата",
+        label: sal,
+        onRemove: () => toggleItem(selectedSalaries, setSelectedSalaries, sal),
+      })
+    })
+
+    selectedCurrencies.forEach((cur) => {
+      chips.push({
+        id: `cur-${cur}`,
+        category: "Валюта",
+        label: cur,
+        onRemove: () => toggleItem(selectedCurrencies, setSelectedCurrencies, cur),
+      })
+    })
+
+    selectedEmployment.forEach((emp) => {
+      chips.push({
+        id: `emp-${emp}`,
+        category: "Занятость",
+        label: emp,
+        onRemove: () => toggleItem(selectedEmployment, setSelectedEmployment, emp),
+      })
+    })
+
+    selectedContracts.forEach((contract) => {
+      chips.push({
+        id: `contract-${contract}`,
+        category: "Договор",
+        label: contract,
+        onRemove: () => toggleItem(selectedContracts, setSelectedContracts, contract),
+      })
+    })
+
+    selectedPerks.forEach((perk) => {
+      chips.push({
+        id: `perk-${perk}`,
+        category: "Бонусы",
+        label: perk,
+        onRemove: () => toggleItem(selectedPerks, setSelectedPerks, perk),
+      })
+    })
+
+    selectedStacks.forEach((stack) => {
+      chips.push({
+        id: `stack-${stack}`,
+        category: "Стек",
+        label: stack,
+        onRemove: () => toggleItem(selectedStacks, setSelectedStacks, stack),
+      })
+    })
+
+    selectedContacts.forEach((contact) => {
+      chips.push({
+        id: `contact-${contact}`,
+        category: "Контакт",
+        label: contact,
+        onRemove: () => toggleItem(selectedContacts, setSelectedContacts, contact),
+      })
+    })
+
+    return chips
+  }, [
+    searchQuery,
+    selectedProfessions,
+    selectedGrades,
+    selectedLocations,
+    selectedFormats,
+    selectedSalaries,
+    selectedCurrencies,
+    selectedEmployment,
+    selectedContracts,
+    selectedPerks,
+    selectedStacks,
+    selectedContacts,
+  ])
+
   // Dynamic Counters for each tag
   const getCountProfession = (p: string) =>
     VACANCIES_DATA.filter((v) => v.profession === p).length
@@ -1007,6 +1143,62 @@ function VacanciesContent() {
           {/* ================= RIGHT MAIN AREA: VACANCIES ================= */}
           {/* Vacancies start at the EXACT SAME TOP BASELINE as the filters sidebar */}
           <main className="flex-1 min-w-0 w-full flex flex-col gap-4 min-h-[1000px]">
+            {/* Active Filters Bar: matching search bar height (h-14), full width of vacancies container */}
+            {activeFilterChips.length > 0 && (
+              <div className="w-full h-14 min-h-14 bg-white rounded-2xl border border-black/[0.08] shadow-xs px-3.5 sm:px-4 flex items-center justify-between gap-3 select-none animate-in fade-in-50 duration-200">
+                {/* Left: Filter Icon & Count */}
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#163300] shrink-0">
+                  <SlidersHorizontal className="size-4 text-[#163300]" />
+                  <span className="hidden md:inline">Фильтры:</span>
+                  <span className="size-5 rounded-full bg-[#163300] text-[#9fe870] text-[11px] font-bold flex items-center justify-center">
+                    {activeFilterChips.length}
+                  </span>
+                </div>
+
+                {/* Center: Scrollable Chips Row */}
+                <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden flex-1 min-w-0 py-1">
+                  {activeFilterChips.map((chip) => (
+                    <span
+                      key={chip.id}
+                      className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-[#f4f7f5] hover:bg-[#ebf0ec] text-[#163300] text-xs font-medium border border-black/[0.06] shrink-0 transition-colors"
+                    >
+                      {chip.category && (
+                        <span className="text-[#868685] text-[11px] font-normal hidden lg:inline">
+                          {chip.category}:
+                        </span>
+                      )}
+                      <span className="font-semibold text-[#163300]">{chip.label}</span>
+                      <button
+                        type="button"
+                        onClick={chip.onRemove}
+                        className="size-4 rounded-full flex items-center justify-center text-[#868685] hover:text-[#163300] hover:bg-black/10 transition-colors ml-0.5 cursor-pointer"
+                        title={`Удалить ${chip.label}`}
+                      >
+                        <X className="size-3 stroke-[2.5]" />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+
+                {/* Right: Quick Reset Button & Found Count */}
+                <div className="flex items-center gap-2.5 sm:gap-3 shrink-0 pl-2.5 sm:pl-3 border-l border-black/[0.08]">
+                  <span className="text-xs text-[#868685] hidden xl:inline font-medium">
+                    Найдено: <strong className="text-[#163300]">{filteredVacancies.length}</strong>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleResetAllFilters}
+                    className="text-xs font-semibold text-[#868685] hover:text-[#163300] transition-colors cursor-pointer inline-flex items-center gap-1.5 py-1 px-1.5 rounded-lg hover:bg-black/5"
+                    title="Сбросить все выбранные фильтры"
+                  >
+                    <RotateCcw className="size-3" />
+                    <span className="hidden sm:inline">Сбросить все</span>
+                    <span className="sm:hidden">Сбросить</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
             {/* Vacancies Grid: 4 in a horizontal row on large desktop screens matching Figma 117:3354 */}
             <div
               ref={gridRef}
