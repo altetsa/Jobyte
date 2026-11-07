@@ -122,8 +122,8 @@ export const Hero: React.FC = () => {
             <span>в I</span>
             <span className="relative inline-block ml-0.5">
               T
-              {/* 3D Chrome Balloon Arrow Cursor: tightly positioned next to 'T' with slight overlap */}
-              <span className="absolute -top-3 sm:-top-4 md:-top-5 lg:-top-6 xl:-top-7 left-[32%] sm:left-[35%] w-[46px] sm:w-[66px] md:w-[82px] lg:w-[98px] xl:w-[114px] pointer-events-none z-20 rotate-[18.04deg] transition-transform duration-500 animate-bounce-subtle select-none block">
+              {/* 3D Chrome Balloon Arrow Cursor: positioned at the very bottom of 'T' with slight overlap */}
+              <span className="absolute top-[20%] sm:top-[24%] md:top-[26%] lg:top-[28%] left-[0%] sm:left-[2%] w-[46px] sm:w-[66px] md:w-[82px] lg:w-[98px] xl:w-[114px] pointer-events-none z-20 rotate-[18.04deg] transition-transform duration-500 animate-bounce-subtle select-none block">
                 <img
                   src="/assets/62b76.png"
                   alt=""
