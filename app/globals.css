@@ -52,6 +52,10 @@
     --border: rgba(22, 51, 0, 0.08);
   }
 
+  html {
+    overflow-y: scroll;
+  }
+
   html, body, #root {
     min-height: 100%;
     width: 100%;

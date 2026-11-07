@@ -1,42 +1,67 @@
 "use client"
 
 import React, { useState, useRef, useEffect } from "react"
-import { ChevronDown, ArrowUpDown, Check } from "lucide-react"
+import { ChevronDown, ArrowUpDown, Check, Crown } from "lucide-react"
+
+export type SortValue = string
 
 export interface SortOption<T extends string = string> {
   value: T
   label: string
+  sublabel?: string
+  isPro?: boolean
+  disabled?: boolean
 }
 
 interface AstryxSortDropdownProps<T extends string = string> {
   value: T
   onChange: (value: T) => void
-  options: SortOption<T>[]
+  options?: SortOption<T>[]
   label?: string
   className?: string
   style?: React.CSSProperties
   variant?: "default" | "search"
+  hasSearchQuery?: boolean
+  onProClick?: () => void
 }
 
-/**
- * AstryxSortDropdown Component
- * Implements the Meta Astryx / Jobyte high-craft dropdown standard:
- * - variant="search": h-14, rounded-2xl, border border-black/[0.08] bg-white shadow-xs
- *   Exact same height as search input, card-width matching the right boundary.
- * - variant="default": compact h-10 pill
- */
 export function AstryxSortDropdown<T extends string = string>({
   value,
   onChange,
-  options,
+  options: providedOptions,
   label = "Сортировка",
   className = "",
   style,
   variant = "default",
+  hasSearchQuery = false,
+  onProClick,
 }: AstryxSortDropdownProps<T>) {
   const [isOpen, setIsOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
 
+  const defaultVacancyOptions: SortOption<any>[] = [
+    {
+      value: "newest",
+      label: "Сначала новые",
+    },
+    {
+      value: "relevance",
+      label: "По релевантности",
+      sublabel: "Работает, когда в строке поиска есть текст",
+      disabled: !hasSearchQuery,
+    },
+    {
+      value: "salary_desc",
+      label: "Сначала с высокой ЗП",
+    },
+    {
+      value: "resume_match",
+      label: "Под моё резюме",
+      isPro: true,
+    },
+  ]
+
+  const options = providedOptions || (defaultVacancyOptions as SortOption<T>[])
   const currentOption = options.find((opt) => opt.value === value) || options[0]
 
   useEffect(() => {
@@ -52,6 +77,23 @@ export function AstryxSortDropdown<T extends string = string>({
       document.removeEventListener("mousedown", handleClickOutside)
     }
   }, [isOpen])
+
+  const handleSelect = (option: SortOption<T>) => {
+    if (option.disabled) return
+
+    if (option.isPro) {
+      setIsOpen(false)
+      if (onProClick) {
+        onProClick()
+      } else {
+        alert("Опция «Под моё резюме» доступна в Pro-версии с загруженным резюме.")
+      }
+      return
+    }
+
+    onChange(option.value)
+    setIsOpen(false)
+  }
 
   const isSearch = variant === "search"
 
@@ -77,12 +119,11 @@ export function AstryxSortDropdown<T extends string = string>({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
       >
-        <div className="flex items-center gap-2 min-w-0 truncate">
+        <div className="flex items-center gap-2 shrink-0">
           <ArrowUpDown
             className={`${isSearch ? "size-4 text-[#163300]" : "size-3.5 text-[#163300]/70"} shrink-0`}
           />
-          <span className="text-[#868685] font-normal truncate hidden sm:inline">{label}:</span>
-          <span className="font-semibold text-[#163300] truncate">
+          <span className="font-semibold text-[#163300] whitespace-nowrap">
             {currentOption?.label}
           </span>
         </div>
@@ -97,34 +138,51 @@ export function AstryxSortDropdown<T extends string = string>({
       {isOpen && (
         <div
           className={`absolute right-0 top-full mt-2 ${
-            isSearch ? "w-full min-w-[240px] sm:min-w-[280px]" : "w-60 sm:w-64"
-          } bg-white rounded-2xl border border-black/[0.08] shadow-xl shadow-black/[0.08] p-1.5 z-50 animate-in fade-in-0 zoom-in-95 duration-150`}
+            isSearch ? "w-full min-w-[260px] sm:min-w-[300px]" : "w-64 sm:w-72"
+          } bg-white rounded-2xl border border-black/[0.08] shadow-2xl shadow-black/10 p-2 z-50 animate-in fade-in-0 zoom-in-95 duration-150`}
         >
-          <div className="px-3 py-1.5 text-[11px] font-semibold text-[#868685] uppercase tracking-wider border-b border-black/[0.04] mb-1">
+          <div className="px-3 py-1.5 text-[11px] font-bold text-[#868685] uppercase tracking-wider border-b border-black/[0.04] mb-1">
             {label}
           </div>
           <div className="flex flex-col gap-0.5" role="listbox">
             {options.map((option) => {
               const isSelected = option.value === value
+              const isDisabled = Boolean(option.disabled)
+
               return (
                 <button
                   key={option.value}
                   type="button"
-                  onClick={() => {
-                    onChange(option.value)
-                    setIsOpen(false)
-                  }}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition-all text-left cursor-pointer ${
-                    isSelected
-                      ? "bg-[#163300] text-white font-semibold shadow-xs"
-                      : "text-[#454745] hover:text-[#163300] hover:bg-[#F2F5F4] font-medium"
+                  disabled={isDisabled}
+                  onClick={() => handleSelect(option)}
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-all ${
+                    isDisabled
+                      ? "opacity-45 cursor-not-allowed bg-transparent text-[#868685]"
+                      : isSelected
+                      ? "bg-[#163300] text-white font-semibold shadow-xs cursor-pointer"
+                      : "text-[#163300] hover:bg-[#F2F5F4] font-medium cursor-pointer"
                   }`}
                   role="option"
                   aria-selected={isSelected}
                 >
-                  <span className="truncate pr-2">{option.label}</span>
+                  <div className="flex items-center gap-2 min-w-0 pr-2">
+                    {option.isPro && (
+                      <Crown className={`size-4 shrink-0 ${isSelected ? "text-[#9FE870]" : "text-amber-500"}`} />
+                    )}
+                    <div className="flex flex-col min-w-0">
+                      <span className="text-xs sm:text-sm font-medium truncate">
+                        {option.label}
+                      </span>
+                      {option.sublabel && (
+                        <span className={`text-[11px] leading-tight mt-0.5 ${isSelected ? "text-white/80" : "text-[#868685]"}`}>
+                          {option.sublabel}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
                   {isSelected && (
-                    <Check className="size-4 text-[#9FE870] shrink-0" strokeWidth={2.5} />
+                    <Check className="size-4 text-[#9FE870] shrink-0 stroke-[2.5]" />
                   )}
                 </button>
               )

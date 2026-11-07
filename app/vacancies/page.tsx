@@ -1,8 +1,8 @@
 "use client"
 
-import React, { useState, useMemo } from "react"
+import React, { useState, useMemo, useEffect, Suspense } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import {
   VACANCIES_DATA,
   Vacancy,
@@ -21,6 +21,8 @@ import {
 import { VacancyModal } from "./VacancyModal"
 import { DirectApplyModal } from "./DirectApplyModal"
 import { Header } from "../components/Header"
+import { VisibilityDropdown, VisibilitySettings, DEFAULT_VISIBILITY_SETTINGS } from "../components/VisibilityDropdown"
+import { ProModal } from "./ProModal"
 import { NavigationModal } from "../components/NavigationModal"
 import { AstryxSortDropdown, SortOption } from "../components/AstryxSortDropdown"
 import { useCardWidth } from "../components/useCardWidth"
@@ -151,13 +153,82 @@ function cleanPublishedAt(dateStr?: string): string {
  * - Left Sidebar (Filters) and Right Grid (Vacancies) start at the exact same vertical height
  * - Container max-w-[1720px] 2xl:max-w-[1840px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16
  */
-export default function VacanciesPage() {
+function VacanciesContent() {
   const router = useRouter()
   const { cardRef, gridRef, cardWidthStyle } = useCardWidth()
 
-  // Search & Sorting
+  const searchParams = useSearchParams()
+
+  // Search & Sorting (URL-synced)
+  const initialSort = (searchParams.get("sort") as any) || "newest"
+  const [sortBy, setSortBy] = useState<"newest" | "relevance" | "salary_desc" | "resume_match">(
+    ["newest", "relevance", "salary_desc", "resume_match"].includes(initialSort) ? initialSort : "newest"
+  )
   const [searchQuery, setSearchQuery] = useState("")
-  const [sortBy, setSortBy] = useState<"relevance" | "salary_desc" | "salary_asc" | "newest">("relevance")
+
+  // Sync sort to URL query params
+  const handleSortChange = (newSort: "newest" | "relevance" | "salary_desc" | "resume_match") => {
+    setSortBy(newSort)
+    const params = new URLSearchParams(window.location.search)
+    params.set("sort", newSort)
+    window.history.replaceState(null, "", `${window.location.pathname}?${params.toString()}`)
+  }
+
+  // Visibility Settings (localStorage-synced)
+  const [visibilitySettings, setVisibilitySettings] = useState<VisibilitySettings>(DEFAULT_VISIBILITY_SETTINGS)
+  const [viewedVacancies, setViewedVacancies] = useState<string[]>([])
+  const [trackerVacancies, setTrackerVacancies] = useState<string[]>([])
+  const [isProModalOpen, setIsProModalOpen] = useState(false)
+
+  // Load from localStorage on mount
+  useEffect(() => {
+    try {
+      const savedVisibility = localStorage.getItem("jobyte_vacancy_visibility")
+      if (savedVisibility) {
+        setVisibilitySettings(JSON.parse(savedVisibility))
+      }
+      const savedViewed = localStorage.getItem("jobyte_viewed_vacancies")
+      if (savedViewed) {
+        setViewedVacancies(JSON.parse(savedViewed))
+      }
+      const savedTracker = localStorage.getItem("jobyte_tracker_vacancies")
+      if (savedTracker) {
+        setTrackerVacancies(JSON.parse(savedTracker))
+      }
+    } catch (e) {
+      console.error("Failed to load local storage preferences", e)
+    }
+  }, [])
+
+  const handleVisibilityChange = (newSettings: VisibilitySettings) => {
+    setVisibilitySettings(newSettings)
+    try {
+      localStorage.setItem("jobyte_vacancy_visibility", JSON.stringify(newSettings))
+    } catch (e) {}
+  }
+
+  const markVacancyAsViewed = (id: string) => {
+    setViewedVacancies((prev) => {
+      if (prev.includes(id)) return prev
+      const updated = [...prev, id]
+      try {
+        localStorage.setItem("jobyte_viewed_vacancies", JSON.stringify(updated))
+      } catch (e) {}
+      return updated
+    })
+  }
+
+  const toggleVacancyInTracker = (id: string, e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    setTrackerVacancies((prev) => {
+      const updated = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+      try {
+        localStorage.setItem("jobyte_tracker_vacancies", JSON.stringify(updated))
+      } catch (e) {}
+      return updated
+    })
+  }
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false)
 
   // 11 Multi-Select Filter States
@@ -386,13 +457,29 @@ export default function VacanciesPage() {
         return false
       }
 
+      // Visibility Control 1: Hide viewed
+      if (visibilitySettings.hideViewed && viewedVacancies.includes(v.id)) {
+        return false
+      }
+
+      // Visibility Control 1: Hide in tracker
+      if (visibilitySettings.hideInTracker && trackerVacancies.includes(v.id)) {
+        return false
+      }
+
       return true
     }).sort((a, b) => {
       if (sortBy === "salary_desc") {
         return b.salaryNumber - a.salaryNumber
       }
-      if (sortBy === "salary_asc") {
-        return a.salaryNumber - b.salaryNumber
+      if (sortBy === "relevance" && searchQuery.trim()) {
+        const q = searchQuery.toLowerCase()
+        const aTitleMatch = a.title.toLowerCase().includes(q) ? 2 : 0
+        const bTitleMatch = b.title.toLowerCase().includes(q) ? 2 : 0
+        return bTitleMatch - aTitleMatch
+      }
+      if (sortBy === "newest") {
+        return parseInt(b.id || "0") - parseInt(a.id || "0")
       }
       return 0
     })
@@ -410,6 +497,9 @@ export default function VacanciesPage() {
     selectedStacks,
     selectedContacts,
     sortBy,
+    visibilitySettings,
+    viewedVacancies,
+    trackerVacancies,
   ])
 
   // Reusable Sidebar Content
@@ -620,7 +710,7 @@ export default function VacanciesPage() {
   )
 
   return (
-    <div className="min-h-screen w-full bg-[#f2f5f4] text-[#163300] relative overflow-x-hidden flex flex-col selection:bg-[#9fe870] selection:text-[#163300]">
+    <div className="min-h-screen w-full bg-[#f2f5f4] text-[#163300] relative overflow-x-clip flex flex-col selection:bg-[#9fe870] selection:text-[#163300]">
       {/* Background Texture */}
       <div className="fixed inset-0 mix-blend-overlay opacity-60 pointer-events-none z-0">
         <img
@@ -710,22 +800,32 @@ export default function VacanciesPage() {
             )}
           </Button>
 
-          {/* Standalone Astryx Sort Dropdown: Exactly h-14, card width, aligned with the right-most card boundary */}
-          <AstryxSortDropdown
-            value={sortBy}
-            onChange={setSortBy}
-            options={VACANCY_SORT_OPTIONS}
-            label="Сортировка"
-            variant="search"
-            style={cardWidthStyle}
-            className="w-full sm:w-[260px] md:w-[280px] lg:w-[280px] xl:w-[290px] 2xl:w-[300px] shrink-0"
-          />
+          {/* Dual Independent Controls: 1. Visibility ("Что показывать") + 2. Sort ("Сначала новые") */}
+          <div className="flex items-center gap-3 w-full sm:w-auto shrink-0">
+            {/* Control 1: Popover / Multi-select ("Что показывать") */}
+            <VisibilityDropdown
+              settings={visibilitySettings}
+              onChange={handleVisibilityChange}
+              className="w-full sm:w-auto shrink-0"
+            />
+
+            {/* Control 2: Single-select Sort ("Сначала новые") */}
+            <AstryxSortDropdown
+              value={sortBy}
+              onChange={handleSortChange}
+              hasSearchQuery={Boolean(searchQuery.trim())}
+              onProClick={() => setIsProModalOpen(true)}
+              label="Сортировка"
+              variant="search"
+              className="w-full sm:w-auto shrink-0"
+            />
+          </div>
         </div>
 
         {/* ================= 2-COLUMN LAYOUT: STRICTLY FILTERS ON THE LEFT ================= */}
-        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start w-full">
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start w-full min-h-[1000px]">
           {/* ================= LEFT SIDEBAR (Desktop) ================= */}
-          <aside className="hidden lg:flex w-[280px] xl:w-[300px] 2xl:w-[320px] shrink-0 bg-white rounded-2xl p-4 sm:p-5 border border-black/[0.06] shadow-xs flex-col gap-4 sticky top-4 z-20 self-start">
+          <aside className="hidden lg:flex w-[280px] xl:w-[300px] 2xl:w-[320px] shrink-0 bg-white rounded-2xl p-4 sm:p-5 border border-black/[0.06] shadow-xs flex-col sticky top-4 z-20 self-start h-[calc(100vh-2rem)] max-h-[calc(100vh-2rem)] overflow-hidden">
             {/* Sidebar Top: Title + Reset Button */}
             <div className="flex items-center justify-between pb-3 border-b border-black/[0.06]">
               <div className="flex items-center gap-2">
@@ -752,27 +852,37 @@ export default function VacanciesPage() {
               )}
             </div>
 
-            {/* Sidebar Filter Categories */}
-            {renderSidebarFilters()}
+            {/* Sidebar Filter Categories - Scrollable inner area */}
+            <div className="flex-1 overflow-y-auto pr-1 pt-3 flex flex-col gap-4 min-h-0 [scrollbar-width:thin] [scrollbar-color:#d5dbd7_transparent]">
+              {renderSidebarFilters()}
+            </div>
           </aside>
 
           {/* ================= RIGHT MAIN AREA: VACANCIES ================= */}
           {/* Vacancies start at the EXACT SAME TOP BASELINE as the filters sidebar */}
-          <main className="flex-1 min-w-0 w-full flex flex-col gap-4">
+          <main className="flex-1 min-w-0 w-full flex flex-col gap-4 min-h-[1000px]">
             {/* Vacancies Grid: 4 in a horizontal row on large desktop screens matching Figma 117:3354 */}
             <div
               ref={gridRef}
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-4 sm:gap-5"
             >
-              {filteredVacancies.map((vacancy, index) => (
-                <a
-                  key={vacancy.id}
-                  ref={index === 0 ? cardRef : undefined}
-                  href={`/vacancies/${vacancy.id}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-white rounded-[16px] p-5 border border-black/[0.06] shadow-xs hover:shadow-md hover:border-black/15 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[380px] sm:min-h-[399px] h-full group select-none no-underline text-inherit"
-                >
+              {filteredVacancies.map((vacancy, index) => {
+                const isViewed = viewedVacancies.includes(vacancy.id)
+                const isInTracker = trackerVacancies.includes(vacancy.id)
+                const shouldDim = visibilitySettings.dimViewed && isViewed
+
+                return (
+                  <a
+                    key={vacancy.id}
+                    ref={index === 0 ? cardRef : undefined}
+                    href={`/vacancies/${vacancy.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => markVacancyAsViewed(vacancy.id)}
+                    className={`bg-white rounded-[16px] p-5 border border-black/[0.06] shadow-xs hover:shadow-md hover:border-black/15 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[380px] sm:min-h-[399px] h-full group select-none no-underline text-inherit relative ${
+                      shouldDim ? "opacity-55 hover:opacity-100" : ""
+                    }`}
+                  >
                   {/* Top content */}
                   <div className="flex flex-col gap-5 sm:gap-6">
                     {/* 1. Header: Salary (Left) & Published At + Clock (Right) (Figma 117:3356) */}
@@ -876,7 +986,8 @@ export default function VacanciesPage() {
                     </div>
                   </div>
                 </a>
-              ))}
+                )
+              })}
             </div>
 
             {/* Empty State: Container never shrinks */}
@@ -988,6 +1099,12 @@ export default function VacanciesPage() {
         }}
       />
 
+      {/* Pro Modal */}
+      <ProModal
+        isOpen={isProModalOpen}
+        onClose={() => setIsProModalOpen(false)}
+      />
+
       {/* Country Selector Modal */}
       <CountrySelectorModal
         isOpen={isCountryModalOpen}
@@ -996,5 +1113,13 @@ export default function VacanciesPage() {
         onSelect={setSelectedLocations}
       />
     </div>
+  )
+}
+
+export default function VacanciesPage() {
+  return (
+    <Suspense fallback={null}>
+      <VacanciesContent />
+    </Suspense>
   )
 }

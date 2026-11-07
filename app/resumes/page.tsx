@@ -445,7 +445,7 @@ export default function ResumesPage() {
         {/* ================= 2-COLUMN LAYOUT: FILTERS ON LEFT, 4-IN-A-ROW GRID ON RIGHT ================= */}
         <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start w-full">
           {/* ================= LEFT SIDEBAR (Desktop) ================= */}
-          <aside className="hidden lg:flex w-[280px] xl:w-[300px] 2xl:w-[320px] shrink-0 bg-white rounded-2xl p-4 sm:p-5 border border-black/[0.06] shadow-xs flex-col gap-4 sticky top-4 z-20 self-start">
+          <aside className="hidden lg:flex w-[280px] xl:w-[300px] 2xl:w-[320px] shrink-0 bg-white rounded-2xl p-4 sm:p-5 border border-black/[0.06] shadow-xs flex-col sticky top-4 z-20 self-start h-[calc(100vh-2rem)] max-h-[calc(100vh-2rem)] overflow-hidden">
             {/* Sidebar Top: Title + Reset Button */}
             <div className="flex items-center justify-between pb-3 border-b border-black/[0.06]">
               <div className="flex items-center gap-2">
@@ -467,7 +467,9 @@ export default function ResumesPage() {
               )}
             </div>
 
-            {FilterContent}
+            <div className="flex-1 overflow-y-auto pr-1 pt-3 flex flex-col gap-4 min-h-0 [scrollbar-width:thin] [scrollbar-color:#d5dbd7_transparent]">
+              {FilterContent}
+            </div>
           </aside>
 
           {/* ================= RIGHT MAIN AREA: CANDIDATE RESUMES GRID (STRICTLY 4 IN A ROW) ================= */}
