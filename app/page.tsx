@@ -135,7 +135,7 @@ export default function Page() {
           </div>
 
           {/* Mobile & Tablet Card View (< 1024px) */}
-          <div className="lg:hidden w-full h-[390px] sm:h-[430px] md:h-[460px] max-h-[480px]">
+          <div className="lg:hidden w-full max-w-[380px] sm:max-w-[420px] mx-auto h-[380px] sm:h-[410px] md:h-[430px]">
             {activeTab === "vacancies" && (
               <div className="w-full h-full animate-in fade-in duration-200">
                 <VacancyCard onSelectVacancy={handleOpenVacancy} />
@@ -153,20 +153,20 @@ export default function Page() {
             )}
           </div>
 
-          {/* Desktop 3-Column Grid (>= 1024px) in spacious layout */}
-          <div className="hidden lg:grid lg:grid-cols-3 gap-5 lg:gap-6 xl:gap-8 w-full h-[470px] xl:h-[510px] 2xl:h-[530px] max-h-[min(540px,calc(100dvh-200px))] items-stretch">
+          {/* Desktop 3-Column Grid (>= 1024px) with controlled max-width and equal spacing */}
+          <div className="hidden lg:grid lg:grid-cols-3 gap-4 lg:gap-5 xl:gap-5 w-full max-w-[1240px] xl:max-w-[1300px] 2xl:max-w-[1360px] mx-auto h-[430px] lg:h-[440px] xl:h-[460px] max-h-[min(480px,calc(100dvh-210px))] items-stretch">
             {/* 1. Vacancies Card */}
-            <div className="w-full h-full">
+            <div className="w-full h-full min-w-0">
               <VacancyCard onSelectVacancy={handleOpenVacancy} />
             </div>
 
             {/* 2. Mentors Card */}
-            <div className="w-full h-full">
+            <div className="w-full h-full min-w-0">
               <MentorsCard onSelectMentor={handleOpenMentor} />
             </div>
 
             {/* 3. B2B Card */}
-            <div className="w-full h-full">
+            <div className="w-full h-full min-w-0">
               <B2BCard onOpenB2B={handleOpenB2B} />
             </div>
           </div>

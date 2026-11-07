@@ -8,7 +8,7 @@ export const B2BCard: React.FC<B2BCardProps> = ({ onOpenB2B }) => {
   return (
     <div
       onClick={onOpenB2B}
-      className="bg-[#163300] text-white rounded-[16px] p-4 sm:p-5 lg:p-5 xl:p-7 relative overflow-hidden flex flex-col justify-between h-full min-h-0 shadow-sm hover:shadow-md transition-all duration-300 group border border-emerald-950/20 cursor-pointer"
+      className="bg-[#163300] text-white rounded-[16px] p-4 sm:p-5 lg:p-5 relative overflow-hidden flex flex-col justify-between h-full min-h-0 shadow-sm hover:shadow-md transition-all duration-300 group border border-emerald-950/20 cursor-pointer"
     >
       {/* Organic Lime Green Background Vector */}
       <div className="absolute -right-24 sm:-right-10 lg:-right-32 -top-32 sm:-top-20 lg:-top-44 w-[360px] sm:w-[500px] lg:w-[680px] pointer-events-none z-0 rotate-15 opacity-90 transition-transform duration-700 group-hover:scale-105">
@@ -34,10 +34,10 @@ export const B2BCard: React.FC<B2BCardProps> = ({ onOpenB2B }) => {
         <button
           type="button"
           onClick={onOpenB2B}
-          className="bg-white rounded-full size-[36px] sm:size-[42px] lg:size-[38px] xl:size-[40px] flex items-center justify-center shrink-0 hover:bg-[#f2f5f4] active:scale-95 transition-all duration-200 cursor-pointer shadow-sm group-hover:scale-105"
+          className="bg-white rounded-full size-[34px] sm:size-[38px] lg:size-[38px] flex items-center justify-center shrink-0 hover:bg-[#f2f5f4] active:scale-95 transition-all duration-200 cursor-pointer shadow-sm group-hover:scale-105"
           aria-label="View B2B solutions"
         >
-          <div className="size-[18px] sm:size-[20px] lg:size-[20px]">
+          <div className="size-[16px] sm:size-[18px] lg:size-[18px]">
             <img
               src="/assets/911b9.svg"
               alt=""
@@ -48,10 +48,10 @@ export const B2BCard: React.FC<B2BCardProps> = ({ onOpenB2B }) => {
       </div>
 
       {/* Center Content: "B2B" typography and description */}
-      <div className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center gap-2 sm:gap-3 lg:gap-2.5 xl:gap-3.5 my-auto text-center px-2">
+      <div className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center gap-2 sm:gap-2.5 lg:gap-2 xl:gap-2.5 my-auto text-center px-2">
         {/* "B2B" Logo Vector + Basketball Emoji */}
         <div className="relative inline-flex flex-col items-start select-none">
-          <div className="w-[100px] sm:w-[125px] lg:w-[135px] xl:w-[155px] h-auto relative">
+          <div className="w-[85px] sm:w-[105px] lg:w-[115px] xl:w-[125px] h-auto relative">
             <img
               src="/assets/7a226.svg"
               alt="B2B"
@@ -60,7 +60,7 @@ export const B2BCard: React.FC<B2BCardProps> = ({ onOpenB2B }) => {
           </div>
 
           {/* Floating Basketball Emoji */}
-          <div className="absolute -top-2 sm:-top-2.5 right-2 sm:right-3 size-[16px] sm:size-[20px] -rotate-41 pointer-events-none animate-pulse">
+          <div className="absolute -top-2 sm:-top-2.5 right-1 sm:right-2 size-[15px] sm:size-[18px] -rotate-41 pointer-events-none animate-pulse">
             <img
               src="/assets/e7033.svg"
               alt="🏀"
@@ -70,7 +70,7 @@ export const B2BCard: React.FC<B2BCardProps> = ({ onOpenB2B }) => {
         </div>
 
         {/* Description */}
-        <p className="font-['Inter:Medium'] font-medium text-[12px] sm:text-[13px] lg:text-[14px] xl:text-[15px] leading-[17px] sm:leading-[20px] lg:leading-[22px] text-white/90 max-w-[350px]">
+        <p className="font-['Inter:Medium'] font-medium text-[11px] sm:text-[12px] lg:text-[13px] leading-[16px] sm:leading-[18px] text-white/90 max-w-[280px]">
           Эффективные инструменты для HR-команд. Помогаем находить сотрудников
           без лишней рутины и переплат.
         </p>

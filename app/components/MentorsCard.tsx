@@ -68,7 +68,7 @@ interface MentorsCardProps {
 
 export const MentorsCard: React.FC<MentorsCardProps> = ({ onSelectMentor }) => {
   return (
-    <div className="bg-white rounded-[16px] p-4 sm:p-5 lg:p-5 xl:p-7 relative overflow-hidden flex flex-col justify-between h-full min-h-0 border border-black/[0.04] shadow-sm hover:shadow-md transition-all duration-300 group">
+    <div className="bg-white rounded-[16px] p-4 sm:p-5 lg:p-5 relative overflow-hidden flex flex-col justify-between h-full min-h-0 border border-black/[0.04] shadow-sm hover:shadow-md transition-all duration-300 group">
       {/* Perspective Grid Background */}
       <div className="absolute bottom-0 left-0 right-0 h-[140px] sm:h-[180px] lg:h-[220px] pointer-events-none z-0">
         <img
@@ -81,10 +81,10 @@ export const MentorsCard: React.FC<MentorsCardProps> = ({ onSelectMentor }) => {
       {/* Card Header */}
       <div className="relative z-10 flex items-start justify-between w-full shrink-0">
         <div className="flex flex-col gap-0.5 sm:gap-1">
-          <h3 className="font-['Inter:Medium'] font-medium text-[26px] sm:text-[32px] lg:text-[36px] xl:text-[42px] leading-[1.15] text-[#0a0a0a] tracking-tight">
+          <h3 className="font-['Inter:Medium'] font-medium text-[22px] sm:text-[24px] lg:text-[26px] xl:text-[28px] leading-[1.15] text-[#0a0a0a] tracking-tight">
             Менторы
           </h3>
-          <p className="font-['Inter:Regular'] font-normal text-[12px] sm:text-[13px] lg:text-[14px] leading-[18px] text-[#0a0a0a]">
+          <p className="font-['Inter:Regular'] font-normal text-[12px] sm:text-[13px] leading-[18px] text-[#737373]">
             Проведут от первого созвона до оффера
           </p>
         </div>
@@ -93,10 +93,10 @@ export const MentorsCard: React.FC<MentorsCardProps> = ({ onSelectMentor }) => {
         <button
           type="button"
           onClick={() => onSelectMentor?.("Все менторы")}
-          className="bg-[#f8f7f1] rounded-full size-[36px] sm:size-[42px] lg:size-[38px] xl:size-[40px] flex items-center justify-center shrink-0 hover:bg-[#eeece1] active:scale-95 transition-all duration-200 cursor-pointer shadow-sm group-hover:scale-105"
+          className="bg-[#f8f7f1] rounded-full size-[34px] sm:size-[38px] lg:size-[38px] flex items-center justify-center shrink-0 hover:bg-[#eeece1] active:scale-95 transition-all duration-200 cursor-pointer shadow-sm group-hover:scale-105"
           aria-label="View mentors"
         >
-          <div className="size-[18px] sm:size-[20px] lg:size-[20px]">
+          <div className="size-[16px] sm:size-[18px] lg:size-[18px]">
             <img
               src="/assets/911b9.svg"
               alt=""
@@ -107,12 +107,12 @@ export const MentorsCard: React.FC<MentorsCardProps> = ({ onSelectMentor }) => {
       </div>
 
       {/* Mentor Cards Stack */}
-      <div className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center gap-2 sm:gap-2.5 lg:gap-1.5 xl:gap-2.5 my-auto w-full">
+      <div className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center gap-2 sm:gap-2.5 lg:gap-1.5 xl:gap-2 my-auto w-full">
         {mentors.map((mentor) => (
           <div
             key={mentor.id}
             onClick={() => onSelectMentor?.(mentor.name)}
-            className={`w-full max-w-[345px] sm:max-w-[350px] ${mentor.cardBg} ${mentor.border || ""} ${mentor.rotation} rounded-[6px] p-2 sm:p-2.5 lg:p-2 xl:p-2.5 flex gap-2.5 sm:gap-3 items-center relative shadow-[0_2px_8px_rgba(0,0,0,0.04)] cursor-pointer hover:rotate-0 hover:scale-[1.03] hover:shadow-md transition-all duration-200 select-none`}
+            className={`w-full max-w-[310px] sm:max-w-[325px] ${mentor.cardBg} ${mentor.border || ""} ${mentor.rotation} rounded-[6px] p-2 sm:p-2 lg:p-2 xl:p-2 flex gap-2.5 sm:gap-3 items-center relative shadow-[0_2px_8px_rgba(0,0,0,0.04)] cursor-pointer hover:rotate-0 hover:scale-[1.03] hover:shadow-md transition-all duration-200 select-none`}
           >
             {/* Mentor Avatar */}
             <div className="size-[46px] sm:size-[54px] lg:size-[50px] xl:size-[58px] rounded-full overflow-hidden shrink-0 border border-black/5 bg-gray-100">

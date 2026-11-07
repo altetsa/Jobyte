@@ -17,7 +17,7 @@ export const VacancyCard: React.FC<VacancyCardProps> = ({ onSelectVacancy }) => 
   }
 
   return (
-    <div className="bg-white rounded-[16px] p-4 sm:p-5 lg:p-5 xl:p-7 relative overflow-hidden flex flex-col justify-between h-full min-h-0 border border-black/[0.04] shadow-sm hover:shadow-md transition-all duration-300 group">
+    <div className="bg-white rounded-[16px] p-4 sm:p-5 lg:p-5 relative overflow-hidden flex flex-col justify-between h-full min-h-0 border border-black/[0.04] shadow-sm hover:shadow-md transition-all duration-300 group">
       {/* Perspective Grid Background */}
       <div className="absolute bottom-0 left-0 right-0 h-[140px] sm:h-[180px] lg:h-[220px] pointer-events-none z-0">
         <img
@@ -30,10 +30,10 @@ export const VacancyCard: React.FC<VacancyCardProps> = ({ onSelectVacancy }) => 
       {/* Card Header */}
       <div className="relative z-10 flex items-start justify-between w-full shrink-0">
         <div className="flex flex-col gap-0.5 sm:gap-1">
-          <h3 className="font-['Inter:Medium'] font-medium text-[26px] sm:text-[32px] lg:text-[36px] xl:text-[42px] leading-[1.15] text-[#0a0a0a] tracking-tight">
+          <h3 className="font-['Inter:Medium'] font-medium text-[22px] sm:text-[24px] lg:text-[26px] xl:text-[28px] leading-[1.15] text-[#0a0a0a] tracking-tight">
             Вакансии
           </h3>
-          <p className="font-['Inter:Regular'] font-normal text-[12px] sm:text-[13px] lg:text-[14px] leading-[18px] text-[#0a0a0a]">
+          <p className="font-['Inter:Regular'] font-normal text-[12px] sm:text-[13px] leading-[18px] text-[#737373]">
             Которые не постят в общий доступ
           </p>
         </div>
@@ -41,10 +41,10 @@ export const VacancyCard: React.FC<VacancyCardProps> = ({ onSelectVacancy }) => 
         {/* Arrow Action Button linking to /vacancies */}
         <a
           href="/vacancies"
-          className="bg-[#f8f7f1] rounded-full size-[36px] sm:size-[42px] lg:size-[38px] xl:size-[40px] flex items-center justify-center shrink-0 hover:bg-[#eeece1] active:scale-95 transition-all duration-200 cursor-pointer shadow-sm group-hover:scale-105"
+          className="bg-[#f8f7f1] rounded-full size-[34px] sm:size-[38px] lg:size-[38px] flex items-center justify-center shrink-0 hover:bg-[#eeece1] active:scale-95 transition-all duration-200 cursor-pointer shadow-sm group-hover:scale-105"
           aria-label="Перейти к списку вакансий"
         >
-          <div className="size-[18px] sm:size-[20px] lg:size-[20px]">
+          <div className="size-[16px] sm:size-[18px] lg:size-[18px]">
             <img
               src="/assets/911b9.svg"
               alt=""
