@@ -853,7 +853,10 @@ function VacanciesContent() {
             </div>
 
             {/* Sidebar Filter Categories - Scrollable inner area */}
-            <div className="flex-1 overflow-y-auto pr-1 pt-3 flex flex-col gap-4 min-h-0 [scrollbar-width:thin] [scrollbar-color:#d5dbd7_transparent]">
+            <div
+              style={{ scrollbarGutter: "stable" }}
+              className="flex-1 overflow-y-auto pr-1 pt-3 flex flex-col gap-4 min-h-0 [scrollbar-width:thin] [scrollbar-color:#d5dbd7_transparent]"
+            >
               {renderSidebarFilters()}
             </div>
           </aside>

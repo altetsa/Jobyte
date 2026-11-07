@@ -39,18 +39,18 @@ export function SelectedCountriesChips({
             return (
               <span
                 key={code}
-                className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg bg-[#163300] text-white text-xs font-medium shadow-xs"
+                className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg bg-[#163300] text-white text-xs font-medium shadow-xs shrink-0 max-w-full"
               >
                 <CountryFlag
                   code={code}
                   fallbackEmoji={country?.flag}
-                  className="w-4 h-3 rounded-[2px]"
+                  className="w-4 h-3 rounded-[2px] shrink-0"
                 />
-                <span>{country?.name}</span>
+                <span className="truncate max-w-[110px]">{country?.name}</span>
                 <button
                   type="button"
                   onClick={() => onRemove(code)}
-                  className="size-4 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/20 transition-colors cursor-pointer ml-0.5"
+                  className="size-4 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/20 transition-colors cursor-pointer ml-0.5 shrink-0"
                   aria-label={`Убрать ${country?.name}`}
                 >
                   <X className="size-3" />

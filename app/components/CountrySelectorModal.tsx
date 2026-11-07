@@ -53,18 +53,18 @@ export function CountrySelectorModal({
         onClick={onClose}
         aria-hidden="true"
       />
-      {/* Strict fixed dimensions modal: w-[440px] h-[540px] always */}
+      {/* Strict fixed dimensions modal: w-[440px] h-[540px] always, no layout shifts */}
       <div
-        style={{ width: "440px", height: "540px", maxWidth: "95vw", maxHeight: "90vh" }}
-        className="relative bg-white rounded-2xl border border-black/[0.08] shadow-[0_20px_50px_rgba(22,51,0,0.15)] overflow-hidden flex flex-col"
+        style={{ width: "440px", height: "540px", maxWidth: "calc(100vw - 2rem)", maxHeight: "calc(100vh - 2rem)" }}
+        className="relative w-[440px] max-w-[calc(100vw-2rem)] h-[540px] max-h-[calc(100vh-2rem)] shrink-0 bg-white rounded-2xl border border-black/[0.08] shadow-[0_20px_50px_rgba(22,51,0,0.15)] overflow-hidden flex flex-col"
       >
         {/* Header (Fixed 64px) */}
         <div className="h-16 flex items-center justify-between px-6 border-b border-black/[0.06] bg-white shrink-0">
           <div className="flex items-center gap-2">
-            <Globe className="size-5 text-[#163300]" />
+            <Globe className="size-5 text-[#163300] shrink-0" />
             <h3 className="text-base font-bold text-[#163300]">Выбор стран</h3>
             {/* Always rendered container with opacity switch so layout never shifts */}
-            <div className="w-6 h-6 flex items-center justify-center">
+            <div className="w-6 h-6 flex items-center justify-center shrink-0">
               <span
                 className={`size-5 rounded-full text-[11px] font-bold flex items-center justify-center transition-opacity duration-150 ${
                   localSelection.length > 0
@@ -79,7 +79,7 @@ export function CountrySelectorModal({
           <button
             type="button"
             onClick={onClose}
-            className="size-8 rounded-full flex items-center justify-center text-[#868685] hover:bg-black/5 hover:text-[#163300] transition-colors cursor-pointer"
+            className="size-8 rounded-full flex items-center justify-center text-[#868685] hover:bg-black/5 hover:text-[#163300] transition-colors cursor-pointer shrink-0"
             aria-label="Закрыть"
           >
             <X className="size-4" />
@@ -89,19 +89,22 @@ export function CountrySelectorModal({
         {/* Search (Fixed 56px) */}
         <div className="h-14 px-6 flex items-center border-b border-black/[0.06] bg-[#f8f7f1] shrink-0">
           <div className="relative w-full">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#868685]" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#868685] shrink-0" />
             <input
               type="text"
               placeholder="Поиск страны..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-9 pl-9 pr-4 text-sm rounded-xl bg-white border border-black/[0.12] focus:outline-none focus:border-[#163300] focus:ring-1 focus:ring-[#163300] placeholder:text-[#868685] text-[#163300] transition-all"
+              className="w-full h-9 pl-9 pr-4 text-sm rounded-xl bg-white border border-black/[0.12] focus:outline-none focus:border-[#163300] focus:ring-1 focus:ring-[#163300] placeholder:text-[#868685] text-[#163300] transition-colors"
             />
           </div>
         </div>
 
-        {/* Scrollable list of countries */}
-        <div className="flex-1 overflow-y-auto px-4 py-3 min-h-0 [scrollbar-width:thin] [scrollbar-color:#d5dbd7_transparent]">
+        {/* Scrollable list of countries with reserved scrollbar space */}
+        <div
+          style={{ scrollbarGutter: "stable" }}
+          className="flex-1 overflow-y-auto px-4 py-3 min-h-0 [scrollbar-width:thin] [scrollbar-color:#d5dbd7_transparent]"
+        >
           {filteredCountries.length === 0 ? (
             <p className="text-center text-[#868685] py-8 text-sm">Страны не найдены</p>
           ) : (
@@ -115,27 +118,29 @@ export function CountrySelectorModal({
                       role="option"
                       aria-selected={isSelected}
                       onClick={() => toggleCountry(country.code)}
-                      className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl transition-all cursor-pointer ${
+                      className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border transition-colors cursor-pointer ${
                         isSelected
-                          ? "bg-[#163300] text-white shadow-xs font-medium"
-                          : "bg-white text-[#163300] hover:bg-[#f2f5f4] border border-transparent hover:border-black/[0.04]"
+                          ? "bg-[#163300] text-white border-[#163300] shadow-xs font-medium"
+                          : "bg-white text-[#163300] border-transparent hover:border-black/[0.04] hover:bg-[#f2f5f4]"
                       }`}
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
                         <CountryFlag
                           code={country.code}
                           fallbackEmoji={country.flag}
-                          className="w-5 h-3.5 rounded-[2px]"
+                          className="w-5 h-3.5 rounded-[2px] shrink-0"
                         />
-                        <span className="text-sm font-medium">{country.name}</span>
+                        <span className="text-sm font-medium truncate">{country.name}</span>
                       </div>
-                      {/* Fixed width slot for checkmark */}
+                      {/* Fixed width slot for checkmark - always mounted to prevent reflow */}
                       <div className="size-5 flex items-center justify-center shrink-0">
-                        {isSelected && (
-                          <div className="size-5 rounded-full bg-[#9fe870] flex items-center justify-center">
-                            <Check className="size-3 text-[#163300] stroke-[3]" aria-hidden="true" />
-                          </div>
-                        )}
+                        <div
+                          className={`size-5 rounded-full flex items-center justify-center transition-opacity duration-150 ${
+                            isSelected ? "bg-[#9fe870] opacity-100" : "opacity-0"
+                          }`}
+                        >
+                          <Check className="size-3 text-[#163300] stroke-[3]" aria-hidden="true" />
+                        </div>
                       </div>
                     </button>
                   </li>
@@ -147,7 +152,7 @@ export function CountrySelectorModal({
 
         {/* Footer Actions (Strict fixed 68px height, identical grid/flex structure) */}
         <div className="h-[68px] flex items-center justify-between gap-3 px-6 border-t border-black/[0.06] bg-[#f8f7f1] shrink-0">
-          <div className="w-[120px] flex items-center">
+          <div className="w-[120px] flex items-center shrink-0">
             <button
               type="button"
               onClick={handleClearAll}
@@ -162,14 +167,14 @@ export function CountrySelectorModal({
             </button>
           </div>
 
-          <div className="w-[180px] flex items-center justify-end">
+          <div className="w-[180px] flex items-center justify-end shrink-0">
             <button
               type="button"
               onClick={handleApply}
               disabled={localSelection.length === 0}
-              className={`w-full py-2.5 px-4 rounded-xl font-semibold text-sm transition-all text-center ${
+              className={`w-full py-2.5 px-4 rounded-xl font-semibold text-sm transition-colors text-center ${
                 localSelection.length > 0
-                  ? "bg-[#163300] text-white hover:bg-[#1f4500] hover:scale-[1.01] active:scale-[0.99] shadow-xs cursor-pointer"
+                  ? "bg-[#163300] text-white hover:bg-[#1f4500] shadow-xs cursor-pointer"
                   : "bg-black/[0.08] text-[#868685] cursor-not-allowed"
               }`}
             >
