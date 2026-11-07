@@ -1,6 +1,6 @@
 "use client"
 
-import React, { use, useState } from "react"
+import React, { use, useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { Header } from "../../components/Header"
 import { NavigationModal } from "../../components/NavigationModal"
@@ -68,9 +68,24 @@ export default function VacancyDetailPage({
   const { id } = use(params)
   const [isNavOpen, setIsNavOpen] = useState(false)
   const [isApplyOpen, setIsApplyOpen] = useState(false)
+  const [viewedVacancies, setViewedVacancies] = useState<string[]>([])
 
   const vacancy =
     VACANCIES_DATA.find((v) => v.id === id) || VACANCIES_DATA[0]
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("jobyte_viewed_vacancies")
+      const list: string[] = raw ? JSON.parse(raw) : []
+      if (!list.includes(vacancy.id)) {
+        const updated = [...list, vacancy.id]
+        localStorage.setItem("jobyte_viewed_vacancies", JSON.stringify(updated))
+        setViewedVacancies(updated)
+      } else {
+        setViewedVacancies(list)
+      }
+    } catch (e) {}
+  }, [vacancy.id])
 
   // Link to company if exists
   const matchedCompany = COMPANIES_DATA.find((c) =>
@@ -377,10 +392,16 @@ export default function VacancyDetailPage({
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-1.5 text-[#737373] shrink-0">
-                        <Eye className="size-4 text-[#737373] stroke-[1.8]" />
-                        <span className="font-['Inter'] font-medium text-xs text-[#737373]">
-                          {rel.viewsCount || 58}
+                      <div className={`flex items-center gap-1.5 shrink-0 transition-colors ${
+                        viewedVacancies.includes(rel.id) ? "text-[#163300]" : "text-[#737373]"
+                      }`}>
+                        <Eye className={`size-4 stroke-[1.8] ${
+                          viewedVacancies.includes(rel.id) ? "text-[#163300]" : "text-[#737373]"
+                        }`} />
+                        <span className={`font-['Inter'] text-xs ${
+                          viewedVacancies.includes(rel.id) ? "font-semibold text-[#163300]" : "font-medium text-[#737373]"
+                        }`}>
+                          {viewedVacancies.includes(rel.id) ? 1 : 0}
                         </span>
                       </div>
                     </div>

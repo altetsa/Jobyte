@@ -1,6 +1,6 @@
 "use client"
 
-import React, { use, useState, useMemo } from "react"
+import React, { use, useState, useMemo, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { Header } from "../../components/Header"
@@ -157,6 +157,14 @@ export default function CompanyDetailPage({
   const [selectedLocation, setSelectedLocation] = useState<string | null>(null)
   const [sortBy, setSortBy] = useState<"relevance" | "salary_desc" | "salary_asc" | "newest">("relevance")
   const [visibleCount, setVisibleCount] = useState<number>(8)
+  const [viewedVacancies, setViewedVacancies] = useState<string[]>([])
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("jobyte_viewed_vacancies")
+      if (raw) setViewedVacancies(JSON.parse(raw))
+    } catch (e) {}
+  }, [])
 
   // Find target company or fallback
   const company: Company = useMemo(() => {
@@ -487,6 +495,17 @@ export default function CompanyDetailPage({
                     href={`/vacancies/${vacancy.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => {
+                      try {
+                        const raw = localStorage.getItem("jobyte_viewed_vacancies")
+                        const list: string[] = raw ? JSON.parse(raw) : []
+                        if (!list.includes(vacancy.id)) {
+                          const updated = [...list, vacancy.id]
+                          localStorage.setItem("jobyte_viewed_vacancies", JSON.stringify(updated))
+                          setViewedVacancies(updated)
+                        }
+                      } catch (e) {}
+                    }}
                     className="bg-white rounded-[16px] p-5 border border-black/[0.06] shadow-xs hover:shadow-md hover:border-black/15 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[380px] sm:min-h-[399px] h-full group select-none no-underline text-inherit"
                   >
                     {/* Top Content */}
@@ -570,11 +589,16 @@ export default function CompanyDetailPage({
                           </div>
                         </div>
 
-                        {/* Views counter with Eye icon */}
-                        <div className="flex items-center gap-1.5 text-[#737373] shrink-0">
-                          <Eye className="size-4 text-[#737373] stroke-[1.8]" />
-                          <span className="font-['Inter'] font-medium text-xs text-[#737373]">
-                            {vacancy.viewsCount || 58}
+                        {/* Views counter with Eye icon: 1 when viewed, 0 when not viewed */}
+                        <div
+                          className={`flex items-center gap-1.5 shrink-0 transition-colors ${
+                            viewedVacancies.includes(vacancy.id) ? "text-[#163300]" : "text-[#737373]"
+                          }`}
+                          title={viewedVacancies.includes(vacancy.id) ? "Вакансия просмотрена (1)" : "Вакансия еще не просмотрена (0)"}
+                        >
+                          <Eye className={`size-4 stroke-[1.8] ${viewedVacancies.includes(vacancy.id) ? "text-[#163300]" : "text-[#737373]"}`} />
+                          <span className={`font-['Inter'] text-xs ${viewedVacancies.includes(vacancy.id) ? "font-semibold text-[#163300]" : "font-medium text-[#737373]"}`}>
+                            {viewedVacancies.includes(vacancy.id) ? 1 : 0}
                           </span>
                         </div>
                       </div>

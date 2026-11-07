@@ -1279,7 +1279,6 @@ function VacanciesContent() {
               {filteredVacancies.map((vacancy, index) => {
                 const isViewed = viewedVacancies.includes(vacancy.id)
                 const isInTracker = trackerVacancies.includes(vacancy.id)
-                const shouldDim = visibilitySettings.dimViewed && isViewed
 
                 return (
                   <a
@@ -1289,9 +1288,7 @@ function VacanciesContent() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => markVacancyAsViewed(vacancy.id)}
-                    className={`bg-white rounded-[16px] p-5 border border-black/[0.06] shadow-xs hover:shadow-md hover:border-black/15 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[380px] sm:min-h-[399px] h-full group select-none no-underline text-inherit relative ${
-                      shouldDim ? "opacity-55 hover:opacity-100" : ""
-                    }`}
+                    className="bg-white rounded-[16px] p-5 border border-black/[0.06] shadow-xs hover:shadow-md hover:border-black/15 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[380px] sm:min-h-[399px] h-full group select-none no-underline text-inherit relative"
                   >
                   {/* Top content */}
                   <div className="flex flex-col gap-5 sm:gap-6">
@@ -1386,11 +1383,16 @@ function VacanciesContent() {
                         </div>
                       </div>
 
-                      {/* Views counter with Eye icon */}
-                      <div className="flex items-center gap-1.5 text-[#737373] shrink-0">
-                        <Eye className="size-4 text-[#737373] stroke-[1.8]" />
-                        <span className="font-['Inter'] font-medium text-xs text-[#737373]">
-                          {vacancy.viewsCount || 58}
+                      {/* Views counter with Eye icon: 1 when viewed, 0 when not viewed */}
+                      <div
+                        className={`flex items-center gap-1.5 shrink-0 transition-colors ${
+                          isViewed ? "text-[#163300]" : "text-[#737373]"
+                        }`}
+                        title={isViewed ? "Вакансия просмотрена (1)" : "Вакансия еще не просмотрена (0)"}
+                      >
+                        <Eye className={`size-4 stroke-[1.8] ${isViewed ? "text-[#163300]" : "text-[#737373]"}`} />
+                        <span className={`font-['Inter'] text-xs ${isViewed ? "font-semibold text-[#163300]" : "font-medium text-[#737373]"}`}>
+                          {isViewed ? 1 : 0}
                         </span>
                       </div>
                     </div>

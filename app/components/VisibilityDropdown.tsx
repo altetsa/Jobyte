@@ -12,7 +12,7 @@ export interface VisibilitySettings {
 export const DEFAULT_VISIBILITY_SETTINGS: VisibilitySettings = {
   hideViewed: false,
   hideInTracker: false,
-  dimViewed: true,
+  dimViewed: false,
 }
 
 interface VisibilityDropdownProps {
