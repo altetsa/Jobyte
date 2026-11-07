@@ -50,7 +50,63 @@ import {
   Code2,
   Globe,
   Check,
+  ChevronDown,
 } from "lucide-react"
+
+/**
+ * FilterSection Component
+ * Collapsible section wrapper with active count badge and animated chevron indicator.
+ */
+function FilterSection({
+  title,
+  countActive = 0,
+  isCollapsed,
+  onToggle,
+  isFirst = false,
+  children,
+}: {
+  title: string
+  countActive?: number
+  isCollapsed: boolean
+  onToggle: () => void
+  isFirst?: boolean
+  children: React.ReactNode
+}) {
+  return (
+    <div className={`flex flex-col gap-2 ${!isFirst ? "pt-3 border-t border-black/[0.06]" : ""}`}>
+      <button
+        type="button"
+        onClick={onToggle}
+        className="flex items-center justify-between w-full group py-0.5 text-left select-none cursor-pointer focus:outline-none"
+        aria-expanded={!isCollapsed}
+      >
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-semibold text-[#868685] group-hover:text-[#163300] transition-colors">
+            {title}
+          </span>
+          {countActive > 0 && (
+            <span className="inline-flex items-center justify-center px-1.5 py-0.2 text-[10px] font-bold rounded-full bg-[#163300] text-[#9fe870] min-w-[18px] h-[18px]">
+              {countActive}
+            </span>
+          )}
+        </div>
+        <div className="size-5 rounded flex items-center justify-center text-[#868685] group-hover:text-[#163300] transition-colors">
+          <ChevronDown
+            className={`size-3.5 transition-transform duration-200 ${
+              isCollapsed ? "-rotate-90 text-[#868685]/70" : "rotate-0 text-[#163300]"
+            }`}
+          />
+        </div>
+      </button>
+
+      {!isCollapsed && (
+        <div className="pt-0.5 animate-in fade-in-50 duration-150">
+          {children}
+        </div>
+      )}
+    </div>
+  )
+}
 
 /**
  * FilterTagPill Component
@@ -251,6 +307,56 @@ function VacanciesContent() {
   const [detailVacancy, setDetailVacancy] = useState<Vacancy | null>(null)
   const [applyVacancy, setApplyVacancy] = useState<Vacancy | null>(null)
   const [isNavOpen, setIsNavOpen] = useState(false)
+
+  // Collapsible Filter Accordion State
+  // Default: Primary 5 are open, long secondary categories are collapsed
+  const ALL_FILTER_SECTIONS = [
+    "professions",
+    "grades",
+    "locations",
+    "formats",
+    "salaries",
+    "currencies",
+    "employment",
+    "contracts",
+    "perks",
+    "stacks",
+    "contacts",
+  ] as const
+
+  const [collapsedSections, setCollapsedSections] = useState<Record<string, boolean>>({
+    professions: false,
+    grades: false,
+    locations: false,
+    formats: false,
+    salaries: false,
+    currencies: true,
+    employment: true,
+    contracts: true,
+    perks: true,
+    stacks: true,
+    contacts: true,
+  })
+
+  const toggleSection = (key: string) => {
+    setCollapsedSections((prev) => ({
+      ...prev,
+      [key]: !prev[key],
+    }))
+  }
+
+  const areAllCollapsed = useMemo(() => {
+    return ALL_FILTER_SECTIONS.every((key) => Boolean(collapsedSections[key]))
+  }, [collapsedSections])
+
+  const toggleAllSections = () => {
+    const nextState = !areAllCollapsed
+    const updated: Record<string, boolean> = {}
+    ALL_FILTER_SECTIONS.forEach((key) => {
+      updated[key] = nextState
+    })
+    setCollapsedSections(updated)
+  }
 
   // Generic toggle helper
   const toggleItem = (
@@ -506,10 +612,13 @@ function VacanciesContent() {
   const renderSidebarFilters = () => (
     <>
       {/* 1. Моя профессия */}
-      <div className="flex flex-col gap-2">
-        <label className="text-xs font-semibold text-[#868685]">
-          Моя профессия
-        </label>
+      <FilterSection
+        title="Моя профессия"
+        countActive={selectedProfessions.length}
+        isCollapsed={Boolean(collapsedSections.professions)}
+        onToggle={() => toggleSection("professions")}
+        isFirst
+      >
         <div className="flex flex-wrap gap-1.5">
           {FILTER_PROFESSIONS.map((prof) => (
             <FilterTagPill
@@ -521,13 +630,15 @@ function VacanciesContent() {
             />
           ))}
         </div>
-      </div>
+      </FilterSection>
 
       {/* 2. Мой уровень */}
-      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
-        <label className="text-xs font-semibold text-[#868685]">
-          Мой уровень
-        </label>
+      <FilterSection
+        title="Мой уровень"
+        countActive={selectedGrades.length}
+        isCollapsed={Boolean(collapsedSections.grades)}
+        onToggle={() => toggleSection("grades")}
+      >
         <div className="flex flex-wrap gap-1.5">
           {FILTER_GRADES.map((grade) => (
             <FilterTagPill
@@ -539,13 +650,15 @@ function VacanciesContent() {
             />
           ))}
         </div>
-      </div>
+      </FilterSection>
 
       {/* 3. Локация */}
-      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
-        <label className="text-xs font-semibold text-[#868685]">
-          Локация
-        </label>
+      <FilterSection
+        title="Локация"
+        countActive={selectedLocations.length}
+        isCollapsed={Boolean(collapsedSections.locations)}
+        onToggle={() => toggleSection("locations")}
+      >
         <SelectedCountriesChips
           selectedCountries={selectedLocations}
           onRemove={(code) =>
@@ -553,13 +666,15 @@ function VacanciesContent() {
           }
           onOpenModal={() => setIsCountryModalOpen(true)}
         />
-      </div>
+      </FilterSection>
 
       {/* 4. Вид формата */}
-      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
-        <label className="text-xs font-semibold text-[#868685]">
-          Вид формата
-        </label>
+      <FilterSection
+        title="Вид формата"
+        countActive={selectedFormats.length}
+        isCollapsed={Boolean(collapsedSections.formats)}
+        onToggle={() => toggleSection("formats")}
+      >
         <div className="flex flex-wrap gap-1.5">
           {FILTER_FORMATS.map((fmt) => (
             <FilterTagPill
@@ -571,13 +686,15 @@ function VacanciesContent() {
             />
           ))}
         </div>
-      </div>
+      </FilterSection>
 
       {/* 5. Уровень зарплаты */}
-      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
-        <label className="text-xs font-semibold text-[#868685]">
-          Уровень зарплаты
-        </label>
+      <FilterSection
+        title="Уровень зарплаты"
+        countActive={selectedSalaries.length}
+        isCollapsed={Boolean(collapsedSections.salaries)}
+        onToggle={() => toggleSection("salaries")}
+      >
         <div className="flex flex-wrap gap-1.5">
           {FILTER_SALARY_RANGES.map((range) => (
             <FilterTagPill
@@ -589,13 +706,15 @@ function VacanciesContent() {
             />
           ))}
         </div>
-      </div>
+      </FilterSection>
 
       {/* 6. Валюта зарплаты */}
-      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
-        <label className="text-xs font-semibold text-[#868685]">
-          Валюта зарплаты
-        </label>
+      <FilterSection
+        title="Валюта зарплаты"
+        countActive={selectedCurrencies.length}
+        isCollapsed={Boolean(collapsedSections.currencies)}
+        onToggle={() => toggleSection("currencies")}
+      >
         <div className="flex flex-wrap gap-1.5">
           {FILTER_CURRENCIES.map((cur) => (
             <FilterTagPill
@@ -607,13 +726,15 @@ function VacanciesContent() {
             />
           ))}
         </div>
-      </div>
+      </FilterSection>
 
       {/* 7. Тип занятости */}
-      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
-        <label className="text-xs font-semibold text-[#868685]">
-          Тип занятости
-        </label>
+      <FilterSection
+        title="Тип занятости"
+        countActive={selectedEmployment.length}
+        isCollapsed={Boolean(collapsedSections.employment)}
+        onToggle={() => toggleSection("employment")}
+      >
         <div className="flex flex-wrap gap-1.5">
           {FILTER_EMPLOYMENT_TYPES.map((emp) => (
             <FilterTagPill
@@ -625,13 +746,15 @@ function VacanciesContent() {
             />
           ))}
         </div>
-      </div>
+      </FilterSection>
 
       {/* 8. Оформление / договор */}
-      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
-        <label className="text-xs font-semibold text-[#868685]">
-          Оформление / договор
-        </label>
+      <FilterSection
+        title="Оформление / договор"
+        countActive={selectedContracts.length}
+        isCollapsed={Boolean(collapsedSections.contracts)}
+        onToggle={() => toggleSection("contracts")}
+      >
         <div className="flex flex-wrap gap-1.5">
           {FILTER_CONTRACT_TYPES.map((ct) => (
             <FilterTagPill
@@ -643,13 +766,15 @@ function VacanciesContent() {
             />
           ))}
         </div>
-      </div>
+      </FilterSection>
 
       {/* 9. Условия и бонусы */}
-      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
-        <label className="text-xs font-semibold text-[#868685]">
-          Условия и бонусы
-        </label>
+      <FilterSection
+        title="Условия и бонусы"
+        countActive={selectedPerks.length}
+        isCollapsed={Boolean(collapsedSections.perks)}
+        onToggle={() => toggleSection("perks")}
+      >
         <div className="flex flex-wrap gap-1.5">
           {FILTER_PERKS.map((pk) => (
             <FilterTagPill
@@ -661,13 +786,15 @@ function VacanciesContent() {
             />
           ))}
         </div>
-      </div>
+      </FilterSection>
 
       {/* 10. Популярный стек */}
-      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
-        <label className="text-xs font-semibold text-[#868685]">
-          Популярный стек
-        </label>
+      <FilterSection
+        title="Популярный стек"
+        countActive={selectedStacks.length}
+        isCollapsed={Boolean(collapsedSections.stacks)}
+        onToggle={() => toggleSection("stacks")}
+      >
         <div className="flex flex-wrap gap-1.5">
           {FILTER_STACKS.map((st) => (
             <FilterTagPill
@@ -679,13 +806,15 @@ function VacanciesContent() {
             />
           ))}
         </div>
-      </div>
+      </FilterSection>
 
       {/* 11. Вид контакта */}
-      <div className="flex flex-col gap-2 pt-3 border-t border-black/[0.06]">
-        <label className="text-xs font-semibold text-[#868685]">
-          Вид контакта
-        </label>
+      <FilterSection
+        title="Вид контакта"
+        countActive={selectedContacts.length}
+        isCollapsed={Boolean(collapsedSections.contacts)}
+        onToggle={() => toggleSection("contacts")}
+      >
         <div className="flex flex-wrap gap-1.5">
           {FILTER_CONTACTS.map((ct) => (
             <FilterTagPill
@@ -697,7 +826,7 @@ function VacanciesContent() {
             />
           ))}
         </div>
-      </div>
+      </FilterSection>
 
       {/* Safety badge */}
       <div className="flex items-start gap-2 bg-[#f8f7f1] rounded-xl p-3 border border-black/[0.06] text-[11px] text-[#454745] leading-relaxed mt-2">
@@ -840,16 +969,30 @@ function VacanciesContent() {
                 )}
               </div>
 
-              {totalActiveFilters > 0 && (
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={handleResetAllFilters}
-                  className="inline-flex items-center gap-1 text-xs text-[#868685] hover:text-[#163300] transition-colors cursor-pointer font-medium"
+                  onClick={toggleAllSections}
+                  className="text-xs text-[#868685] hover:text-[#163300] transition-colors cursor-pointer font-medium"
+                  title={areAllCollapsed ? "Развернуть все секции" : "Свернуть все секции"}
                 >
-                  <RotateCcw className="size-3" />
-                  <span>Сбросить все</span>
+                  {areAllCollapsed ? "Развернуть" : "Свернуть"}
                 </button>
-              )}
+                {totalActiveFilters > 0 && (
+                  <>
+                    <span className="text-black/20 text-xs">•</span>
+                    <button
+                      type="button"
+                      onClick={handleResetAllFilters}
+                      className="inline-flex items-center gap-1 text-xs text-[#868685] hover:text-[#163300] transition-colors cursor-pointer font-medium"
+                      title="Сбросить все выбранные фильтры"
+                    >
+                      <RotateCcw className="size-3" />
+                      <span>Сбросить</span>
+                    </button>
+                  </>
+                )}
+              </div>
             </div>
 
             {/* Sidebar Filter Categories - Scrollable inner area */}
@@ -1038,13 +1181,22 @@ function VacanciesContent() {
                   </span>
                 )}
               </div>
-              <button
-                type="button"
-                onClick={() => setIsMobileFilterOpen(false)}
-                className="size-8 rounded-full flex items-center justify-center text-[#868685] hover:bg-black/5"
-              >
-                <X className="size-5" />
-              </button>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={toggleAllSections}
+                  className="text-xs text-[#868685] hover:text-[#163300] transition-colors cursor-pointer font-medium"
+                >
+                  {areAllCollapsed ? "Развернуть" : "Свернуть"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsMobileFilterOpen(false)}
+                  className="size-8 rounded-full flex items-center justify-center text-[#868685] hover:bg-black/5"
+                >
+                  <X className="size-5" />
+                </button>
+              </div>
             </div>
 
             {/* Filter tags in drawer */}
