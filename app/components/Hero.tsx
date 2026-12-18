@@ -3,7 +3,7 @@ import Link from "@/src/lib/next-link"
 
 export const Hero: React.FC = () => {
   return (
-    <section className="relative w-full flex flex-col items-center justify-center py-2 sm:py-3 lg:py-3 xl:py-5 shrink-0 select-none overflow-visible">
+    <section className="relative w-full flex flex-col items-center justify-center py-2 sm:py-3 lg:py-3 xl:py-5 shrink-0 overflow-visible">
       {/* Hero Background Grid */}
       <div className="absolute -top-8 sm:-top-10 left-1/2 -translate-x-1/2 w-[300px] sm:w-[500px] lg:w-[850px] xl:w-[1054px] h-[220px] sm:h-[340px] lg:h-[480px] xl:h-[580px] pointer-events-none opacity-85 z-0">
         <img
