@@ -88,7 +88,7 @@ export default function Page() {
     <div className="w-full min-h-screen bg-[#f2f5f4] text-[#163300] flex flex-col justify-between selection:bg-[#9fe870] selection:text-[#163300]">
 
       {/* Main Page Container: Locked width and padding matching /vacancies */}
-      <div className="relative z-10 w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto h-full max-h-screen overflow-hidden flex flex-col justify-between px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 pt-3 sm:pt-4 pb-2.5 sm:pb-3.5 lg:pb-5 xl:pb-6">
+      <div className="relative z-10 w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto flex-1 flex flex-col justify-between px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 pt-3 sm:pt-4 pb-0">
         {/* Universal Astryx TopNav / Header: Clean with only Logo and Menu */}
         <Header
           activePage="home"
