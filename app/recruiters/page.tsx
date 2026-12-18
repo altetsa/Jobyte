@@ -97,14 +97,6 @@ export default function RecruitersPage() {
 
   return (
     <div className="min-h-screen w-full bg-[#f2f5f4] text-[#163300] relative overflow-x-hidden flex flex-col selection:bg-[#9fe870] selection:text-[#163300]">
-      {/* Background Noise Texture Overlay */}
-      <div className="fixed inset-0 mix-blend-overlay opacity-60 pointer-events-none z-0">
-        <img
-          src="/assets/recruiters/noise-texture.png"
-          alt=""
-          className="w-full h-full object-cover block"
-        />
-      </div>
 
       {/* Main Wide Container */}
       <div className="relative z-10 w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 pt-3 sm:pt-4 pb-24 flex flex-col gap-10 sm:gap-14">

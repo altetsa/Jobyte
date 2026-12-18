@@ -85,15 +85,7 @@ export default function Page() {
   }
 
   return (
-    <div className="fixed inset-0 w-screen h-screen h-dvh max-h-dvh bg-[#f2f5f4] text-[#163300] overflow-hidden flex flex-col justify-between selection:bg-[#9fe870] selection:text-[#163300]">
-      {/* Global Noise Overlay Texture: 100vw x 100vh true full-screen */}
-      <div className="fixed inset-0 w-screen h-screen mix-blend-overlay opacity-60 pointer-events-none z-0">
-        <img
-          src="/assets/9ff3d.png"
-          alt=""
-          className="w-full h-full object-cover block min-w-full min-h-full"
-        />
-      </div>
+    <div className="min-h-screen w-full bg-[#f2f5f4] text-[#163300] flex flex-col justify-between selection:bg-[#9fe870] selection:text-[#163300]">
 
       {/* Main Page Container: Locked width and padding matching /vacancies */}
       <div className="relative z-10 w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto h-full max-h-screen overflow-hidden flex flex-col justify-between px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 pt-3 sm:pt-4 pb-2.5 sm:pb-3.5 lg:pb-5 xl:pb-6">

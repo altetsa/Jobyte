@@ -19,15 +19,6 @@ export const B2BCard: React.FC<B2BCardProps> = ({ onOpenB2B }) => {
         />
       </div>
 
-      {/* Noise Texture Overlay */}
-      <div className="absolute inset-0 mix-blend-overlay opacity-55 pointer-events-none z-0">
-        <img
-          src="/assets/9ff3d.png"
-          alt=""
-          className="w-full h-full object-cover block"
-        />
-      </div>
-
       {/* Card Header */}
       <div className="relative z-10 flex items-start justify-end w-full shrink-0">
         {/* Arrow Action Button */}
