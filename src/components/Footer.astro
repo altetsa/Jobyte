@@ -126,10 +126,10 @@ const currentYear = new Date().getFullYear();
     <nav aria-label="Навигация по Jobyte" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-6">
       <!-- Column 1: Платформа -->
       <div class="flex flex-col">
-        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+        <h3 class="text-xs font-semibold text-[#9fe870] mb-3">
           Платформа
         </h3>
-        <ul class="flex flex-col space-y-2.5 text-sm">
+        <ul class="flex flex-col space-y-2 text-xs">
           <li><a href="/" class="text-[#d4e3c8] hover:text-white transition-colors">Главная</a></li>
           <li><a href="/hero" class="text-[#9fe870] hover:text-white transition-colors">Hero (тест)</a></li>
           <li>
@@ -162,10 +162,10 @@ const currentYear = new Date().getFullYear();
 
       <!-- Column 2: Поиск вакансий -->
       <div class="flex flex-col">
-        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+        <h3 class="text-xs font-semibold text-[#9fe870] mb-3">
           Поиск вакансий
         </h3>
-        <ul class="flex flex-col space-y-2.5 text-sm">
+        <ul class="flex flex-col space-y-2 text-xs">
           <li><a href="/vacancies" class="text-[#d4e3c8] hover:text-white transition-colors">Все открытые позиции</a></li>
           <li><a href="/vacancies?format=remote" class="text-[#d4e3c8] hover:text-white transition-colors">Удалённая работа</a></li>
           <li><a href="/vacancies?format=hybrid" class="text-[#d4e3c8] hover:text-white transition-colors">Гибридный график</a></li>
@@ -177,10 +177,10 @@ const currentYear = new Date().getFullYear();
 
       <!-- Column 3: По стекам -->
       <div class="flex flex-col">
-        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+        <h3 class="text-xs font-semibold text-[#9fe870] mb-3">
           По стекам
         </h3>
-        <ul class="flex flex-col space-y-2.5 text-sm">
+        <ul class="flex flex-col space-y-2 text-xs">
           <li><a href="/vacancies?stack=backend" class="text-[#d4e3c8] hover:text-white transition-colors">Backend (Go, Java, PHP)</a></li>
           <li><a href="/vacancies?stack=frontend" class="text-[#d4e3c8] hover:text-white transition-colors">Frontend и React</a></li>
           <li><a href="/vacancies?stack=python" class="text-[#d4e3c8] hover:text-white transition-colors">Python и ML</a></li>
@@ -192,10 +192,10 @@ const currentYear = new Date().getFullYear();
 
       <!-- Column 4: По уровню -->
       <div class="flex flex-col">
-        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+        <h3 class="text-xs font-semibold text-[#9fe870] mb-3">
           По уровню
         </h3>
-        <ul class="flex flex-col space-y-2.5 text-sm">
+        <ul class="flex flex-col space-y-2 text-xs">
           <li><a href="/vacancies?level=junior" class="text-[#d4e3c8] hover:text-white transition-colors">Junior и Стажировки</a></li>
           <li><a href="/vacancies?level=middle" class="text-[#d4e3c8] hover:text-white transition-colors">Middle специалисты</a></li>
           <li><a href="/vacancies?level=senior" class="text-[#d4e3c8] hover:text-white transition-colors">Senior разработчики</a></li>
@@ -206,10 +206,10 @@ const currentYear = new Date().getFullYear();
 
       <!-- Column 5: AI и инструменты -->
       <div class="flex flex-col">
-        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+        <h3 class="text-xs font-semibold text-[#9fe870] mb-3">
           AI и инструменты
         </h3>
-        <ul class="flex flex-col space-y-2.5 text-sm">
+        <ul class="flex flex-col space-y-2 text-xs">
           <li><a href="/resumes" class="text-[#d4e3c8] hover:text-white transition-colors">Конструктор резюме</a></li>
           <li><a href="/resumes" class="text-[#d4e3c8] hover:text-white transition-colors">Адаптация под ATS</a></li>
           <li><a href="/resumes" class="text-[#d4e3c8] hover:text-white transition-colors">AI Mock Interview</a></li>
@@ -221,10 +221,10 @@ const currentYear = new Date().getFullYear();
 
       <!-- Column 6: Telegram-сетка -->
       <div class="flex flex-col">
-        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+        <h3 class="text-xs font-semibold text-[#9fe870] mb-3">
           Telegram-сетка
         </h3>
-        <ul class="flex flex-col space-y-2.5 text-sm">
+        <ul class="flex flex-col space-y-2 text-xs">
           <li><a href="https://t.me/jobyte_jobs" target="_blank" rel="noopener noreferrer" class="text-[#d4e3c8] hover:text-white transition-colors">@jobyte_jobs</a></li>
           <li><a href="https://t.me/jobyte_remote" target="_blank" rel="noopener noreferrer" class="text-[#d4e3c8] hover:text-white transition-colors">@jobyte_remote</a></li>
           <li><a href="https://t.me/jobyte_python" target="_blank" rel="noopener noreferrer" class="text-[#d4e3c8] hover:text-white transition-colors">@jobyte_python</a></li>
@@ -233,16 +233,32 @@ const currentYear = new Date().getFullYear();
           <li><a href="https://t.me/jobyte_ads" target="_blank" rel="noopener noreferrer" class="text-[#9fe870] hover:text-white transition-colors">@jobyte_ads (реклама)</a></li>
         </ul>
       </div>
+      <!-- Row 2 Col 7: По странам (8 стран) -->
+      <div class="flex flex-col">
+        <h3 class="text-xs font-semibold text-[#9fe870] mb-3">
+          По странам
+        </h3>
+        <ul class="flex flex-col space-y-2 text-xs">
+          <li><a href="/vacancies?country=ru" class="text-[#d4e3c8] hover:text-white transition-colors">Россия</a></li>
+          <li><a href="/vacancies?country=kz" class="text-[#d4e3c8] hover:text-white transition-colors">Казахстан</a></li>
+          <li><a href="/vacancies?country=cy" class="text-[#d4e3c8] hover:text-white transition-colors">Кипр</a></li>
+          <li><a href="/vacancies?country=by" class="text-[#d4e3c8] hover:text-white transition-colors">Беларусь</a></li>
+          <li><a href="/vacancies?country=ge" class="text-[#d4e3c8] hover:text-white transition-colors">Грузия</a></li>
+          <li><a href="/vacancies?country=am" class="text-[#d4e3c8] hover:text-white transition-colors">Армения</a></li>
+          <li><a href="/vacancies?country=rs" class="text-[#d4e3c8] hover:text-white transition-colors">Сербия</a></li>
+          <li><a href="/vacancies?country=ae" class="text-[#d4e3c8] hover:text-white transition-colors">ОАЭ</a></li>
+        </ul>
+      </div>
     </nav>
 
-    <!-- Second Row: Popular Vacancies, Developers, Companies by Sector, Stack (no horizontal divider) -->
-    <nav aria-label="Популярные подборки и компании" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-6">
+    <!-- Second Row: Popular Vacancies, Developers, Companies by Sector, Countries, Stack -->
+    <nav aria-label="Популярные подборки и компании" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-8 lg:gap-5">
       <!-- Row 2 Col 1: Популярные вакансии (10+) -->
       <div class="flex flex-col">
-        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+        <h3 class="text-xs font-semibold text-[#9fe870] mb-3">
           Популярные вакансии
         </h3>
-        <ul class="flex flex-col space-y-2.5 text-sm">
+        <ul class="flex flex-col space-y-2 text-xs">
           <li><a href="/vacancies/frontend-staff-vk" class="text-[#d4e3c8] hover:text-white transition-colors">Staff Frontend (VK)</a></li>
           <li><a href="/vacancies/backend-go-tbank" class="text-[#d4e3c8] hover:text-white transition-colors">Backend Go (Т-Банк)</a></li>
           <li><a href="/vacancies/video-search-ml-yandex" class="text-[#d4e3c8] hover:text-white transition-colors">ML Engineer (Яндекс)</a></li>
@@ -258,10 +274,10 @@ const currentYear = new Date().getFullYear();
 
       <!-- Row 2 Col 2: По разработчикам -->
       <div class="flex flex-col">
-        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+        <h3 class="text-xs font-semibold text-[#9fe870] mb-3">
           По разработчикам
         </h3>
-        <ul class="flex flex-col space-y-2.5 text-sm">
+        <ul class="flex flex-col space-y-2 text-xs">
           <li><a href="/vacancies?stack=frontend" class="text-[#d4e3c8] hover:text-white transition-colors">Frontend-разработчик</a></li>
           <li><a href="/vacancies?stack=backend" class="text-[#d4e3c8] hover:text-white transition-colors">Backend-разработчик</a></li>
           <li><a href="/vacancies?stack=fullstack" class="text-[#d4e3c8] hover:text-white transition-colors">Fullstack-инженер</a></li>
@@ -275,10 +291,10 @@ const currentYear = new Date().getFullYear();
 
       <!-- Row 2 Col 3: Банки и Финтех -->
       <div class="flex flex-col">
-        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+        <h3 class="text-xs font-semibold text-[#9fe870] mb-3">
           Банки и Финтех
         </h3>
-        <ul class="flex flex-col space-y-2.5 text-sm">
+        <ul class="flex flex-col space-y-2 text-xs">
           <li><a href="/companies/tbank" class="text-[#d4e3c8] hover:text-white transition-colors">Т-Банк</a></li>
           <li><a href="/companies/alfa" class="text-[#d4e3c8] hover:text-white transition-colors">Альфа-Банк</a></li>
           <li><a href="/companies/kaspi" class="text-[#d4e3c8] hover:text-white transition-colors">Kaspi.kz</a></li>
@@ -290,10 +306,10 @@ const currentYear = new Date().getFullYear();
 
       <!-- Row 2 Col 4: IT и Бигтех -->
       <div class="flex flex-col">
-        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+        <h3 class="text-xs font-semibold text-[#9fe870] mb-3">
           IT и Бигтех
         </h3>
-        <ul class="flex flex-col space-y-2.5 text-sm">
+        <ul class="flex flex-col space-y-2 text-xs">
           <li><a href="/companies/yandex" class="text-[#d4e3c8] hover:text-white transition-colors">Яндекс</a></li>
           <li><a href="/companies/vk" class="text-[#d4e3c8] hover:text-white transition-colors">VK</a></li>
           <li><a href="/companies/jetbrains" class="text-[#d4e3c8] hover:text-white transition-colors">JetBrains</a></li>
@@ -305,10 +321,10 @@ const currentYear = new Date().getFullYear();
 
       <!-- Row 2 Col 5: Ритейл, E-com и Продукт -->
       <div class="flex flex-col">
-        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+        <h3 class="text-xs font-semibold text-[#9fe870] mb-3">
           Ритейл и Продукт
         </h3>
-        <ul class="flex flex-col space-y-2.5 text-sm">
+        <ul class="flex flex-col space-y-2 text-xs">
           <li><a href="/companies/ozon" class="text-[#d4e3c8] hover:text-white transition-colors">Ozon</a></li>
           <li><a href="/companies/avito" class="text-[#d4e3c8] hover:text-white transition-colors">Авито</a></li>
           <li><a href="/vacancies/aviasales-product-designer" class="text-[#d4e3c8] hover:text-white transition-colors">Aviasales</a></li>
@@ -320,16 +336,32 @@ const currentYear = new Date().getFullYear();
 
       <!-- Row 2 Col 6: Стек: Фронт и Бэк -->
       <div class="flex flex-col">
-        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+        <h3 class="text-xs font-semibold text-[#9fe870] mb-3">
           Стек: Фронт и Бэк
         </h3>
-        <ul class="flex flex-col space-y-2.5 text-sm">
+        <ul class="flex flex-col space-y-2 text-xs">
           <li><a href="/vacancies?stack=frontend" class="text-[#d4e3c8] hover:text-white transition-colors">React / TypeScript</a></li>
           <li><a href="/vacancies?stack=frontend" class="text-[#d4e3c8] hover:text-white transition-colors">Next.js / Astro</a></li>
           <li><a href="/vacancies?stack=go" class="text-[#d4e3c8] hover:text-white transition-colors">Go / Highload</a></li>
           <li><a href="/vacancies?stack=nodejs" class="text-[#d4e3c8] hover:text-white transition-colors">Node.js / NestJS</a></li>
           <li><a href="/vacancies?stack=backend" class="text-[#d4e3c8] hover:text-white transition-colors">PHP / Laravel</a></li>
           <li><a href="/vacancies?stack=python" class="text-[#d4e3c8] hover:text-white transition-colors">Python / FastAPI</a></li>
+        </ul>
+      </div>
+      <!-- Row 2 Col 7: По странам (8 стран) -->
+      <div class="flex flex-col">
+        <h3 class="text-xs font-semibold text-[#9fe870] mb-3">
+          По странам
+        </h3>
+        <ul class="flex flex-col space-y-2 text-xs">
+          <li><a href="/vacancies?country=ru" class="text-[#d4e3c8] hover:text-white transition-colors">Россия</a></li>
+          <li><a href="/vacancies?country=kz" class="text-[#d4e3c8] hover:text-white transition-colors">Казахстан</a></li>
+          <li><a href="/vacancies?country=cy" class="text-[#d4e3c8] hover:text-white transition-colors">Кипр</a></li>
+          <li><a href="/vacancies?country=by" class="text-[#d4e3c8] hover:text-white transition-colors">Беларусь</a></li>
+          <li><a href="/vacancies?country=ge" class="text-[#d4e3c8] hover:text-white transition-colors">Грузия</a></li>
+          <li><a href="/vacancies?country=am" class="text-[#d4e3c8] hover:text-white transition-colors">Армения</a></li>
+          <li><a href="/vacancies?country=rs" class="text-[#d4e3c8] hover:text-white transition-colors">Сербия</a></li>
+          <li><a href="/vacancies?country=ae" class="text-[#d4e3c8] hover:text-white transition-colors">ОАЭ</a></li>
         </ul>
       </div>
     </nav>
