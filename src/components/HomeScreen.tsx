@@ -83,7 +83,7 @@ export default function HomeScreen() {
             )}
           </div>
 
-          <div className="hidden lg:grid grid-cols-3 gap-4 lg:gap-5 xl:gap-6 items-stretch w-full min-h-[340px] xl:min-h-[380px]">
+          <div className="hidden lg:grid grid-cols-3 gap-4 lg:gap-5 xl:gap-6 items-stretch w-full min-h-[420px] xl:min-h-[460px]">
             <VacancyCard onOpen={() => handleNavigate("/vacancies")} />
             <MentorsCard onOpen={() => handleNavigate("/mentors")} />
             <B2BCard onOpen={() => handleNavigate("/recruiters")} />
