@@ -14,7 +14,7 @@ export const Hero: React.FC = () => {
       </div>
 
       {/* Main Typography Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 lg:gap-3 text-center px-2">
+      <div className="relative z-10 w-full flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 lg:gap-3 text-center">
         {/* Line 1 (Desktop) / Split on Mobile */}
         <div className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-3 lg:gap-x-3.5 gap-y-1 sm:gap-y-1.5">
           {/* "Работа." */}
