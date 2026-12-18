@@ -34,7 +34,7 @@ export const Hero: React.FC = () => {
           {/* 3 Company Stickers (VK, X5, T-Bank) */}
           <div className="flex items-center shrink-0">
             {/* VK sticker */}
-            <div className="size-[32px] sm:size-[40px] lg:size-[46px] xl:size-[52px] -mr-3 sm:-mr-4 lg:-mr-5 relative z-10 rotate-15 transition-transform hover:scale-110 hover:z-30 cursor-pointer">
+            <div className="size-[48px] sm:size-[60px] lg:size-[68px] xl:size-[78px] -mr-3 sm:-mr-4 lg:-mr-5 relative z-10 rotate-15 transition-transform hover:scale-110 hover:z-30 cursor-pointer">
               <img
                 src="/assets/d9ea9.svg"
                 alt="VK"
@@ -43,7 +43,7 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* X5 sticker */}
-            <div className="size-[28px] sm:size-[36px] lg:size-[40px] xl:size-[45px] -mr-3 sm:-mr-4 lg:-mr-5 relative z-20 rotate-15 bg-[#5faf2d] border-[2px] lg:border-[2.5px] border-solid border-white rounded-[8px] lg:rounded-[10px] flex items-center justify-center shadow-[4px_4px_12px_0px_rgba(0,0,0,0.1)] transition-transform hover:scale-110 hover:z-30 cursor-pointer">
+            <div className="size-[42px] sm:size-[54px] lg:size-[60px] xl:size-[68px] -mr-3 sm:-mr-4 lg:-mr-5 relative z-20 rotate-15 bg-[#5faf2d] border-[2px] lg:border-[2.5px] border-solid border-white rounded-[8px] lg:rounded-[10px] flex items-center justify-center shadow-[4px_4px_12px_0px_rgba(0,0,0,0.1)] transition-transform hover:scale-110 hover:z-30 cursor-pointer">
               <img
                 src="/assets/a29dd.svg"
                 alt="X5 Group"
@@ -52,7 +52,7 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* T-Bank sticker */}
-            <div className="size-[32px] sm:size-[40px] lg:size-[46px] xl:size-[52px] relative z-10 rotate-15 transition-transform hover:scale-110 hover:z-30 cursor-pointer">
+            <div className="size-[48px] sm:size-[60px] lg:size-[68px] xl:size-[78px] relative z-10 rotate-15 transition-transform hover:scale-110 hover:z-30 cursor-pointer">
               <img
                 src="/assets/95fd4.svg"
                 alt="Т-Банк"
@@ -71,7 +71,7 @@ export const Hero: React.FC = () => {
           </Link>
 
           {/* Peace Sign Icon ✌️ */}
-          <div className="size-[20px] sm:size-[26px] lg:size-[32px] xl:size-[38px] relative shrink-0 transition-transform hover:scale-110 cursor-pointer">
+          <div className="size-[30px] sm:size-[38px] lg:size-[48px] xl:size-[56px] relative shrink-0 transition-transform hover:scale-110 cursor-pointer">
             <img
               src="/assets/423c8.svg"
               alt="Peace"
