@@ -55,7 +55,7 @@ function FilterTagPill({
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer select-none ${
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer ${
         isActive
           ? "bg-[#163300] text-white border-[#163300] font-semibold shadow-xs"
           : "bg-white text-[#163300] border-black/[0.12] hover:border-[#163300]/50 hover:bg-[#f6f8f6] shadow-2xs"
@@ -161,7 +161,7 @@ export default function CompaniesPage() {
         <Header onOpenMenu={() => setIsNavOpen(true)} />
 
         {/* ================= HERO SECTION (Strictly matching Figma 323:5455) ================= */}
-        <section className="w-full flex flex-col items-center justify-center text-center pt-2 sm:pt-4 pb-2 gap-2.5 sm:gap-3.5 select-none">
+        <section className="w-full flex flex-col items-center justify-center text-center pt-2 sm:pt-4 pb-2 gap-2.5 sm:gap-3.5">
           {/* H1 Heading */}
           <h1 className="font-['Inter:Semi_Bold'] font-semibold text-2xl sm:text-4xl md:text-5xl lg:text-[48px] leading-[1.15] text-[#163300] tracking-[-0.5px] flex items-center justify-center flex-wrap gap-x-3 sm:gap-x-4 gap-y-2">
             <span>Вакансии</span>
@@ -333,7 +333,7 @@ export default function CompaniesPage() {
             <div className="pt-3 border-t border-black/[0.06]">
               <label
                 onClick={() => setOnlyAccredited(!onlyAccredited)}
-                className="flex items-center gap-2.5 cursor-pointer text-xs font-semibold text-[#163300] select-none"
+                className="flex items-center gap-2.5 cursor-pointer text-xs font-semibold text-[#163300]"
               >
                 <div
                   className={`size-4 rounded-md flex items-center justify-center border transition-all ${

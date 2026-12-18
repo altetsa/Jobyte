@@ -66,7 +66,7 @@ export function CompanyLogo({
       <img
         src={resolvedUrl}
         alt={alt || company}
-        className={`size-full object-cover block select-none ${className}`}
+        className={`size-full object-cover block ${className}`}
         loading="eager"
         onError={() => setHasError(true)}
       />

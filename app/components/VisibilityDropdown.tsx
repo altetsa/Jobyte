@@ -55,7 +55,7 @@ export function VisibilityDropdown({
   const activeCount = [settings.hideViewed, settings.hideInTracker].filter(Boolean).length
 
   return (
-    <div ref={dropdownRef} style={style} className={`relative inline-block text-left select-none ${className}`}>
+    <div ref={dropdownRef} style={style} className={`relative inline-block text-left ${className}`}>
       {/* Trigger button */}
       <button style={{ width: "max-content", minWidth: "190px" }}
         type="button"
@@ -95,7 +95,7 @@ export function VisibilityDropdown({
 
             {/* Checkbox 1: Просмотренные */}
             <label
-              className="flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-[#F2F5F4] transition-colors cursor-pointer text-xs sm:text-sm text-[#163300] font-medium select-none"
+              className="flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-[#F2F5F4] transition-colors cursor-pointer text-xs sm:text-sm text-[#163300] font-medium"
               onClick={(e) => {
                 e.preventDefault()
                 toggleOption("hideViewed")
@@ -115,7 +115,7 @@ export function VisibilityDropdown({
 
             {/* Checkbox 2: Уже в трекере откликов */}
             <label
-              className="flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-[#F2F5F4] transition-colors cursor-pointer text-xs sm:text-sm text-[#163300] font-medium select-none"
+              className="flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-[#F2F5F4] transition-colors cursor-pointer text-xs sm:text-sm text-[#163300] font-medium"
               onClick={(e) => {
                 e.preventDefault()
                 toggleOption("hideInTracker")
@@ -142,7 +142,7 @@ export function VisibilityDropdown({
 
             {/* Checkbox 3: Приглушать просмотренные */}
             <label
-              className="flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-[#F2F5F4] transition-colors cursor-pointer text-xs sm:text-sm text-[#163300] font-medium select-none"
+              className="flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-[#F2F5F4] transition-colors cursor-pointer text-xs sm:text-sm text-[#163300] font-medium"
               onClick={(e) => {
                 e.preventDefault()
                 toggleOption("dimViewed")

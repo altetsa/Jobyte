@@ -79,7 +79,7 @@ function FilterSection({
       <button
         type="button"
         onClick={onToggle}
-        className="flex items-center justify-between w-full group py-0.5 text-left select-none cursor-pointer focus:outline-none"
+        className="flex items-center justify-between w-full group py-0.5 text-left cursor-pointer focus:outline-none"
         aria-expanded={!isCollapsed}
       >
         <div className="flex items-center gap-2">
@@ -131,7 +131,7 @@ function FilterTagPill({
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer select-none ${
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer ${
         isActive
           ? "bg-[#163300] text-white border-[#163300] font-semibold shadow-xs"
           : "bg-white text-[#163300] border-black/[0.12] hover:border-[#163300]/50 hover:bg-[#f6f8f6] shadow-2xs"
@@ -1019,7 +1019,7 @@ function VacanciesContent() {
         />
 
         {/* ================= HERO SECTION (Strictly Meta Astryx / Figma Typography Standard) ================= */}
-        <section className="w-full flex flex-col items-center justify-center text-center pt-2 sm:pt-4 pb-2 gap-2.5 sm:gap-3.5 select-none">
+        <section className="w-full flex flex-col items-center justify-center text-center pt-2 sm:pt-4 pb-2 gap-2.5 sm:gap-3.5">
           {/* H1 Heading (Figma 117:3251) */}
           <h1 className="font-['Inter:Semi_Bold'] font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-[48px] leading-[1.1] sm:leading-[1.15] text-[#163300] tracking-[-0.5px] flex items-center justify-center flex-wrap gap-2.5 sm:gap-3">
             {/* Click / Hand Avatar Icon Badge (Figma 117:3253: 60x60 in #163300) */}
@@ -1153,7 +1153,7 @@ function VacanciesContent() {
 
             {/* Safety badge - Always pinned at the very bottom of the sidebar */}
             <div className="pt-3 border-t border-black/[0.06] shrink-0 mt-auto">
-              <div className="flex items-start gap-2 bg-[#f8f7f1] rounded-xl p-3 border border-black/[0.06] text-[11px] text-[#454745] leading-relaxed select-none">
+              <div className="flex items-start gap-2 bg-[#f8f7f1] rounded-xl p-3 border border-black/[0.06] text-[11px] text-[#454745] leading-relaxed">
                 <ShieldCheck className="size-4 shrink-0 text-emerald-800 mt-0.5" />
                 <span>
                   Все вакансии проверены модераторами Jobyte и имеют прямое подтверждение от нанимающих команд.
@@ -1167,7 +1167,7 @@ function VacanciesContent() {
           <main className="flex-1 min-w-0 w-full flex flex-col gap-4 min-h-[1000px]">
             {/* Active Filters Bar: matching search bar height (h-14), full width of vacancies container */}
             {activeFilterChips.length > 0 && (
-              <div className="w-full h-14 min-h-14 bg-white rounded-2xl border border-black/[0.08] shadow-xs px-3 sm:px-4 flex items-center justify-between gap-2.5 sm:gap-3 select-none animate-in fade-in-50 duration-200">
+              <div className="w-full h-14 min-h-14 bg-white rounded-2xl border border-black/[0.08] shadow-xs px-3 sm:px-4 flex items-center justify-between gap-2.5 sm:gap-3 animate-in fade-in-50 duration-200">
                 {/* Left: Filter Icon & Count */}
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#163300] shrink-0">
                   <SlidersHorizontal className="size-4 text-[#163300]" />
@@ -1280,7 +1280,7 @@ function VacanciesContent() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => markVacancyAsViewed(vacancy.id)}
-                    className="bg-white rounded-[16px] p-5 border border-black/[0.06] shadow-xs hover:shadow-md hover:border-black/15 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[380px] sm:min-h-[399px] h-full group select-none no-underline text-inherit relative"
+                    className="bg-white rounded-[16px] p-5 border border-black/[0.06] shadow-xs hover:shadow-md hover:border-black/15 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[380px] sm:min-h-[399px] h-full group no-underline text-inherit relative"
                   >
                   {/* Top content */}
                   <div className="flex flex-col gap-5 sm:gap-6">
@@ -1457,7 +1457,7 @@ function VacanciesContent() {
 
             {/* Safety badge in drawer */}
             <div className="pt-2 shrink-0">
-              <div className="flex items-start gap-2 bg-[#f8f7f1] rounded-xl p-3 border border-black/[0.06] text-[11px] text-[#454745] leading-relaxed select-none">
+              <div className="flex items-start gap-2 bg-[#f8f7f1] rounded-xl p-3 border border-black/[0.06] text-[11px] text-[#454745] leading-relaxed">
                 <ShieldCheck className="size-4 shrink-0 text-emerald-800 mt-0.5" />
                 <span>
                   Все вакансии проверены модераторами Jobyte и имеют прямое подтверждение от нанимающих команд.

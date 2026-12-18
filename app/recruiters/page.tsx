@@ -104,7 +104,7 @@ export default function RecruitersPage() {
         <Header activePage="b2b" onOpenMenu={() => setIsNavOpen(true)} />
 
         {/* ================= HERO SECTION (Strictly matching Figma Top 625x120) ================= */}
-        <section className="w-full flex flex-col items-center justify-center text-center pt-2 sm:pt-4 pb-2 gap-2.5 sm:gap-3.5 select-none">
+        <section className="w-full flex flex-col items-center justify-center text-center pt-2 sm:pt-4 pb-2 gap-2.5 sm:gap-3.5">
           {/* H1 Heading */}
           <h1 className="font-['Inter:Semi_Bold'] font-semibold text-2xl sm:text-4xl md:text-5xl lg:text-[48px] leading-[1.15] text-[#163300] tracking-[-0.5px] flex items-center justify-center flex-wrap gap-x-3 sm:gap-x-4 gap-y-2">
             <span>Talent.</span>

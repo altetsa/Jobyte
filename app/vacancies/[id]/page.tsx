@@ -153,7 +153,7 @@ export default function VacancyDetailPage({
         <Header onOpenMenu={() => setIsNavOpen(true)} />
 
         {/* ================= HERO H1 (Figma 117:4120) ================= */}
-        <section className="w-full flex flex-col items-center justify-center text-center pt-2 sm:pt-4 pb-2 gap-2.5 sm:gap-3.5 select-none">
+        <section className="w-full flex flex-col items-center justify-center text-center pt-2 sm:pt-4 pb-2 gap-2.5 sm:gap-3.5">
           <h1 className="font-['Inter:Semi_Bold'] font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-[48px] leading-[1.1] sm:leading-[1.15] text-[#163300] tracking-[-0.5px] flex items-center justify-center flex-wrap gap-2.5 sm:gap-3">
             {/* 60x60 White Circle Badge with Bullseye/Target (Figma 117:4122) */}
             <span className="size-11 sm:size-13 md:size-[54px] lg:size-[60px] rounded-full shrink-0 align-middle">
@@ -301,7 +301,7 @@ export default function VacancyDetailPage({
                     href={`/vacancies/${rel.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-white rounded-[16px] p-5 border border-black/[0.06] shadow-xs hover:shadow-md hover:border-black/15 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[380px] sm:min-h-[399px] h-full group select-none no-underline text-inherit"
+                    className="bg-white rounded-[16px] p-5 border border-black/[0.06] shadow-xs hover:shadow-md hover:border-black/15 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[380px] sm:min-h-[399px] h-full group no-underline text-inherit"
                   >
                     {/* Top content */}
                     <div className="flex flex-col gap-5">

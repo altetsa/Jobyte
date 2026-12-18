@@ -47,7 +47,7 @@ function FilterTagPill({
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer select-none w-full ${
+      className={`inline-flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer w-full ${
         isActive
           ? "bg-[#163300] text-white border-[#163300] font-semibold shadow-xs"
           : "bg-white text-[#163300] border-black/[0.08] hover:border-[#163300]/40 hover:bg-[#f6f8f6] shadow-2xs"

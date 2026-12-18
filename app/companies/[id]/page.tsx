@@ -121,7 +121,7 @@ function FilterTagPill({
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer select-none ${
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer ${
         isActive
           ? "bg-[#163300] text-white border-[#163300] font-semibold shadow-xs"
           : "bg-white text-[#163300] border-black/[0.12] hover:border-[#163300]/50 hover:bg-[#f6f8f6] shadow-2xs"
@@ -259,7 +259,7 @@ export default function CompanyDetailPage({
         <Header onOpenMenu={() => setIsNavOpen(true)} />
 
         {/* ================= HERO SECTION (Figma 158:3457 "Top") ================= */}
-        <section className="w-full flex flex-col items-center justify-center text-center pt-2 sm:pt-4 pb-2 gap-3 sm:gap-4 select-none">
+        <section className="w-full flex flex-col items-center justify-center text-center pt-2 sm:pt-4 pb-2 gap-3 sm:gap-4">
           {/* H1 Heading (Figma 158:3474) */}
           <h1 className="font-['Inter:Semi_Bold'] font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-[48px] leading-[1.1] sm:leading-[1.15] text-[#163300] tracking-[-0.5px] flex items-center justify-center flex-wrap gap-2.5 sm:gap-3.5">
             {/* 1. Brand Logo: Company logo fills the ENTIRE square (edge-to-edge) */}
@@ -360,7 +360,7 @@ export default function CompanyDetailPage({
                 href={company.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full h-[52px] rounded-[16px] bg-[#9FE870] hover:bg-[#8ee05d] text-[#163300] font-bold text-base transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-[0.98] select-none no-underline"
+                className="w-full h-[52px] rounded-[16px] bg-[#9FE870] hover:bg-[#8ee05d] text-[#163300] font-bold text-base transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-[0.98] no-underline"
               >
                 <span>Сайт компании</span>
                 <ExternalLink className="size-4 text-[#163300]" />
@@ -498,7 +498,7 @@ export default function CompanyDetailPage({
                         }
                       } catch (e) {}
                     }}
-                    className="bg-white rounded-[16px] p-5 border border-black/[0.06] shadow-xs hover:shadow-md hover:border-black/15 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[380px] sm:min-h-[399px] h-full group select-none no-underline text-inherit"
+                    className="bg-white rounded-[16px] p-5 border border-black/[0.06] shadow-xs hover:shadow-md hover:border-black/15 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[380px] sm:min-h-[399px] h-full group no-underline text-inherit"
                   >
                     {/* Top Content */}
                     <div className="flex flex-col gap-5 sm:gap-6">
@@ -606,7 +606,7 @@ export default function CompanyDetailPage({
                 <button
                   type="button"
                   onClick={() => setVisibleCount((prev) => prev + 8)}
-                  className="h-[52px] px-8 rounded-[16px] bg-[#9FE870] hover:bg-[#8ee05d] text-[#163300] font-bold text-base transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-[0.98] select-none"
+                  className="h-[52px] px-8 rounded-[16px] bg-[#9FE870] hover:bg-[#8ee05d] text-[#163300] font-bold text-base transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-[0.98]"
                 >
                   <span>Показать больше</span>
                   <ChevronDown className="size-4 text-[#163300]" />

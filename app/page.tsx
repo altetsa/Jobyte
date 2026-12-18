@@ -107,7 +107,7 @@ export default function Page() {
           aria-label="Направления Jobyte"
         >
           {/* Mobile & Tablet Segmented Selector (< 1024px) */}
-          <div className="lg:hidden flex items-center justify-center gap-1.5 p-1 bg-black/[0.04] rounded-full mb-2.5 sm:mb-3.5 w-fit mx-auto shrink-0 select-none border border-black/[0.04]">
+          <div className="lg:hidden flex items-center justify-center gap-1.5 p-1 bg-black/[0.04] rounded-full mb-2.5 sm:mb-3.5 w-fit mx-auto shrink-0 border border-black/[0.04]">
             <button
               type="button"
               onClick={() => setActiveTab("vacancies")}

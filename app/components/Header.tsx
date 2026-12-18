@@ -19,7 +19,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenMenu,
 }) => {
   return (
-    <header className="w-full flex items-center justify-between relative z-20 py-2 sm:py-3.5 select-none">
+    <header className="w-full flex items-center justify-between relative z-20 py-2 sm:py-3.5">
       {/* Brand Logo strictly alone */}
       <div className="flex items-center">
         <Link
@@ -40,7 +40,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           type="button"
           onClick={onOpenMenu}
-          className="flex items-center gap-2.5 sm:gap-3 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] rounded-full p-0.5 select-none"
+          className="flex items-center gap-2.5 sm:gap-3 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] rounded-full p-0.5"
           aria-label="Открыть навигационное меню"
         >
           <span className="font-['Inter:Medium'] font-medium text-[15px] sm:text-[16px] leading-[24px] text-[#163300] group-hover:text-black transition-colors">

@@ -41,7 +41,7 @@ export const B2BCard: React.FC<B2BCardProps> = ({ onOpenB2B }) => {
       {/* Center Content: "B2B" typography and description */}
       <div className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center gap-2 sm:gap-2.5 lg:gap-2 xl:gap-2.5 my-auto text-center px-2">
         {/* "B2B" Logo Vector + Basketball Emoji */}
-        <div className="relative inline-flex flex-col items-start select-none">
+        <div className="relative inline-flex flex-col items-start">
           <div className="w-[85px] sm:w-[105px] lg:w-[115px] xl:w-[125px] h-auto relative">
             <img
               src="/assets/7a226.svg"

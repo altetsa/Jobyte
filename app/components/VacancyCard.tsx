@@ -60,7 +60,7 @@ export const VacancyCard: React.FC<VacancyCardProps> = ({ onSelectVacancy }) => 
         <div className="relative flex items-center justify-center">
           <div
             onClick={() => handleJobClick("Backend Developer")}
-            className="bg-[#8465de] text-white px-3 sm:px-4 py-2 sm:py-2.5 lg:py-2.5 xl:py-3 rounded-[6px] flex items-center gap-[6px] rotate-4 relative shadow-[0_4px_12px_rgba(132,101,222,0.25)] cursor-pointer hover:scale-105 hover:rotate-2 transition-transform duration-200 select-none"
+            className="bg-[#8465de] text-white px-3 sm:px-4 py-2 sm:py-2.5 lg:py-2.5 xl:py-3 rounded-[6px] flex items-center gap-[6px] rotate-4 relative shadow-[0_4px_12px_rgba(132,101,222,0.25)] cursor-pointer hover:scale-105 hover:rotate-2 transition-transform duration-200"
           >
             {/* Branch icon */}
             <div className="size-[20px] sm:size-[24px] shrink-0">
@@ -116,7 +116,7 @@ export const VacancyCard: React.FC<VacancyCardProps> = ({ onSelectVacancy }) => 
         <div className="relative flex items-center justify-center">
           <div
             onClick={() => handleJobClick("DevOps-инженер")}
-            className="bg-[#f4f9ff] text-[#163300] px-3 sm:px-4 py-2 sm:py-2.5 lg:py-2.5 xl:py-3 rounded-[6px] flex items-center justify-center -rotate-4 relative shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-black/[0.04] cursor-pointer hover:scale-105 hover:-rotate-2 transition-transform duration-200 select-none"
+            className="bg-[#f4f9ff] text-[#163300] px-3 sm:px-4 py-2 sm:py-2.5 lg:py-2.5 xl:py-3 rounded-[6px] flex items-center justify-center -rotate-4 relative shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-black/[0.04] cursor-pointer hover:scale-105 hover:-rotate-2 transition-transform duration-200"
           >
             <span className="font-['Inter:Bold'] font-bold text-[13px] sm:text-[15px] lg:text-[15px] xl:text-[16px] leading-[20px] sm:leading-[24px] whitespace-nowrap">
               DevOps-инженер
@@ -146,7 +146,7 @@ export const VacancyCard: React.FC<VacancyCardProps> = ({ onSelectVacancy }) => 
         <div className="relative flex items-center justify-center">
           <div
             onClick={() => handleJobClick("Product Designer")}
-            className="bg-[#ffeb69] text-[#163300] px-3 sm:px-4 py-2 sm:py-2.5 lg:py-2.5 xl:py-3 rounded-[6px] flex items-center justify-center rotate-4 relative shadow-[0_4px_12px_rgba(255,235,105,0.4)] cursor-pointer hover:scale-105 hover:rotate-2 transition-transform duration-200 select-none"
+            className="bg-[#ffeb69] text-[#163300] px-3 sm:px-4 py-2 sm:py-2.5 lg:py-2.5 xl:py-3 rounded-[6px] flex items-center justify-center rotate-4 relative shadow-[0_4px_12px_rgba(255,235,105,0.4)] cursor-pointer hover:scale-105 hover:rotate-2 transition-transform duration-200"
           >
             <span className="font-['Inter:Bold'] font-bold text-[13px] sm:text-[15px] lg:text-[15px] xl:text-[16px] leading-[20px] sm:leading-[24px] whitespace-nowrap">
               Product Designer

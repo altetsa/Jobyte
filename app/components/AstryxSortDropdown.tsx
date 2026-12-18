@@ -98,7 +98,7 @@ export function AstryxSortDropdown<T extends string = string>({
   const isSearch = variant === "search"
 
   return (
-    <div ref={dropdownRef} style={style} className={`relative inline-block text-left select-none ${className}`}>
+    <div ref={dropdownRef} style={style} className={`relative inline-block text-left ${className}`}>
       {/* Trigger Button */}
       <button
         type="button"

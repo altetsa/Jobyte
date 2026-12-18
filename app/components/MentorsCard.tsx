@@ -112,7 +112,7 @@ export const MentorsCard: React.FC<MentorsCardProps> = ({ onSelectMentor }) => {
           <div
             key={mentor.id}
             onClick={() => onSelectMentor?.(mentor.name)}
-            className={`w-full max-w-[310px] sm:max-w-[325px] ${mentor.cardBg} ${mentor.border || ""} ${mentor.rotation} rounded-[6px] p-2 sm:p-2 lg:p-2 xl:p-2 flex gap-2.5 sm:gap-3 items-center relative shadow-[0_2px_8px_rgba(0,0,0,0.04)] cursor-pointer hover:rotate-0 hover:scale-[1.03] hover:shadow-md transition-all duration-200 select-none`}
+            className={`w-full max-w-[310px] sm:max-w-[325px] ${mentor.cardBg} ${mentor.border || ""} ${mentor.rotation} rounded-[6px] p-2 sm:p-2 lg:p-2 xl:p-2 flex gap-2.5 sm:gap-3 items-center relative shadow-[0_2px_8px_rgba(0,0,0,0.04)] cursor-pointer hover:rotate-0 hover:scale-[1.03] hover:shadow-md transition-all duration-200`}
           >
             {/* Mentor Avatar */}
             <div className="size-[46px] sm:size-[54px] lg:size-[50px] xl:size-[58px] rounded-full overflow-hidden shrink-0 border border-black/5 bg-gray-100">

@@ -98,7 +98,7 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
       <div
         className="fixed z-50 bg-white rounded-2xl shadow-2xl flex flex-col justify-between overflow-y-auto overscroll-contain transition-transform duration-250 ease-out animate-in slide-in-from-right
           inset-2 sm:inset-3 md:inset-auto md:right-3 md:top-3 md:bottom-3 md:w-[460px] lg:w-[480px] md:max-w-[calc(100vw-24px)]
-          p-5 sm:p-6 lg:p-7 select-none border border-black/[0.08]"
+          p-5 sm:p-6 lg:p-7 border border-black/[0.08]"
         role="dialog"
         aria-modal="true"
         aria-label="Навигация Jobyte"
