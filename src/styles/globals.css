@@ -53,7 +53,7 @@
   }
 
   html {
-    overflow-y: auto;
+    overflow-y: scroll;
   }
 
   html, body, #root {
