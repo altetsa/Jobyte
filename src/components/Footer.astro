@@ -369,13 +369,6 @@ const aiPrompt = encodeURIComponent(
 
     </nav>
 
-    <!-- Section Heading: Вакансии по технологиям и ключевым стекам -->
-    <div class="pt-4 border-t border-[#1e3d08]">
-      <h2 class="text-sm font-semibold text-white mb-6">
-        Вакансии по технологиям и ключевым стекам
-      </h2>
-    </div>
-
     <!-- Third Row: same 5-column grid spacing as rows above -->
     <nav aria-label="Стек, страны и Telegram" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-6">
       <!-- Row 2 Col 6: Стек: Фронт и Бэк -->
@@ -438,6 +431,25 @@ const aiPrompt = encodeURIComponent(
         </ul>
       </div>
     </nav>
+
+    <!-- Block under menu: Вакансии по технологиям и ключевым стекам -->
+    <div class="pt-8 border-t border-[#1e3d08] space-y-4">
+      <h2 class="text-sm font-semibold text-white">
+        Вакансии по технологиям и ключевым стекам
+      </h2>
+      <div class="flex flex-wrap gap-2">
+        <a href="/vacancies?stack=python" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">Python</a>
+        <a href="/vacancies?stack=go" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">Go</a>
+        <a href="/vacancies?stack=frontend" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">React / TypeScript</a>
+        <a href="/vacancies?stack=nodejs" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">Node.js</a>
+        <a href="/vacancies?stack=kotlin" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">Java / Kotlin</a>
+        <a href="/vacancies?stack=backend" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">PHP / Laravel</a>
+        <a href="/vacancies?stack=devops" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">DevOps / Kubernetes</a>
+        <a href="/vacancies?stack=qa" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">QA Automation</a>
+        <a href="/vacancies?stack=design" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">Product Design / UI/UX</a>
+        <a href="/vacancies?stack=analytics" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">Data & Analytics</a>
+      </div>
+    </div>
 
     <!-- Bottom Bar -->
     <div class="pt-8 border-t border-[#1e3d08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#8da878]">
