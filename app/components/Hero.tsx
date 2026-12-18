@@ -14,7 +14,7 @@ export const Hero: React.FC = () => {
       </div>
 
       {/* Decorative Left Organic Shape */}
-      <div className="absolute -left-6 sm:left-2 lg:left-[8%] xl:left-[12%] top-2 sm:top-4 lg:top-[30px] w-[90px] sm:w-[140px] lg:w-[200px] xl:w-[240px] pointer-events-none z-0 rotate-15 opacity-75 sm:opacity-90 transition-transform duration-700 hover:rotate-12">
+      <div className="absolute left-2 sm:left-[10%] lg:left-[18%] xl:left-[22%] top-2 sm:top-4 lg:top-[30px] w-[90px] sm:w-[140px] lg:w-[200px] xl:w-[240px] pointer-events-none z-20 rotate-15 opacity-75 sm:opacity-90 transition-transform duration-700 hover:rotate-12">
         <img
           src="/assets/dac9c.svg"
           alt=""
