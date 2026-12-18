@@ -234,9 +234,9 @@ const currentYear = new Date().getFullYear();
       </div>
     </nav>
 
-    <!-- Second Row: Popular Vacancies, Developers, Companies by Sector, Stack -->
-    <nav aria-label="Популярные подборки и компании" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-6 pt-10 border-t border-[#1e3d08]">
-      <!-- Row 2 Col 1: Популярные вакансии -->
+    <!-- Second Row: Popular Vacancies, Developers, Companies by Sector, Stack (no horizontal divider) -->
+    <nav aria-label="Популярные подборки и компании" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-6">
+      <!-- Row 2 Col 1: Популярные вакансии (10+) -->
       <div class="flex flex-col">
         <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
           Популярные вакансии
@@ -247,6 +247,11 @@ const currentYear = new Date().getFullYear();
           <li><a href="/vacancies/video-search-ml-yandex" class="text-[#d4e3c8] hover:text-white transition-colors">ML Engineer (Яндекс)</a></li>
           <li><a href="/vacancies/senior-ui-ux-alfa" class="text-[#d4e3c8] hover:text-white transition-colors">Senior UI/UX (Альфа)</a></li>
           <li><a href="/vacancies/devops-sber-infra" class="text-[#d4e3c8] hover:text-white transition-colors">DevOps Infra (Сбер)</a></li>
+          <li><a href="/vacancies/ozon-lead-product" class="text-[#d4e3c8] hover:text-white transition-colors">Lead Product (Ozon)</a></li>
+          <li><a href="/vacancies/qa-auto-positive" class="text-[#d4e3c8] hover:text-white transition-colors">QA Auto (Positive)</a></li>
+          <li><a href="/vacancies/kaspi-lead-analyst" class="text-[#d4e3c8] hover:text-white transition-colors">Lead Analyst (Kaspi)</a></li>
+          <li><a href="/vacancies/aviasales-product-designer" class="text-[#d4e3c8] hover:text-white transition-colors">Product Designer (Aviasales)</a></li>
+          <li><a href="/vacancies/java-kotlin-engineer-tbank" class="text-[#d4e3c8] hover:text-white transition-colors">Java / Kotlin (Т-Банк)</a></li>
         </ul>
       </div>
 
@@ -261,6 +266,9 @@ const currentYear = new Date().getFullYear();
           <li><a href="/vacancies?stack=fullstack" class="text-[#d4e3c8] hover:text-white transition-colors">Fullstack-инженер</a></li>
           <li><a href="/vacancies?stack=kotlin" class="text-[#d4e3c8] hover:text-white transition-colors">Mobile (Kotlin / Java)</a></li>
           <li><a href="/vacancies?stack=python" class="text-[#d4e3c8] hover:text-white transition-colors">ML / Data Scientist</a></li>
+          <li><a href="/vacancies?stack=devops" class="text-[#d4e3c8] hover:text-white transition-colors">SRE / DevOps-инженер</a></li>
+          <li><a href="/vacancies?stack=qa" class="text-[#d4e3c8] hover:text-white transition-colors">QA Automation</a></li>
+          <li><a href="/vacancies?stack=design" class="text-[#d4e3c8] hover:text-white transition-colors">UX/UI Дизайнер</a></li>
         </ul>
       </div>
 
@@ -273,6 +281,8 @@ const currentYear = new Date().getFullYear();
           <li><a href="/companies/tbank" class="text-[#d4e3c8] hover:text-white transition-colors">Т-Банк</a></li>
           <li><a href="/companies/alfa" class="text-[#d4e3c8] hover:text-white transition-colors">Альфа-Банк</a></li>
           <li><a href="/companies/kaspi" class="text-[#d4e3c8] hover:text-white transition-colors">Kaspi.kz</a></li>
+          <li><a href="/vacancies/devops-sber-infra" class="text-[#d4e3c8] hover:text-white transition-colors">Сбер</a></li>
+          <li><a href="/vacancies/qa-middle-tochka" class="text-[#d4e3c8] hover:text-white transition-colors">Точка</a></li>
           <li><a href="/companies" class="text-[#d4e3c8] hover:text-white transition-colors">Все финтех-компании</a></li>
         </ul>
       </div>
@@ -287,18 +297,23 @@ const currentYear = new Date().getFullYear();
           <li><a href="/companies/vk" class="text-[#d4e3c8] hover:text-white transition-colors">VK</a></li>
           <li><a href="/companies/jetbrains" class="text-[#d4e3c8] hover:text-white transition-colors">JetBrains</a></li>
           <li><a href="/companies/selectel" class="text-[#d4e3c8] hover:text-white transition-colors">Selectel</a></li>
+          <li><a href="/vacancies/qa-auto-positive" class="text-[#d4e3c8] hover:text-white transition-colors">Positive Technologies</a></li>
+          <li><a href="/vacancies/ibs-account-executive" class="text-[#d4e3c8] hover:text-white transition-colors">IBS</a></li>
         </ul>
       </div>
 
-      <!-- Row 2 Col 5: Ритейл и E-com -->
+      <!-- Row 2 Col 5: Ритейл, E-com и Продукт -->
       <div class="flex flex-col">
         <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
-          Ритейл и E-com
+          Ритейл и Продукт
         </h3>
         <ul class="flex flex-col space-y-2.5 text-sm">
           <li><a href="/companies/ozon" class="text-[#d4e3c8] hover:text-white transition-colors">Ozon</a></li>
           <li><a href="/companies/avito" class="text-[#d4e3c8] hover:text-white transition-colors">Авито</a></li>
-          <li><a href="/companies" class="text-[#d4e3c8] hover:text-white transition-colors">Весь E-commerce</a></li>
+          <li><a href="/vacancies/aviasales-product-designer" class="text-[#d4e3c8] hover:text-white transition-colors">Aviasales</a></li>
+          <li><a href="/vacancies/indrive-product-analyst" class="text-[#d4e3c8] hover:text-white transition-colors">inDrive</a></li>
+          <li><a href="/vacancies/dodo-growth-marketer" class="text-[#d4e3c8] hover:text-white transition-colors">Dodo Brands</a></li>
+          <li><a href="/vacancies/playrix-user-acquisition" class="text-[#d4e3c8] hover:text-white transition-colors">Playrix</a></li>
         </ul>
       </div>
 
@@ -313,6 +328,7 @@ const currentYear = new Date().getFullYear();
           <li><a href="/vacancies?stack=go" class="text-[#d4e3c8] hover:text-white transition-colors">Go / Highload</a></li>
           <li><a href="/vacancies?stack=nodejs" class="text-[#d4e3c8] hover:text-white transition-colors">Node.js / NestJS</a></li>
           <li><a href="/vacancies?stack=backend" class="text-[#d4e3c8] hover:text-white transition-colors">PHP / Laravel</a></li>
+          <li><a href="/vacancies?stack=python" class="text-[#d4e3c8] hover:text-white transition-colors">Python / FastAPI</a></li>
         </ul>
       </div>
     </nav>
