@@ -18,7 +18,7 @@ export const Hero: React.FC = () => {
         {/* Line 1 (Desktop) / Split on Mobile */}
         <div className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-3 lg:gap-x-3.5 gap-y-1 sm:gap-y-1.5">
           {/* "Работа." */}
-          <h1 className="font-['Inter:Semi_Bold'] font-semibold text-[20px] sm:text-[28px] md:text-[34px] lg:text-[40px] xl:text-[46px] leading-[1.15] text-[#163300] tracking-[-0.576px]">
+          <h1 className="font-['Inter:Semi_Bold'] font-semibold text-[24px] sm:text-[36px] md:text-[44px] lg:text-[54px] xl:text-[64px] 2xl:text-[74px] leading-[1.15] text-[#163300] tracking-[-0.576px]">
             Работа.
           </h1>
 
@@ -55,7 +55,7 @@ export const Hero: React.FC = () => {
           {/* "Резюме." */}
           <Link
             href="/resumes"
-            className="font-['Inter:Regular'] font-normal text-[20px] sm:text-[28px] md:text-[34px] lg:text-[40px] xl:text-[46px] leading-[1.15] text-[#454745] hover:text-[#163300] transition-colors tracking-[-0.576px]"
+            className="font-['Inter:Regular'] font-normal text-[24px] sm:text-[36px] md:text-[44px] lg:text-[54px] xl:text-[64px] 2xl:text-[74px] leading-[1.15] text-[#454745] hover:text-[#163300] transition-colors tracking-[-0.576px]"
           >
             Резюме
             <span className="font-['Inter:Semi_Bold'] font-semibold">.</span>
@@ -71,14 +71,14 @@ export const Hero: React.FC = () => {
           </div>
 
           {/* "Менторы." */}
-          <span className="font-['Inter:Semi_Bold'] font-semibold text-[20px] sm:text-[28px] md:text-[34px] lg:text-[40px] xl:text-[46px] leading-[1.15] text-[#163300] tracking-[-0.576px]">
+          <span className="font-['Inter:Semi_Bold'] font-semibold text-[24px] sm:text-[36px] md:text-[44px] lg:text-[54px] xl:text-[64px] 2xl:text-[74px] leading-[1.15] text-[#163300] tracking-[-0.576px]">
             Менторы.
           </span>
         </div>
 
         {/* Line 2: "Всё для [Target sticker] карьеры (underlined) в IT" */}
         <div className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-2.5 lg:gap-x-3 gap-y-1 sm:gap-y-1.5">
-          <span className="font-['Inter:Regular'] font-normal text-[20px] sm:text-[28px] md:text-[34px] lg:text-[40px] xl:text-[46px] leading-[1.15] text-[#454745] tracking-[-0.576px]">
+          <span className="font-['Inter:Regular'] font-normal text-[24px] sm:text-[36px] md:text-[44px] lg:text-[54px] xl:text-[64px] 2xl:text-[74px] leading-[1.15] text-[#454745] tracking-[-0.576px]">
             Всё для
           </span>
 
@@ -95,7 +95,7 @@ export const Hero: React.FC = () => {
 
           {/* Underlined "карьеры" */}
           <div className="relative inline-flex flex-col items-center">
-            <span className="font-['Inter:Regular'] font-normal text-[20px] sm:text-[28px] md:text-[34px] lg:text-[40px] xl:text-[46px] leading-[1.15] text-[#454745] tracking-[-0.576px]">
+            <span className="font-['Inter:Regular'] font-normal text-[24px] sm:text-[36px] md:text-[44px] lg:text-[54px] xl:text-[64px] 2xl:text-[74px] leading-[1.15] text-[#454745] tracking-[-0.576px]">
               карьеры
             </span>
             {/* Green hand-drawn underline */}
@@ -109,7 +109,7 @@ export const Hero: React.FC = () => {
           </div>
 
           {/* "в IT" with tightly anchored 3D balloon arrow on 'T' */}
-          <span className="font-['Inter:Semi_Bold'] font-semibold text-[20px] sm:text-[28px] md:text-[34px] lg:text-[40px] xl:text-[46px] leading-[1.15] text-[#454745] tracking-[-0.576px] inline-flex items-center">
+          <span className="font-['Inter:Semi_Bold'] font-semibold text-[24px] sm:text-[36px] md:text-[44px] lg:text-[54px] xl:text-[64px] 2xl:text-[74px] leading-[1.15] text-[#454745] tracking-[-0.576px] inline-flex items-center">
             <span>в I</span>
             <span className="relative inline-block ml-0.5">
               T
