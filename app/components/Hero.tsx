@@ -13,15 +13,6 @@ export const Hero: React.FC = () => {
         />
       </div>
 
-      {/* Decorative Left Organic Shape */}
-      <div className="absolute left-2 sm:left-[10%] lg:left-[18%] xl:left-[22%] top-2 sm:top-4 lg:top-[30px] w-[90px] sm:w-[140px] lg:w-[200px] xl:w-[240px] pointer-events-none z-20 rotate-15 opacity-75 sm:opacity-90 transition-transform duration-700 hover:rotate-12">
-        <img
-          src="/assets/dac9c.svg"
-          alt=""
-          className="w-full h-auto object-contain block"
-        />
-      </div>
-
       {/* Main Typography Content */}
       <div className="relative z-10 flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 lg:gap-3 text-center px-2">
         {/* Line 1 (Desktop) / Split on Mobile */}
