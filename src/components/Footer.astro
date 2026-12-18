@@ -234,6 +234,89 @@ const currentYear = new Date().getFullYear();
       </div>
     </nav>
 
+    <!-- Second Row: Popular Vacancies, Developers, Companies by Sector, Stack -->
+    <nav aria-label="Популярные подборки и компании" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-6 pt-10 border-t border-[#1e3d08]">
+      <!-- Row 2 Col 1: Популярные вакансии -->
+      <div class="flex flex-col">
+        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+          Популярные вакансии
+        </h3>
+        <ul class="flex flex-col space-y-2.5 text-sm">
+          <li><a href="/vacancies/frontend-staff-vk" class="text-[#d4e3c8] hover:text-white transition-colors">Staff Frontend (VK)</a></li>
+          <li><a href="/vacancies/backend-go-tbank" class="text-[#d4e3c8] hover:text-white transition-colors">Backend Go (Т-Банк)</a></li>
+          <li><a href="/vacancies/video-search-ml-yandex" class="text-[#d4e3c8] hover:text-white transition-colors">ML Engineer (Яндекс)</a></li>
+          <li><a href="/vacancies/senior-ui-ux-alfa" class="text-[#d4e3c8] hover:text-white transition-colors">Senior UI/UX (Альфа)</a></li>
+          <li><a href="/vacancies/devops-sber-infra" class="text-[#d4e3c8] hover:text-white transition-colors">DevOps Infra (Сбер)</a></li>
+        </ul>
+      </div>
+
+      <!-- Row 2 Col 2: По разработчикам -->
+      <div class="flex flex-col">
+        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+          По разработчикам
+        </h3>
+        <ul class="flex flex-col space-y-2.5 text-sm">
+          <li><a href="/vacancies?stack=frontend" class="text-[#d4e3c8] hover:text-white transition-colors">Frontend-разработчик</a></li>
+          <li><a href="/vacancies?stack=backend" class="text-[#d4e3c8] hover:text-white transition-colors">Backend-разработчик</a></li>
+          <li><a href="/vacancies?stack=fullstack" class="text-[#d4e3c8] hover:text-white transition-colors">Fullstack-инженер</a></li>
+          <li><a href="/vacancies?stack=kotlin" class="text-[#d4e3c8] hover:text-white transition-colors">Mobile (Kotlin / Java)</a></li>
+          <li><a href="/vacancies?stack=python" class="text-[#d4e3c8] hover:text-white transition-colors">ML / Data Scientist</a></li>
+        </ul>
+      </div>
+
+      <!-- Row 2 Col 3: Банки и Финтех -->
+      <div class="flex flex-col">
+        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+          Банки и Финтех
+        </h3>
+        <ul class="flex flex-col space-y-2.5 text-sm">
+          <li><a href="/companies/tbank" class="text-[#d4e3c8] hover:text-white transition-colors">Т-Банк</a></li>
+          <li><a href="/companies/alfa" class="text-[#d4e3c8] hover:text-white transition-colors">Альфа-Банк</a></li>
+          <li><a href="/companies/kaspi" class="text-[#d4e3c8] hover:text-white transition-colors">Kaspi.kz</a></li>
+          <li><a href="/companies" class="text-[#d4e3c8] hover:text-white transition-colors">Все финтех-компании</a></li>
+        </ul>
+      </div>
+
+      <!-- Row 2 Col 4: IT и Бигтех -->
+      <div class="flex flex-col">
+        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+          IT и Бигтех
+        </h3>
+        <ul class="flex flex-col space-y-2.5 text-sm">
+          <li><a href="/companies/yandex" class="text-[#d4e3c8] hover:text-white transition-colors">Яндекс</a></li>
+          <li><a href="/companies/vk" class="text-[#d4e3c8] hover:text-white transition-colors">VK</a></li>
+          <li><a href="/companies/jetbrains" class="text-[#d4e3c8] hover:text-white transition-colors">JetBrains</a></li>
+          <li><a href="/companies/selectel" class="text-[#d4e3c8] hover:text-white transition-colors">Selectel</a></li>
+        </ul>
+      </div>
+
+      <!-- Row 2 Col 5: Ритейл и E-com -->
+      <div class="flex flex-col">
+        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+          Ритейл и E-com
+        </h3>
+        <ul class="flex flex-col space-y-2.5 text-sm">
+          <li><a href="/companies/ozon" class="text-[#d4e3c8] hover:text-white transition-colors">Ozon</a></li>
+          <li><a href="/companies/avito" class="text-[#d4e3c8] hover:text-white transition-colors">Авито</a></li>
+          <li><a href="/companies" class="text-[#d4e3c8] hover:text-white transition-colors">Весь E-commerce</a></li>
+        </ul>
+      </div>
+
+      <!-- Row 2 Col 6: Стек: Фронт и Бэк -->
+      <div class="flex flex-col">
+        <h3 class="text-sm font-semibold text-[#9fe870] mb-4">
+          Стек: Фронт и Бэк
+        </h3>
+        <ul class="flex flex-col space-y-2.5 text-sm">
+          <li><a href="/vacancies?stack=frontend" class="text-[#d4e3c8] hover:text-white transition-colors">React / TypeScript</a></li>
+          <li><a href="/vacancies?stack=frontend" class="text-[#d4e3c8] hover:text-white transition-colors">Next.js / Astro</a></li>
+          <li><a href="/vacancies?stack=go" class="text-[#d4e3c8] hover:text-white transition-colors">Go / Highload</a></li>
+          <li><a href="/vacancies?stack=nodejs" class="text-[#d4e3c8] hover:text-white transition-colors">Node.js / NestJS</a></li>
+          <li><a href="/vacancies?stack=backend" class="text-[#d4e3c8] hover:text-white transition-colors">PHP / Laravel</a></li>
+        </ul>
+      </div>
+    </nav>
+
     <!-- Bottom Bar -->
     <div class="pt-8 border-t border-[#1e3d08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#8da878]">
       <p>© {currentYear} Jobyte (jobyte.ru). Все права защищены.</p>
