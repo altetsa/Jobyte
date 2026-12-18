@@ -70,14 +70,6 @@ export default function MentorDetailPage({
 
   return (
     <div className="min-h-screen w-full bg-[#f8f7f1] text-[#163300] relative overflow-x-hidden flex flex-col selection:bg-[#9fe870] selection:text-[#163300]">
-      {/* Background Texture Overlay */}
-      <div className="fixed inset-0 mix-blend-overlay opacity-50 pointer-events-none z-0">
-        <img
-          src="/assets/9ff3d.png"
-          alt=""
-          className="w-full h-full object-cover block"
-        />
-      </div>
 
       {/* Main Container */}
       <div className="relative z-10 w-full max-w-[1440px] xl:max-w-[1560px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 pt-3 sm:pt-4 pb-20 flex flex-col gap-6 sm:gap-8">

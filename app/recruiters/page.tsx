@@ -373,14 +373,6 @@ export default function RecruitersPage() {
 
               {/* VIP & Partner CTA Box */}
               <div className="bg-[#163300] text-white rounded-2xl p-6 relative overflow-hidden flex flex-col gap-4 shadow-sm">
-                {/* Background Noise */}
-                <div className="absolute inset-0 mix-blend-overlay opacity-30 pointer-events-none">
-                  <img
-                    src="/assets/recruiters/noise-texture.png"
-                    alt=""
-                    className="w-full h-full object-cover"
-                  />
-                </div>
 
                 <div className="relative z-10 flex items-center gap-2">
                   <span className="size-2 rounded-full bg-[#9fe870] animate-pulse" />

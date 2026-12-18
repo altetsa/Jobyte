@@ -252,14 +252,6 @@ export default function CompanyDetailPage({
 
   return (
     <div className="min-h-screen w-full bg-[#f6f6f6] text-[#163300] relative overflow-x-hidden flex flex-col selection:bg-[#9fe870] selection:text-[#163300]">
-      {/* Background Texture Overlay */}
-      <div className="fixed inset-0 mix-blend-overlay opacity-60 pointer-events-none z-0">
-        <img
-          src="/assets/9ff3d.png"
-          alt=""
-          className="w-full h-full object-cover block"
-        />
-      </div>
 
       {/* Main Wide Container: EXACT SAME WIDTH AND PADDING AS ALL PAGES (/vacancies, /companies, /resumes) */}
       <div className="relative z-10 w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 pt-3 sm:pt-4 pb-20 flex flex-col gap-6 sm:gap-8">
