@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MentorDetailPage from '../../../app/mentors/[id]/page';
+import { MENTORS_DATA } from '../../../app/mentors/data';
+
+export function getStaticPaths() {
+  return MENTORS_DATA.map((m) => ({
+    params: { id: String(m.id) },
+  }));
+}
+
+const { id } = Astro.params;
+---
+
+<Layout title="Ментор — Jobyte">
+  <MentorDetailPage params={{ id: id! }} client:load />
+</Layout>

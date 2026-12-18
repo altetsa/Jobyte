@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter } from "@/src/lib/next-navigation"
 import { Header } from "./components/Header"
 import { Hero } from "./components/Hero"
 import { VacancyCard } from "./components/VacancyCard"

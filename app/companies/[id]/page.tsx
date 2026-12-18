@@ -1,8 +1,8 @@
 "use client"
 
 import React, { use, useState, useMemo, useEffect } from "react"
-import { useRouter } from "next/navigation"
-import Link from "next/link"
+import { useRouter } from "@/src/lib/next-navigation"
+import Link from "@/src/lib/next-link"
 import { Header } from "../../components/Header"
 import { NavigationModal } from "../../components/NavigationModal"
 import { CompanyLogo } from "../../components/CompanyLogo"
@@ -146,10 +146,10 @@ function FilterTagPill({
 export default function CompanyDetailPage({
   params,
 }: {
-  params: Promise<{ id: string }>
+  params: { id: string }
 }) {
   const router = useRouter()
-  const { id } = use(params)
+  const { id } = params
   const { cardRef, gridRef, cardWidthStyle } = useCardWidth()
   const [isNavOpen, setIsNavOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState("")

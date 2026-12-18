@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CompanyDetailPage from '../../../app/companies/[id]/page';
+import { COMPANIES_DATA } from '../../../app/companies/data';
+
+export function getStaticPaths() {
+  return COMPANIES_DATA.map((c) => ({
+    params: { id: String(c.id) },
+  }));
+}
+
+const { id } = Astro.params;
+---
+
+<Layout title="Компания — Jobyte">
+  <CompanyDetailPage params={{ id: id! }} client:load />
+</Layout>

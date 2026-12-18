@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import VacancyDetailPage from '../../../app/vacancies/[id]/page';
+import { VACANCIES_DATA } from '../../../app/vacancies/data';
+
+export function getStaticPaths() {
+  return VACANCIES_DATA.map((v) => ({
+    params: { id: String(v.id) },
+  }));
+}
+
+const { id } = Astro.params;
+---
+
+<Layout title="Вакансия — Jobyte">
+  <VacancyDetailPage params={{ id: id! }} client:load />
+</Layout>

@@ -1,8 +1,8 @@
 "use client"
 
 import React, { use, useState } from "react"
-import { useRouter } from "next/navigation"
-import Link from "next/link"
+import { useRouter } from "@/src/lib/next-navigation"
+import Link from "@/src/lib/next-link"
 import { Header } from "../../components/Header"
 import { NavigationModal } from "../../components/NavigationModal"
 import { RECRUITERS_DATA, Recruiter } from "../data"
@@ -29,10 +29,10 @@ import {
 export default function RecruiterDetailPage({
   params,
 }: {
-  params: Promise<{ id: string }>
+  params: { id: string }
 }) {
   const router = useRouter()
-  const { id } = use(params)
+  const { id } = params
   const [isNavOpen, setIsNavOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const [formSent, setFormSent] = useState(false)

@@ -1,5 +1,5 @@
 import React from "react"
-import Link from "next/link"
+import Link from "@/src/lib/next-link"
 
 export const Hero: React.FC = () => {
   return (

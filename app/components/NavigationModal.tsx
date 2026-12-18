@@ -1,8 +1,8 @@
 "use client"
 
 import React, { useEffect, useState } from "react"
-import Link from "next/link"
-import { useRouter } from "next/navigation"
+import Link from "@/src/lib/next-link"
+import { useRouter } from "@/src/lib/next-navigation"
 
 interface NavigationModalProps {
   isOpen: boolean

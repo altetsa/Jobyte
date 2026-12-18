@@ -1,8 +1,8 @@
 "use client"
 
 import React, { useState, useMemo } from "react"
-import { useRouter } from "next/navigation"
-import Link from "next/link"
+import { useRouter } from "@/src/lib/next-navigation"
+import Link from "@/src/lib/next-link"
 import { Header } from "../components/Header"
 import { NavigationModal } from "../components/NavigationModal"
 import { AstryxSortDropdown, SortOption } from "../components/AstryxSortDropdown"

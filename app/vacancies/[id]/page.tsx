@@ -1,7 +1,7 @@
 "use client"
 
 import React, { use, useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter } from "@/src/lib/next-navigation"
 import { Header } from "../../components/Header"
 import { NavigationModal } from "../../components/NavigationModal"
 import { DirectApplyModal } from "../DirectApplyModal"
@@ -62,10 +62,10 @@ function cleanPublishedAt(dateStr?: string): string {
 export default function VacancyDetailPage({
   params,
 }: {
-  params: Promise<{ id: string }>
+  params: { id: string }
 }) {
   const router = useRouter()
-  const { id } = use(params)
+  const { id } = params
   const [isNavOpen, setIsNavOpen] = useState(false)
   const [isApplyOpen, setIsApplyOpen] = useState(false)
   const [viewedVacancies, setViewedVacancies] = useState<string[]>([])

@@ -1,8 +1,8 @@
 "use client"
 
 import React, { useState, useMemo, useEffect, Suspense } from "react"
-import Link from "next/link"
-import { useRouter, useSearchParams } from "next/navigation"
+import Link from "@/src/lib/next-link"
+import { useRouter, useSearchParams } from "@/src/lib/next-navigation"
 import {
   VACANCIES_DATA,
   Vacancy,

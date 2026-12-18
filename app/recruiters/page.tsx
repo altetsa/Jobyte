@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState, useMemo } from "react"
-import Link from "next/link"
+import Link from "@/src/lib/next-link"
 import { Header } from "../components/Header"
 import { NavigationModal } from "../components/NavigationModal"
 import { AstryxSortDropdown, SortOption } from "../components/AstryxSortDropdown"

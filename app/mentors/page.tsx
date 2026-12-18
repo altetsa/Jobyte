@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState, useMemo } from "react"
-import Link from "next/link"
+import Link from "@/src/lib/next-link"
 import { MENTORS_DATA, MENTOR_SPECIALIZATIONS, Mentor } from "./data"
 import { MentorBookingModal } from "./MentorBookingModal"
 import { Header } from "../components/Header"

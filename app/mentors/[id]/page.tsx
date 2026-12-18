@@ -1,7 +1,7 @@
 "use client"
 
 import React, { use, useState } from "react"
-import Link from "next/link"
+import Link from "@/src/lib/next-link"
 import { Header } from "../../components/Header"
 import { NavigationModal } from "../../components/NavigationModal"
 import { MENTORS_DATA, Mentor } from "../data"
@@ -29,9 +29,9 @@ import {
 export default function MentorDetailPage({
   params,
 }: {
-  params: Promise<{ id: string }>
+  params: { id: string }
 }) {
-  const { id } = use(params)
+  const { id } = params
   const [isNavOpen, setIsNavOpen] = useState(false)
   const [copied, setCopied] = useState(false)
 

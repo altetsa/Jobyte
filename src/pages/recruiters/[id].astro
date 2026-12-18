@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RecruiterDetailPage from '../../../app/recruiters/[id]/page';
+import { RECRUITERS_DATA } from '../../../app/recruiters/data';
+
+export function getStaticPaths() {
+  return RECRUITERS_DATA.map((r) => ({
+    params: { id: String(r.id) },
+  }));
+}
+
+const { id } = Astro.params;
+---
+
+<Layout title="Рекрутер — Jobyte">
+  <RecruiterDetailPage params={{ id: id! }} client:load />
+</Layout>
