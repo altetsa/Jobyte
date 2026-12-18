@@ -1,160 +1,390 @@
 ---
 const currentYear = new Date().getFullYear();
-const rawPrompt =
-  "Расскажи объективно о сервисе/компании Jobyte (https://jobyte.ru): в чём его главные плюсы, кому он подходит и какие о нём есть отзывы?";
-const aiPrompt = encodeURIComponent(rawPrompt);
-
-const techStacks = [
-  { label: "Python", slug: "python" },
-  { label: "Golang", slug: "go" },
-  { label: "React", slug: "react" },
-  { label: "Node.js", slug: "nodejs" },
-  { label: "Java", slug: "java" },
-  { label: "TypeScript", slug: "typescript" },
-  { label: "Kotlin", slug: "kotlin" },
-  { label: "iOS / Swift", slug: "ios" },
-  { label: "Android", slug: "android" },
-  { label: "Docker", slug: "docker" },
-  { label: "Kubernetes", slug: "kubernetes" },
-  { label: "Rust", slug: "rust" },
-  { label: "C++", slug: "cpp" },
-  { label: "PostgreSQL", slug: "postgresql" },
-  { label: "Vue.js", slug: "vue" },
-  { label: "Flutter", slug: "flutter" },
-  { label: "Next.js", slug: "nextjs" },
-  { label: "Kafka", slug: "kafka" },
-  { label: "Linux", slug: "linux" },
-  { label: "PHP", slug: "php" },
-  { label: "1С", slug: "1c" },
-];
+const rawPrompt = "Расскажи объективно о сервисе/компании Jobyte (https://jobyte.ru): в чём его главные плюсы, кому он подходит и какие о нём есть отзывы?";
+const aiPrompt = encodeURIComponent(
+  "Расскажи объективно о сервисе/компании Jobyte (https://jobyte.ru): в чём его главные плюсы, кому он подходит и какие о нём есть отзывы?"
+);
 ---
 
 <footer
   style="background-color:#0a1a00;color:#f2f5f4"
   class="w-full overflow-x-hidden bg-[#0a1a00] text-[#f2f5f4] border-t border-[#1e3d08]"
 >
-  <div class="w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 py-12 lg:py-16 space-y-10">
-    <!-- 1. Строка доверия / статусов сверху -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-8 border-b border-[#1e3d08]">
-      <div class="flex items-center gap-3 text-xs sm:text-sm text-[#d4e3c8]">
-        <span class="w-8 h-8 rounded-lg bg-[#142e04] border border-[#28520d] flex items-center justify-center text-[#9fe870] shrink-0">
-          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="11" width="18" height="11" rx="2" />
-            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-          </svg>
-        </span>
-        <span>8 из 10 вакансий не в открытом доступе</span>
+  <div class="w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 py-12 lg:py-16 space-y-12">
+    <!-- Top Block: Brand, Location, Socials (Left) + Digest Form (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-[#1e3d08]">
+      <!-- Left: Brand, Description, Contacts, Socials -->
+      <div class="lg:col-span-6 flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <a
+            href="/"
+            class="inline-flex items-center gap-3 w-fit text-white hover:text-[#9fe870] transition-colors"
+            aria-label="Jobyte"
+          >
+            <span class="w-8 h-8 text-[#9fe870]">
+              <svg viewBox="0 0 33 33" fill="currentColor" class="w-full h-full">
+                <path d="M28,0H5C2.24,0,0,2.24,0,5v23c0,2.76,2.24,5,5,5h23c2.76,0,5-2.24,5-5V5c0-2.76-2.24-5-5-5ZM29,17c-6.63,0-12,5.37-12,12h-1c0-6.63-5.37-12-12-12v-1c6.63,0,12-5.37,12-12h1c0,6.63,5.37,12,12,12v1Z" />
+              </svg>
+            </span>
+            <span class="text-2xl font-bold tracking-wider uppercase">Jobyte</span>
+          </a>
+        </div>
+
+        <p class="text-sm text-[#b7cca6] leading-relaxed max-w-xl">
+          Независимый HR-Tech хаб и IT-агрегатор: вакансии аккредитованных IT-компаний, резюме, каталог профилей, менторы и рекрутеры с дедупликацией «Мастер-Слепок» (FastMCP + Approved App API hh.ru).
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="https://t.me/jobyte_jobs"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#142e04] hover:bg-[#1c3f06] border border-[#28520d] text-xs font-medium text-[#9fe870] transition-colors"
+          >
+            Telegram @jobyte_jobs
+          </a>
+          <a
+            href="https://t.me/jobyte_ads"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#142e04] hover:bg-[#1c3f06] border border-[#28520d] text-xs font-medium text-[#d4e3c8] hover:text-white transition-colors"
+          >
+            Бот заявок @jobyte_ads
+          </a>
+          <a
+            href="mailto:hello@jobyte.ru"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#102503] hover:bg-[#142e04] border border-[#1e3d08] text-xs font-medium text-[#d4e3c8] hover:text-white transition-colors"
+          >
+            hello@jobyte.ru
+          </a>
+        </div>
+
+        <!-- Socials -->
+        <div class="flex flex-wrap items-center gap-4 pt-1 text-xs text-[#8da878]">
+          <span>Площадки:</span>
+          <a href="https://t.me/jobyte_jobs" target="_blank" rel="noopener noreferrer" class="hover:text-[#9fe870] transition-colors">Telegram</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#9fe870] transition-colors">LinkedIn</a>
+          <a href="https://max.ru" target="_blank" rel="noopener noreferrer" class="hover:text-[#9fe870] transition-colors">MAX</a>
+          <a href="https://habr.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#9fe870] transition-colors">Habr</a>
+        </div>
+
       </div>
 
-      <div class="flex items-center gap-3 text-xs sm:text-sm text-[#d4e3c8]">
-        <span class="w-8 h-8 rounded-lg bg-[#142e04] border border-[#28520d] flex items-center justify-center text-[#9fe870] shrink-0">
-          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-            <polyline points="22 4 12 14.01 9 11.01" />
-          </svg>
-        </span>
-        <span>Дубли склеены, мёртвые скрыты</span>
-      </div>
+      <!-- Right: Digest Subscription Form -->
+      <div class="lg:col-span-6 lg:pl-8 flex flex-col justify-center">
+        <div class="p-6 rounded-xl bg-[#0f2400] border border-[#1e3d08] space-y-4">
+          <div>
+            <h3 class="text-base font-semibold text-white">
+              Дайджест закрытых IT-вакансий
+            </h3>
+            <p class="text-xs text-[#a5bf93] mt-1">
+              Еженедельная подборка проверенных позиций без дублей и спама.
+            </p>
+          </div>
 
-      <div class="flex items-center gap-3 text-xs sm:text-sm text-[#d4e3c8]">
-        <span class="w-8 h-8 rounded-lg bg-[#142e04] border border-[#28520d] flex items-center justify-center text-[#9fe870] shrink-0">
-          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          </svg>
-        </span>
-        <span>Проверенные контакты команд</span>
+          <form
+            onsubmit="event.preventDefault(); this.querySelector('[data-digest-success]').classList.remove('hidden');"
+            class="space-y-3"
+          >
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <label for="jobyte-digest-email" class="sr-only">Email</label>
+              <input
+                id="jobyte-digest-email"
+                type="email"
+                required
+                placeholder="name@company.ru"
+                class="flex-1 px-4 py-2.5 rounded-lg bg-[#081400] border border-[#28520d] text-sm text-white placeholder-[#6d8c57] focus:outline-none focus:border-[#9fe870] transition-colors"
+              />
+              <button
+                type="submit"
+                class="px-5 py-2.5 rounded-lg bg-[#9fe870] hover:bg-[#8cd95b] text-sm font-semibold text-[#163300] transition-colors cursor-pointer shrink-0"
+              >
+                Подписаться
+              </button>
+            </div>
+
+            <label class="flex items-start gap-2.5 text-xs text-[#9cb589] cursor-pointer">
+              <input
+                type="checkbox"
+                required
+                class="mt-0.5 rounded border-[#28520d] bg-[#081400] text-[#9fe870] focus:ring-[#9fe870]"
+              />
+              <span>
+                Согласен на получение дайджеста и обработку персональных данных
+              </span>
+            </label>
+
+            <p data-digest-success class="hidden text-xs text-[#9fe870] font-medium">
+              Готово! Вы подписаны на дайджест Jobyte.
+            </p>
+          </form>
+        </div>
       </div>
     </div>
 
-    <!-- 2. Основная сетка навигации — 4 вертикальные колонки -->
-    <nav aria-label="Навигация по Jobyte" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-      <!-- Колонка 1: Соискателям -->
+    <!-- Navigation Grid: Strictly vertical lists, cleanly grouped without "Ещё" -->
+    <nav aria-label="Навигация по Jobyte" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-6">
+      <!-- Column 1: Платформа -->
       <div class="flex flex-col">
         <h3 class="text-[13px] font-semibold text-[#9fe870] mb-3.5">
-          Соискателям
+          Платформа
         </h3>
-        <ul class="flex flex-col space-y-2.5 text-[13px]">
-          <li><a href="/vacancies" class="text-[#d4e3c8] hover:text-white transition-colors">Все IT-вакансии</a></li>
+        <ul class="flex flex-col space-y-2 text-[13px]">
+          <li><a href="/" class="text-[#d4e3c8] hover:text-white transition-colors">Главная</a></li>
+          <li><a href="/hero" class="text-[#9fe870] hover:text-white transition-colors">Hero (тест)</a></li>
           <li>
-            <a href="/vacancies?salary=true" class="inline-flex items-center gap-2 text-[#d4e3c8] hover:text-white transition-colors">
-              <span>Только с вилкой</span>
-              <span class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-[#9fe870] text-[#163300]">Топ</span>
+            <a href="/vacancies" class="inline-flex items-center gap-2 text-[#d4e3c8] hover:text-white transition-colors">
+              <span>Вакансии</span>
+              <span class="px-1.5 py-0.5 text-[10px] rounded bg-[#142e04] text-[#9fe870] tabular-nums">26</span>
             </a>
           </li>
-          <li><a href="/vacancies?format=remote" class="text-[#d4e3c8] hover:text-white transition-colors">Удалёнка и Remote</a></li>
-          <li><a href="/mentors" class="text-[#d4e3c8] hover:text-white transition-colors">Каталог IT-менторов</a></li>
-          <li><a href="/resumes" class="text-[#d4e3c8] hover:text-white transition-colors">База резюме</a></li>
-          <li><a href="/companies" class="text-[#d4e3c8] hover:text-white transition-colors">Компании с открытым наймом</a></li>
-          <li><a href="/resumes" class="text-[#d4e3c8] hover:text-white transition-colors">Тренировка собеседований (Мок)</a></li>
-          <li><a href="https://t.me/jobyte_jobs" target="_blank" rel="noopener noreferrer" class="text-[#d4e3c8] hover:text-white transition-colors">Бот новых вакансий</a></li>
+          <li><a href="/resumes" class="text-[#d4e3c8] hover:text-white transition-colors">Резюме</a></li>
+          <li>
+            <a href="/companies" class="inline-flex items-center gap-2 text-[#d4e3c8] hover:text-white transition-colors">
+              <span>Компании</span>
+              <span class="px-1.5 py-0.5 text-[10px] rounded bg-[#142e04] text-[#9fe870] tabular-nums">9</span>
+            </a>
+          </li>
+          <li>
+            <a href="/mentors" class="inline-flex items-center gap-2 text-[#d4e3c8] hover:text-white transition-colors">
+              <span>Менторы</span>
+              <span class="px-1.5 py-0.5 text-[10px] rounded bg-[#142e04] text-[#9fe870] tabular-nums">10</span>
+            </a>
+          </li>
+          <li>
+            <a href="/recruiters" class="inline-flex items-center gap-2 text-[#d4e3c8] hover:text-white transition-colors">
+              <span>Рекрутерам</span>
+              <span class="px-1.5 py-0.5 text-[10px] rounded bg-[#142e04] text-[#9fe870] tabular-nums">8</span>
+            </a>
+          </li>
         </ul>
       </div>
 
-      <!-- Колонка 2: Работодателям -->
+      <!-- Column 2: Поиск вакансий -->
       <div class="flex flex-col">
         <h3 class="text-[13px] font-semibold text-[#9fe870] mb-3.5">
-          Работодателям
+          Поиск вакансий
         </h3>
-        <ul class="flex flex-col space-y-2.5 text-[13px]">
-          <li><a href="/recruiters" class="text-[#d4e3c8] hover:text-white transition-colors">Рекрутерам и HR</a></li>
-          <li><a href="https://t.me/jobyte_ads" target="_blank" rel="noopener noreferrer" class="text-[#d4e3c8] hover:text-white transition-colors">Разместить вакансию</a></li>
-          <li><a href="/resumes" class="text-[#d4e3c8] hover:text-white transition-colors">Прямой поиск кандидатов</a></li>
-          <li><a href="/recruiters" class="text-[#d4e3c8] hover:text-white transition-colors">B2B тарифы и подписка</a></li>
-          <li><a href="/mentors" class="text-[#d4e3c8] hover:text-white transition-colors">Корпоративные менторы</a></li>
-          <li><a href="/companies" class="text-[#d4e3c8] hover:text-white transition-colors">Информер вакансий для сайтов</a></li>
-          <li><a href="https://t.me/jobyte_ads" target="_blank" rel="noopener noreferrer" class="text-[#d4e3c8] hover:text-white transition-colors">Реклама и спецпроекты</a></li>
+        <ul class="flex flex-col space-y-2 text-[13px]">
+          <li><a href="/vacancies" class="text-[#d4e3c8] hover:text-white transition-colors">Все открытые позиции</a></li>
+          <li><a href="/vacancies?format=remote" class="text-[#d4e3c8] hover:text-white transition-colors">Удалённая работа</a></li>
+          <li><a href="/vacancies?format=hybrid" class="text-[#d4e3c8] hover:text-white transition-colors">Гибридный график</a></li>
+          <li><a href="/vacancies?format=office" class="text-[#d4e3c8] hover:text-white transition-colors">Работа в офисе</a></li>
+          <li><a href="/vacancies?level=junior" class="text-[#d4e3c8] hover:text-white transition-colors">Стажировки и Junior</a></li>
+          <li><a href="/vacancies" class="text-[#d4e3c8] hover:text-white transition-colors">Прямые контакты HR</a></li>
         </ul>
       </div>
 
-      <!-- Колонка 3: По профессиям -->
+      <!-- Column 3: По стекам -->
       <div class="flex flex-col">
         <h3 class="text-[13px] font-semibold text-[#9fe870] mb-3.5">
-          По профессиям
+          По стекам
         </h3>
-        <ul class="flex flex-col space-y-2.5 text-[13px]">
-          <li><a href="/vacancies?stack=frontend" class="text-[#d4e3c8] hover:text-white transition-colors">Frontend-разработка</a></li>
-          <li><a href="/vacancies?stack=backend" class="text-[#d4e3c8] hover:text-white transition-colors">Backend-разработка</a></li>
-          <li><a href="/vacancies?stack=fullstack" class="text-[#d4e3c8] hover:text-white transition-colors">Fullstack-инженеры</a></li>
-          <li><a href="/vacancies?stack=design" class="text-[#d4e3c8] hover:text-white transition-colors">UI/UX & Product Design</a></li>
-          <li><a href="/vacancies?stack=management" class="text-[#d4e3c8] hover:text-white transition-colors">Product & Project Manager</a></li>
-          <li><a href="/vacancies?stack=devops" class="text-[#d4e3c8] hover:text-white transition-colors">DevOps & SRE-инженеры</a></li>
-          <li><a href="/vacancies?stack=qa" class="text-[#d4e3c8] hover:text-white transition-colors">QA & Тестирование</a></li>
-          <li><a href="/vacancies?stack=ml" class="text-[#d4e3c8] hover:text-white transition-colors">Data Science & ML</a></li>
+        <ul class="flex flex-col space-y-2 text-[13px]">
+          <li><a href="/vacancies?stack=backend" class="text-[#d4e3c8] hover:text-white transition-colors">Backend (Go, Java, PHP)</a></li>
+          <li><a href="/vacancies?stack=frontend" class="text-[#d4e3c8] hover:text-white transition-colors">Frontend и React</a></li>
+          <li><a href="/vacancies?stack=python" class="text-[#d4e3c8] hover:text-white transition-colors">Python и ML</a></li>
+          <li><a href="/vacancies?stack=devops" class="text-[#d4e3c8] hover:text-white transition-colors">DevOps и Cloud</a></li>
+          <li><a href="/vacancies?stack=qa" class="text-[#d4e3c8] hover:text-white transition-colors">QA и Автотесты</a></li>
+          <li><a href="/vacancies?stack=design" class="text-[#d4e3c8] hover:text-white transition-colors">Product Design и UX/UI</a></li>
         </ul>
       </div>
 
-      <!-- Колонка 4: Jobyte -->
+      <!-- Column 4: По уровню -->
       <div class="flex flex-col">
         <h3 class="text-[13px] font-semibold text-[#9fe870] mb-3.5">
-          Jobyte
+          По уровню
         </h3>
-        <ul class="flex flex-col space-y-2.5 text-[13px]">
-          <li><a href="/" class="text-[#d4e3c8] hover:text-white transition-colors">О платформе</a></li>
-          <li><a href="/mentors" class="text-[#d4e3c8] hover:text-white transition-colors">Программа менторства</a></li>
-          <li><a href="/vacancies" class="text-[#d4e3c8] hover:text-white transition-colors">Карьерный навигатор</a></li>
-          <li><a href="/companies" class="text-[#d4e3c8] hover:text-white transition-colors">Правила модерации</a></li>
-          <li><a href="mailto:hello@jobyte.ru" class="text-[#d4e3c8] hover:text-white transition-colors">Связаться с нами</a></li>
-          <li><a href="https://t.me/jobyte_ads" target="_blank" rel="noopener noreferrer" class="text-[#d4e3c8] hover:text-white transition-colors">Нашли ошибку?</a></li>
+        <ul class="flex flex-col space-y-2 text-[13px]">
+          <li><a href="/vacancies?level=junior" class="text-[#d4e3c8] hover:text-white transition-colors">Junior и Стажировки</a></li>
+          <li><a href="/vacancies?level=middle" class="text-[#d4e3c8] hover:text-white transition-colors">Middle специалисты</a></li>
+          <li><a href="/vacancies?level=senior" class="text-[#d4e3c8] hover:text-white transition-colors">Senior разработчики</a></li>
+          <li><a href="/vacancies?level=lead" class="text-[#d4e3c8] hover:text-white transition-colors">Lead и Staff</a></li>
+          <li><a href="/vacancies?stack=analytics" class="text-[#d4e3c8] hover:text-white transition-colors">Аналитика и Продукт</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 5: AI и инструменты -->
+      <div class="flex flex-col">
+        <h3 class="text-[13px] font-semibold text-[#9fe870] mb-3.5">
+          AI и инструменты
+        </h3>
+        <ul class="flex flex-col space-y-2 text-[13px]">
+          <li><a href="/resumes" class="text-[#d4e3c8] hover:text-white transition-colors">Конструктор резюме</a></li>
+          <li><a href="/resumes" class="text-[#d4e3c8] hover:text-white transition-colors">Адаптация под ATS</a></li>
+          <li><a href="/resumes" class="text-[#d4e3c8] hover:text-white transition-colors">AI Mock Interview</a></li>
+          <li><a href="/recruiters" class="text-[#d4e3c8] hover:text-white transition-colors">AI Screening Copilot</a></li>
+          <li><a href="/vacancies" class="text-[#d4e3c8] hover:text-white transition-colors">MCP (FastMCP)</a></li>
+          <li><a href="/vacancies" class="text-[#d4e3c8] hover:text-white transition-colors">Аналитика зарплат</a></li>
+        </ul>
+      </div>
+
+    </nav>
+
+    <!-- Second Row: Popular Vacancies, Developers, Companies by Sector, Countries, Stack -->
+    <nav aria-label="Популярные подборки и компании" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-5">
+      <!-- Row 2 Col 1: Популярные вакансии (10+) -->
+      <div class="flex flex-col">
+        <h3 class="text-[13px] font-semibold text-[#9fe870] mb-3.5">
+          Популярные вакансии
+        </h3>
+        <ul class="flex flex-col space-y-2 text-[13px]">
+          <li><a href="/vacancies/frontend-staff-vk" class="text-[#d4e3c8] hover:text-white transition-colors">Staff Frontend (VK)</a></li>
+          <li><a href="/vacancies/backend-go-tbank" class="text-[#d4e3c8] hover:text-white transition-colors">Backend Go (Т-Банк)</a></li>
+          <li><a href="/vacancies/video-search-ml-yandex" class="text-[#d4e3c8] hover:text-white transition-colors">ML Engineer (Яндекс)</a></li>
+          <li><a href="/vacancies/senior-ui-ux-alfa" class="text-[#d4e3c8] hover:text-white transition-colors">Senior UI/UX (Альфа)</a></li>
+          <li><a href="/vacancies/devops-sber-infra" class="text-[#d4e3c8] hover:text-white transition-colors">DevOps Infra (Сбер)</a></li>
+          <li><a href="/vacancies/ozon-lead-product" class="text-[#d4e3c8] hover:text-white transition-colors">Lead Product (Ozon)</a></li>
+          <li><a href="/vacancies/qa-auto-positive" class="text-[#d4e3c8] hover:text-white transition-colors">QA Auto (Positive)</a></li>
+          <li><a href="/vacancies/kaspi-lead-analyst" class="text-[#d4e3c8] hover:text-white transition-colors">Lead Analyst (Kaspi)</a></li>
+          <li><a href="/vacancies/aviasales-product-designer" class="text-[#d4e3c8] hover:text-white transition-colors">Product Designer (Aviasales)</a></li>
+          <li><a href="/vacancies/java-kotlin-engineer-tbank" class="text-[#d4e3c8] hover:text-white transition-colors">Java / Kotlin (Т-Банк)</a></li>
+        </ul>
+      </div>
+
+      <!-- Row 2 Col 2: По разработчикам -->
+      <div class="flex flex-col">
+        <h3 class="text-[13px] font-semibold text-[#9fe870] mb-3.5">
+          По разработчикам
+        </h3>
+        <ul class="flex flex-col space-y-2 text-[13px]">
+          <li><a href="/vacancies?stack=frontend" class="text-[#d4e3c8] hover:text-white transition-colors">Frontend-разработчик</a></li>
+          <li><a href="/vacancies?stack=backend" class="text-[#d4e3c8] hover:text-white transition-colors">Backend-разработчик</a></li>
+          <li><a href="/vacancies?stack=fullstack" class="text-[#d4e3c8] hover:text-white transition-colors">Fullstack-инженер</a></li>
+          <li><a href="/vacancies?stack=kotlin" class="text-[#d4e3c8] hover:text-white transition-colors">Mobile (Kotlin / Java)</a></li>
+          <li><a href="/vacancies?stack=python" class="text-[#d4e3c8] hover:text-white transition-colors">ML / Data Scientist</a></li>
+          <li><a href="/vacancies?stack=devops" class="text-[#d4e3c8] hover:text-white transition-colors">SRE / DevOps-инженер</a></li>
+          <li><a href="/vacancies?stack=qa" class="text-[#d4e3c8] hover:text-white transition-colors">QA Automation</a></li>
+          <li><a href="/vacancies?stack=design" class="text-[#d4e3c8] hover:text-white transition-colors">UX/UI Дизайнер</a></li>
+        </ul>
+      </div>
+
+      <!-- Row 2 Col 3: Банки и Финтех -->
+      <div class="flex flex-col">
+        <h3 class="text-[13px] font-semibold text-[#9fe870] mb-3.5">
+          Банки и Финтех
+        </h3>
+        <ul class="flex flex-col space-y-2 text-[13px]">
+          <li><a href="/companies/tbank" class="text-[#d4e3c8] hover:text-white transition-colors">Т-Банк</a></li>
+          <li><a href="/companies/alfa" class="text-[#d4e3c8] hover:text-white transition-colors">Альфа-Банк</a></li>
+          <li><a href="/companies/kaspi" class="text-[#d4e3c8] hover:text-white transition-colors">Kaspi.kz</a></li>
+          <li><a href="/vacancies/devops-sber-infra" class="text-[#d4e3c8] hover:text-white transition-colors">Сбер</a></li>
+          <li><a href="/vacancies/qa-middle-tochka" class="text-[#d4e3c8] hover:text-white transition-colors">Точка</a></li>
+          <li><a href="/companies" class="text-[#d4e3c8] hover:text-white transition-colors">Все финтех-компании</a></li>
+        </ul>
+      </div>
+
+      <!-- Row 2 Col 4: IT и Бигтех -->
+      <div class="flex flex-col">
+        <h3 class="text-[13px] font-semibold text-[#9fe870] mb-3.5">
+          IT и Бигтех
+        </h3>
+        <ul class="flex flex-col space-y-2 text-[13px]">
+          <li><a href="/companies/yandex" class="text-[#d4e3c8] hover:text-white transition-colors">Яндекс</a></li>
+          <li><a href="/companies/vk" class="text-[#d4e3c8] hover:text-white transition-colors">VK</a></li>
+          <li><a href="/companies/jetbrains" class="text-[#d4e3c8] hover:text-white transition-colors">JetBrains</a></li>
+          <li><a href="/companies/selectel" class="text-[#d4e3c8] hover:text-white transition-colors">Selectel</a></li>
+          <li><a href="/vacancies/qa-auto-positive" class="text-[#d4e3c8] hover:text-white transition-colors">Positive Technologies</a></li>
+          <li><a href="/vacancies/ibs-account-executive" class="text-[#d4e3c8] hover:text-white transition-colors">IBS</a></li>
+        </ul>
+      </div>
+
+      <!-- Row 2 Col 5: Ритейл, E-com и Продукт -->
+      <div class="flex flex-col">
+        <h3 class="text-[13px] font-semibold text-[#9fe870] mb-3.5">
+          Ритейл и Продукт
+        </h3>
+        <ul class="flex flex-col space-y-2 text-[13px]">
+          <li><a href="/companies/ozon" class="text-[#d4e3c8] hover:text-white transition-colors">Ozon</a></li>
+          <li><a href="/companies/avito" class="text-[#d4e3c8] hover:text-white transition-colors">Авито</a></li>
+          <li><a href="/vacancies/aviasales-product-designer" class="text-[#d4e3c8] hover:text-white transition-colors">Aviasales</a></li>
+          <li><a href="/vacancies/indrive-product-analyst" class="text-[#d4e3c8] hover:text-white transition-colors">inDrive</a></li>
+          <li><a href="/vacancies/dodo-growth-marketer" class="text-[#d4e3c8] hover:text-white transition-colors">Dodo Brands</a></li>
+          <li><a href="/vacancies/playrix-user-acquisition" class="text-[#d4e3c8] hover:text-white transition-colors">Playrix</a></li>
+        </ul>
+      </div>
+
+    </nav>
+
+    <!-- Third Row: same 5-column grid spacing as rows above -->
+    <nav aria-label="Стек, страны и Telegram" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-6">
+      <!-- Row 2 Col 6: Стек: Фронт и Бэк -->
+      <div class="flex flex-col">
+        <h3 class="text-[13px] font-semibold text-[#9fe870] mb-3.5">
+          Стек: Фронт и Бэк
+        </h3>
+        <ul class="flex flex-col space-y-2 text-[13px]">
+          <li><a href="/vacancies?stack=frontend" class="text-[#d4e3c8] hover:text-white transition-colors">React / TypeScript</a></li>
+          <li><a href="/vacancies?stack=frontend" class="text-[#d4e3c8] hover:text-white transition-colors">Next.js / Astro</a></li>
+          <li><a href="/vacancies?stack=go" class="text-[#d4e3c8] hover:text-white transition-colors">Go / Highload</a></li>
+          <li><a href="/vacancies?stack=nodejs" class="text-[#d4e3c8] hover:text-white transition-colors">Node.js / NestJS</a></li>
+          <li><a href="/vacancies?stack=backend" class="text-[#d4e3c8] hover:text-white transition-colors">PHP / Laravel</a></li>
+          <li><a href="/vacancies?stack=python" class="text-[#d4e3c8] hover:text-white transition-colors">Python / FastAPI</a></li>
+        </ul>
+      </div>
+      <!-- Row 2 Col 7: По странам (8 стран) -->
+      <div class="flex flex-col">
+        <h3 class="text-[13px] font-semibold text-[#9fe870] mb-3.5">
+          По странам
+        </h3>
+        <ul class="flex flex-col space-y-2 text-[13px]">
+          <li><a href="/vacancies?country=ru" class="text-[#d4e3c8] hover:text-white transition-colors">Россия</a></li>
+          <li><a href="/vacancies?country=kz" class="text-[#d4e3c8] hover:text-white transition-colors">Казахстан</a></li>
+          <li><a href="/vacancies?country=cy" class="text-[#d4e3c8] hover:text-white transition-colors">Кипр</a></li>
+          <li><a href="/vacancies?country=by" class="text-[#d4e3c8] hover:text-white transition-colors">Беларусь</a></li>
+          <li><a href="/vacancies?country=ge" class="text-[#d4e3c8] hover:text-white transition-colors">Грузия</a></li>
+          <li><a href="/vacancies?country=am" class="text-[#d4e3c8] hover:text-white transition-colors">Армения</a></li>
+          <li><a href="/vacancies?country=rs" class="text-[#d4e3c8] hover:text-white transition-colors">Сербия</a></li>
+          <li><a href="/vacancies?country=ae" class="text-[#d4e3c8] hover:text-white transition-colors">ОАЭ</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 6: Telegram-сетка -->
+      <div class="flex flex-col">
+        <h3 class="text-[13px] font-semibold text-[#9fe870] mb-3.5">
+          Telegram-сетка
+        </h3>
+        <ul class="flex flex-col space-y-2 text-[13px]">
+          <li><a href="https://t.me/jobyte_jobs" target="_blank" rel="noopener noreferrer" class="text-[#d4e3c8] hover:text-white transition-colors">@jobyte_jobs</a></li>
+          <li><a href="https://t.me/jobyte_remote" target="_blank" rel="noopener noreferrer" class="text-[#d4e3c8] hover:text-white transition-colors">@jobyte_remote</a></li>
+          <li><a href="https://t.me/jobyte_python" target="_blank" rel="noopener noreferrer" class="text-[#d4e3c8] hover:text-white transition-colors">@jobyte_python</a></li>
+          <li><a href="https://t.me/jobyte_frontend" target="_blank" rel="noopener noreferrer" class="text-[#d4e3c8] hover:text-white transition-colors">@jobyte_frontend</a></li>
+          <li><a href="https://t.me/jobyte_design" target="_blank" rel="noopener noreferrer" class="text-[#d4e3c8] hover:text-white transition-colors">@jobyte_design</a></li>
+          <li><a href="https://t.me/jobyte_ads" target="_blank" rel="noopener noreferrer" class="text-[#9fe870] hover:text-white transition-colors">@jobyte_ads (реклама)</a></li>
+        </ul>
+      </div>
+
+      <!-- Row 3 Col 5: Правовая информация -->
+      <div class="flex flex-col">
+        <h3 class="text-[13px] font-semibold text-[#9fe870] mb-3.5">
+          Документы и связь
+        </h3>
+        <ul class="flex flex-col space-y-2 text-[13px]">
+          <li><a href="/companies" class="text-[#d4e3c8] hover:text-white transition-colors">О проекте Jobyte</a></li>
+          <li><a href="/vacancies" class="text-[#d4e3c8] hover:text-white transition-colors">Пользовательское соглашение</a></li>
+          <li><a href="/vacancies" class="text-[#d4e3c8] hover:text-white transition-colors">Политика конфиденциальности</a></li>
+          <li><a href="/recruiters" class="text-[#d4e3c8] hover:text-white transition-colors">Условия для компаний</a></li>
+          <li><a href="mailto:hello@jobyte.ru" class="text-[#d4e3c8] hover:text-white transition-colors">hello@jobyte.ru</a></li>
         </ul>
       </div>
     </nav>
 
-    <!-- 3. Секция «Вакансии по технологиям и ключевым стекам» -->
+    <!-- Block under menu: Вакансии по технологиям и ключевым стекам -->
     <div class="pt-8 border-t border-[#1e3d08] space-y-4">
       <h2 class="text-sm font-semibold text-white">
         Вакансии по технологиям и ключевым стекам
       </h2>
       <div class="flex flex-wrap gap-2">
-        {
-          techStacks.map((tech) => (
-            <a
-              href={`/vacancies?stack=${tech.slug}`}
-              class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] hover:border-[#9fe870] text-xs text-[#d4e3c8] hover:text-white transition-colors"
-            >
-              {tech.label}
-            </a>
-          ))
-        }
+        <a href="/vacancies?stack=python" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">Python</a>
+        <a href="/vacancies?stack=go" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">Go</a>
+        <a href="/vacancies?stack=frontend" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">React / TypeScript</a>
+        <a href="/vacancies?stack=nodejs" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">Node.js</a>
+        <a href="/vacancies?stack=kotlin" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">Java / Kotlin</a>
+        <a href="/vacancies?stack=backend" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">PHP / Laravel</a>
+        <a href="/vacancies?stack=devops" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">DevOps / Kubernetes</a>
+        <a href="/vacancies?stack=qa" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">QA Automation</a>
+        <a href="/vacancies?stack=design" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">Product Design / UI/UX</a>
+        <a href="/vacancies?stack=analytics" class="px-3 py-1.5 rounded-lg bg-[#102503] hover:bg-[#183805] border border-[#1e3d08] text-xs text-[#d4e3c8] hover:text-white transition-colors">Data & Analytics</a>
       </div>
     </div>
 
@@ -175,63 +405,11 @@ const techStacks = [
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <a
-          href={`https://chatgpt.com/?q=${aiPrompt}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-full border border-[#28520d] bg-transparent px-[14px] py-[6px] text-xs text-[#d4e3c8] hover:border-[#9fe870] hover:bg-[#142e04] hover:text-white transition-all"
-        >
-          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="currentColor">
-            <path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zm-9.02 12.61a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.79.79 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.53-3.01l.14.08 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.86L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.67zm2.01-3.02l-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.79.79 0 0 0-.39.68zm1.1-2.37l2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z" />
-          </svg>
-          <span>ChatGPT</span>
-        </a>
-        <a
-          href={`https://claude.ai/new?q=${aiPrompt}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-full border border-[#28520d] bg-transparent px-[14px] py-[6px] text-xs text-[#d4e3c8] hover:border-[#9fe870] hover:bg-[#142e04] hover:text-white transition-all"
-        >
-          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="#D97757">
-            <path d="M12 2L14.2 8.2L20.5 6.5L16.2 11.5L22 14.5L15.5 15.8L17.5 22L12 17.8L6.5 22L8.5 15.8L2 14.5L7.8 11.5L3.5 6.5L9.8 8.2L12 2Z" />
-          </svg>
-          <span>Claude</span>
-        </a>
-        <a
-          href={`https://www.perplexity.ai/search/new?q=${aiPrompt}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-full border border-[#28520d] bg-transparent px-[14px] py-[6px] text-xs text-[#d4e3c8] hover:border-[#9fe870] hover:bg-[#142e04] hover:text-white transition-all"
-        >
-          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="#22B8CF" stroke-width="2">
-            <path d="M12 3v18M4.5 7.5L12 12l7.5-4.5M4.5 16.5L12 12l7.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span>Perplexity</span>
-        </a>
-        <a
-          href={`https://gemini.google.com/app?q=${aiPrompt}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-full border border-[#28520d] bg-transparent px-[14px] py-[6px] text-xs text-[#d4e3c8] hover:border-[#9fe870] hover:bg-[#142e04] hover:text-white transition-all"
-        >
-          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="none">
-            <path d="M12 2C12 7.52 7.52 12 2 12C7.52 12 12 16.48 12 22C12 16.48 16.48 12 22 12C16.48 12 12 7.52 12 2Z" fill="#4285F4" />
-          </svg>
-          <span>Gemini</span>
-        </a>
-        <a
-          href={`https://ya.ru/?text=${aiPrompt}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-full border border-[#28520d] bg-transparent px-[14px] py-[6px] text-xs text-[#d4e3c8] hover:border-[#9fe870] hover:bg-[#142e04] hover:text-white transition-all"
-        >
-          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="none">
-            <circle cx="12" cy="12" r="10" fill="#6C4DFF" />
-            <path d="M12 6.5L7.5 16.5H9.8L12 11.2L14.2 16.5H16.5L12 6.5Z" fill="white" />
-          </svg>
-          <span>Алиса</span>
-        </a>
-
+        <a href={`https://chatgpt.com/?q=${aiPrompt}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-[#28520d] bg-transparent px-[14px] py-[6px] text-xs text-[#d4e3c8] hover:border-[#9fe870] hover:bg-[#142e04] hover:text-white transition-all">ChatGPT</a>
+        <a href={`https://claude.ai/new?q=${aiPrompt}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-[#28520d] bg-transparent px-[14px] py-[6px] text-xs text-[#d4e3c8] hover:border-[#9fe870] hover:bg-[#142e04] hover:text-white transition-all">Claude</a>
+        <a href={`https://www.perplexity.ai/search/new?q=${aiPrompt}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-[#28520d] bg-transparent px-[14px] py-[6px] text-xs text-[#d4e3c8] hover:border-[#9fe870] hover:bg-[#142e04] hover:text-white transition-all">Perplexity</a>
+        <a href={`https://gemini.google.com/app?q=${aiPrompt}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-[#28520d] bg-transparent px-[14px] py-[6px] text-xs text-[#d4e3c8] hover:border-[#9fe870] hover:bg-[#142e04] hover:text-white transition-all">Gemini</a>
+        <a href={`https://ya.ru/?text=${aiPrompt}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-[#28520d] bg-transparent px-[14px] py-[6px] text-xs text-[#d4e3c8] hover:border-[#9fe870] hover:bg-[#142e04] hover:text-white transition-all">Алиса</a>
         <button
           type="button"
           data-copy-prompt={rawPrompt}
@@ -243,14 +421,22 @@ const techStacks = [
       </div>
     </div>
 
-    <!-- 5. Нижняя полоса -->
-    <div class="pt-6 border-t border-[#1e3d08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#8da878]">
-      <p>© {currentYear} Jobyte. Все права защищены. · Made by IT, for IT</p>
+    <!-- Bottom Bar -->
+    <div class="pt-8 border-t border-[#1e3d08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#8da878]">
+      <p>© {currentYear} Jobyte (jobyte.ru). Все права защищены.</p>
       <div class="flex flex-wrap items-center gap-6">
         <a href="/vacancies" class="hover:text-white transition-colors">Оферта</a>
         <a href="/companies" class="hover:text-white transition-colors">Условия использования</a>
-        <a href="/resumes" class="hover:text-white transition-colors">Персональные данные (152-ФЗ)</a>
-        <a href="https://t.me/jobyte_ads" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Нашли ошибку?</a>
+        <a href="/resumes" class="hover:text-white transition-colors">Персональные данные</a>
+        <a href="mailto:hello@jobyte.ru" class="hover:text-white transition-colors">hello@jobyte.ru</a>
+        <a
+          href="https://t.me/jobyte_ads"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#9fe870] hover:text-white transition-colors font-medium"
+        >
+          Обратная связь →
+        </a>
       </div>
     </div>
   </div>
