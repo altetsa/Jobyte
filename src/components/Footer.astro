@@ -71,6 +71,55 @@ const aiPrompt = encodeURIComponent(
           <a href="https://max.ru" target="_blank" rel="noopener noreferrer" class="hover:text-[#9fe870] transition-colors">MAX</a>
           <a href="https://habr.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#9fe870] transition-colors">Habr</a>
         </div>
+
+        <!-- Что ИИ думает о Jobyte -->
+        <div class="pt-2">
+          <p class="text-xs text-[#7d9c66] mb-2.5">
+            Что ИИ думает о Jobyte
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <a
+              href={`https://ya.ru/?text=${aiPrompt}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center rounded-full border border-[#28520d] bg-transparent px-[14px] py-[6px] text-xs text-[#d4e3c8] hover:border-[#9fe870] hover:bg-[#142e04] hover:text-white transition-all"
+            >
+              Алиса
+            </a>
+            <a
+              href={`https://chatgpt.com/?q=${aiPrompt}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center rounded-full border border-[#28520d] bg-transparent px-[14px] py-[6px] text-xs text-[#d4e3c8] hover:border-[#9fe870] hover:bg-[#142e04] hover:text-white transition-all"
+            >
+              ChatGPT
+            </a>
+            <a
+              href={`https://claude.ai/new?q=${aiPrompt}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center rounded-full border border-[#28520d] bg-transparent px-[14px] py-[6px] text-xs text-[#d4e3c8] hover:border-[#9fe870] hover:bg-[#142e04] hover:text-white transition-all"
+            >
+              Claude
+            </a>
+            <a
+              href={`https://www.perplexity.ai/search/new?q=${aiPrompt}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center rounded-full border border-[#28520d] bg-transparent px-[14px] py-[6px] text-xs text-[#d4e3c8] hover:border-[#9fe870] hover:bg-[#142e04] hover:text-white transition-all"
+            >
+              Perplexity
+            </a>
+            <a
+              href={`https://gemini.google.com/app?q=${aiPrompt}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center rounded-full border border-[#28520d] bg-transparent px-[14px] py-[6px] text-xs text-[#d4e3c8] hover:border-[#9fe870] hover:bg-[#142e04] hover:text-white transition-all"
+            >
+              Gemini
+            </a>
+          </div>
+        </div>
       </div>
 
       <!-- Right: Digest Subscription Form -->
