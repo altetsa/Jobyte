@@ -1,8 +1,6 @@
 ---
-import '../../css/jobyte-site.webflow.shared.min.css';
-import '../../css/jobyte-site.webflow.min.css';
 import '../styles/globals.css';
-import { Footer as WebflowFooter } from '../../webflow/Footer.jsx';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title?: string;
@@ -32,6 +30,6 @@ const {
     <div class="flex-1">
       <slot />
     </div>
-    <WebflowFooter client:load />
+    <Footer />
   </body>
 </html>
