@@ -1,5 +1,6 @@
 ---
 import '../styles/globals.css';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title?: string;
@@ -25,7 +26,10 @@ const {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5" />
     <link rel="shortcut icon" href="/favicon.ico?v=5" />
   </head>
-  <body class="antialiased min-h-screen bg-[#f2f5f4] text-[#163300]">
-    <slot />
+  <body class="antialiased min-h-screen flex flex-col bg-[#f2f5f4] text-[#163300]">
+    <div class="flex-1">
+      <slot />
+    </div>
+    <Footer />
   </body>
 </html>

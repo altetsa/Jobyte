@@ -1,0 +1,153 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-[#163300] text-[#f2f5f4] border-t border-[#284d0e] mt-16">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+      <!-- Brand & Description -->
+      <div class="lg:col-span-4 space-y-4">
+        <a href="/" class="inline-flex items-center gap-2.5 group">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#9fe870] text-[#163300] font-bold text-lg">
+            J
+          </span>
+          <span class="text-xl font-bold tracking-tight text-white group-hover:text-[#9fe870] transition-colors">
+            Jobyte
+          </span>
+        </a>
+        <p class="text-sm text-[#b7cca6] leading-relaxed max-w-sm">
+          Эксклюзивная подборка закрытых вакансий в топовых IT-компаниях, проверенные менторы, рекрутеры и инструменты для роста карьеры.
+        </p>
+        <div class="flex items-center gap-3 pt-2">
+          <a
+            href="https://t.me/jobyte"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#224708] hover:bg-[#2d5c0b] text-xs font-medium text-[#9fe870] border border-[#326310] transition-colors"
+          >
+            Telegram
+          </a>
+          <a
+            href="/vacancies"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#9fe870] hover:bg-[#8cd95b] text-xs font-semibold text-[#163300] transition-colors"
+          >
+            Смотреть вакансии
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 1: Разделы -->
+      <div class="lg:col-span-2">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-[#9fe870] mb-4">
+          Разделы
+        </h3>
+        <ul class="space-y-2.5 text-sm">
+          <li>
+            <a href="/vacancies" class="text-[#d4e3c8] hover:text-white transition-colors">
+              Вакансии
+            </a>
+          </li>
+          <li>
+            <a href="/companies" class="text-[#d4e3c8] hover:text-white transition-colors">
+              Компании
+            </a>
+          </li>
+          <li>
+            <a href="/mentors" class="text-[#d4e3c8] hover:text-white transition-colors">
+              Менторы
+            </a>
+          </li>
+          <li>
+            <a href="/recruiters" class="text-[#d4e3c8] hover:text-white transition-colors">
+              Рекрутеры
+            </a>
+          </li>
+          <li>
+            <a href="/resumes" class="text-[#d4e3c8] hover:text-white transition-colors">
+              Резюме
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 2: Направления -->
+      <div class="lg:col-span-3">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-[#9fe870] mb-4">
+          Направления
+        </h3>
+        <ul class="space-y-2.5 text-sm">
+          <li>
+            <a href="/vacancies" class="text-[#d4e3c8] hover:text-white transition-colors">
+              Backend и Frontend разработка
+            </a>
+          </li>
+          <li>
+            <a href="/vacancies" class="text-[#d4e3c8] hover:text-white transition-colors">
+              Продуктовый дизайн и UX/UI
+            </a>
+          </li>
+          <li>
+            <a href="/vacancies" class="text-[#d4e3c8] hover:text-white transition-colors">
+              Аналитика и Data Science
+            </a>
+          </li>
+          <li>
+            <a href="/vacancies" class="text-[#d4e3c8] hover:text-white transition-colors">
+              QA, DevOps и инфраструктура
+            </a>
+          </li>
+          <li>
+            <a href="/vacancies" class="text-[#d4e3c8] hover:text-white transition-colors">
+              Маркетинг, Sales и HR
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Возможности -->
+      <div class="lg:col-span-3">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-[#9fe870] mb-4">
+          Для карьеры и найма
+        </h3>
+        <ul class="space-y-2.5 text-sm">
+          <li>
+            <a href="/vacancies" class="text-[#d4e3c8] hover:text-white transition-colors">
+              Прямые контакты нанимающих
+            </a>
+          </li>
+          <li>
+            <a href="/mentors" class="text-[#d4e3c8] hover:text-white transition-colors">
+              Карьерные консультации
+            </a>
+          </li>
+          <li>
+            <a href="/recruiters" class="text-[#d4e3c8] hover:text-white transition-colors">
+              Размещение вакансий
+            </a>
+          </li>
+          <li>
+            <a href="/companies" class="text-[#d4e3c8] hover:text-white transition-colors">
+              Каталог IT-компаний
+            </a>
+          </li>
+          <li>
+            <a href="/resumes" class="text-[#d4e3c8] hover:text-white transition-colors">
+              База резюме
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="mt-12 pt-8 border-t border-[#284d0e] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9cb589]">
+      <p>© {currentYear} Jobyte. Все права защищены.</p>
+      <div class="flex flex-wrap items-center gap-6">
+        <a href="/vacancies" class="hover:text-white transition-colors">Вакансии</a>
+        <a href="/companies" class="hover:text-white transition-colors">Компании</a>
+        <a href="/mentors" class="hover:text-white transition-colors">Менторы</a>
+        <a href="/recruiters" class="hover:text-white transition-colors">Рекрутеры</a>
+      </div>
+    </div>
+  </div>
+</footer>
