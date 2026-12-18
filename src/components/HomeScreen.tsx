@@ -22,8 +22,8 @@ export default function HomeScreen() {
   }
 
   return (
-    <div className="w-full bg-[#f2f5f4] text-[#163300] flex flex-col selection:bg-[#9fe870] selection:text-[#163300]">
-      <div className="w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 pt-3 sm:pt-4 pb-10 sm:pb-14 flex flex-col gap-6 sm:gap-8 lg:gap-10">
+    <div className="w-full min-h-screen bg-[#f2f5f4] text-[#163300] flex flex-col justify-between selection:bg-[#9fe870] selection:text-[#163300]">
+      <div className="w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto flex-1 flex flex-col justify-between px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 pt-3 sm:pt-4 pb-6 sm:pb-8">
         <Header
           activePage="home"
           onOpenMenu={() => setIsNavOpen(true)}
