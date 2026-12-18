@@ -47,7 +47,7 @@ export const Hero: React.FC = () => {
               <img
                 src="/assets/a29dd.svg"
                 alt="X5 Group"
-                className="w-[16px] sm:w-[20px] lg:w-[24px] h-auto object-contain block"
+                className="w-[24px] sm:w-[30px] lg:w-[36px] h-auto object-contain block"
               />
             </div>
 
