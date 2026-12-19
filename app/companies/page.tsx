@@ -1,6 +1,7 @@
 "use client"
 
-import React, { useState, useMemo } from "react"
+import React, { useState, useMemo, useEffect } from "react"
+import { supabase } from "@/lib/supabase"
 import { useRouter } from "@/src/lib/next-navigation"
 import Link from "@/src/lib/next-link"
 import { Header } from "../components/Header"
@@ -81,19 +82,88 @@ export default function CompaniesPage() {
   const router = useRouter()
   const { cardRef, gridRef, cardWidthStyle } = useCardWidth()
   const [searchQuery, setSearchQuery] = useState("")
-  const [selectedIndustry, setSelectedIndustry] = useState<string>("all")
-  const [selectedSize, setSelectedSize] = useState<string>("all")
-  const [selectedFormat, setSelectedFormat] = useState<string>("all")
+  const [selectedIndustries, setSelectedIndustries] = useState<string[]>([])
+  const [selectedSizes, setSelectedSizes] = useState<string[]>([])
+  const [selectedFormats, setSelectedFormats] = useState<string[]>([])
+  const [selectedCountries, setSelectedCountries] = useState<string[]>([])
   const [onlyAccredited, setOnlyAccredited] = useState<boolean>(false)
   const [sortBy, setSortBy] = useState<"vacancies" | "rating" | "reviews">("vacancies")
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false)
   const [isNavOpen, setIsNavOpen] = useState(false)
+  const [companies, setCompanies] = useState<Company[]>(COMPANIES_DATA)
+
+  useEffect(() => {
+    let cancelled = false
+    async function loadCompanies() {
+      const { data, error } = await supabase
+        .from("companies")
+        .select("*")
+        .order("open_vacancies_count", { ascending: false, nullsFirst: false })
+        .limit(1000)
+
+      if (error || !data || data.length === 0 || cancelled) return
+
+      const mapped: Company[] = data.map((row: any) => ({
+        id: row.id || row.slug,
+        slug: row.slug || row.id,
+        name: row.name || row.slug,
+        logo: row.logo_url || "/assets/logos/default.svg",
+        industry: row.industry || "IT & Digital",
+        industryCategory: "bigtech",
+        size: "medium",
+        sizeLabel: row.company_size || "IT-компания",
+        location: row.city || row.country || "Удалённо / РФ",
+        locations: [row.city || row.country || "Удалённо"],
+        format: "hybrid",
+        formatLabel: "Гибрид / Удалёнка",
+        description: row.description || "",
+        fullDescription: row.description || "",
+        rating: Number(row.rating) || 4.5,
+        reviewsCount: Number(row.reviews_count) || 0,
+        openVacanciesCount: Number(row.open_vacancies_count) || 0,
+        isAccredited: row.is_accredited ?? true,
+        benefits: Array.isArray(row.benefits) ? row.benefits : [],
+        stack: Array.isArray(row.stack) ? row.stack : [],
+        website: row.website || "",
+        telegram: row.telegram_url || undefined,
+      }))
+      if (!cancelled) setCompanies(mapped)
+    }
+    loadCompanies()
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const activeFilterChips = useMemo(() => {
+    const chips: Array<{ id: string; category: string; label: string; onRemove: () => void }> = []
+    selectedIndustries.forEach((ind) => {
+      chips.push({ id: `ind-${ind}`, category: "Индустрия", label: ind, onRemove: () => setSelectedIndustries((p) => p.filter((x) => x !== ind)) })
+    })
+    selectedSizes.forEach((sz) => {
+      chips.push({ id: `size-${sz}`, category: "Размер", label: sz, onRemove: () => setSelectedSizes((p) => p.filter((x) => x !== sz)) })
+    })
+    selectedFormats.forEach((fmt) => {
+      chips.push({ id: `fmt-${fmt}`, category: "Формат", label: fmt, onRemove: () => setSelectedFormats((p) => p.filter((x) => x !== fmt)) })
+    })
+    selectedCountries.forEach((cnt) => {
+      chips.push({ id: `cnt-${cnt}`, category: "Страна / Релокация", label: cnt, onRemove: () => setSelectedCountries((p) => p.filter((x) => x !== cnt)) })
+    })
+    if (onlyAccredited) {
+      chips.push({ id: "accredited", category: "Статус", label: "IT-аккредитация", onRemove: () => setOnlyAccredited(false) })
+    }
+    if (searchQuery.trim() !== "") {
+      chips.push({ id: "search", category: "Поиск", label: searchQuery.trim(), onRemove: () => setSearchQuery("") })
+    }
+    return chips
+  }, [selectedIndustries, selectedSizes, selectedFormats, selectedCountries, onlyAccredited, searchQuery])
 
   const hasActiveFilters =
     searchQuery !== "" ||
-    selectedIndustry !== "all" ||
-    selectedSize !== "all" ||
-    selectedFormat !== "all" ||
+    selectedIndustries.length > 0 ||
+    selectedSizes.length > 0 ||
+    selectedFormats.length > 0 ||
+    selectedCountries.length > 0 ||
     onlyAccredited
 
   const handleResetFilters = () => {
@@ -107,18 +177,29 @@ export default function CompaniesPage() {
 
   // Filter & Sort Logic
   const filteredCompanies = useMemo(() => {
-    return COMPANIES_DATA.filter((comp) => {
+    return companies.filter((comp) => {
       // Industry
-      if (selectedIndustry !== "all" && comp.industryCategory !== selectedIndustry) {
+      if (selectedIndustries.length > 0 && !selectedIndustries.includes(comp.industryCategory)) {
         return false
       }
       // Size
-      if (selectedSize !== "all" && comp.size !== selectedSize) {
+      if (selectedSizes.length > 0 && !selectedSizes.includes(comp.size)) {
         return false
       }
       // Format
-      if (selectedFormat !== "all" && comp.format !== selectedFormat) {
+      if (selectedFormats.length > 0 && !selectedFormats.includes(comp.format)) {
         return false
+      }
+      // Country / Relocation
+      if (selectedCountries.length > 0) {
+        const matchCountry = selectedCountries.some((c) => {
+          if (c === "Релокация") return comp.format === "relocation" || comp.location.toLowerCase().includes("релокац")
+          if (c === "Россия") return comp.location.toLowerCase().includes("москва") || comp.location.toLowerCase().includes("спб") || comp.location.toLowerCase().includes("рф") || comp.location.toLowerCase().includes("россия")
+          if (c === "Казахстан") return comp.location.toLowerCase().includes("алматы") || comp.location.toLowerCase().includes("астана") || comp.location.toLowerCase().includes("казахстан")
+          if (c === "Европа") return comp.location.toLowerCase().includes("европ") || comp.location.toLowerCase().includes("мир") || comp.location.toLowerCase().includes("прага") || comp.location.toLowerCase().includes("амстердам")
+          return comp.location.toLowerCase().includes(c.toLowerCase())
+        })
+        if (!matchCountry) return false
       }
       // Accredited
       if (onlyAccredited && !comp.isAccredited) {
@@ -140,20 +221,20 @@ export default function CompaniesPage() {
       if (sortBy === "reviews") return b.reviewsCount - a.reviewsCount
       return 0
     })
-  }, [selectedIndustry, selectedSize, selectedFormat, onlyAccredited, searchQuery, sortBy])
+  }, [selectedIndustries, selectedSizes, selectedFormats, selectedCountries, onlyAccredited, searchQuery, sortBy])
 
   // Count helpers
   const countByIndustry = (ind: string) => {
-    if (ind === "all") return COMPANIES_DATA.length
-    return COMPANIES_DATA.filter((c) => c.industryCategory === ind).length
+    if (ind === "all") return companies.length
+    return companies.filter((c) => c.industryCategory === ind).length
   }
   const countBySize = (sz: string) => {
-    if (sz === "all") return COMPANIES_DATA.length
-    return COMPANIES_DATA.filter((c) => c.size === sz).length
+    if (sz === "all") return companies.length
+    return companies.filter((c) => c.size === sz).length
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#f6f6f6] text-[#163300] relative overflow-x-hidden flex flex-col selection:bg-[#9fe870] selection:text-[#163300]">
+    <div className="min-h-screen w-full bg-[#f6f6f6] text-[#163300] relative overflow-x-clip flex flex-col selection:bg-[#9fe870] selection:text-[#163300]">
 
       {/* Main Wide Container */}
       <div className="relative z-10 w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 pt-3 sm:pt-4 pb-20 flex flex-col gap-6 sm:gap-8">
@@ -270,7 +351,6 @@ export default function CompaniesPage() {
               <span className="text-xs font-bold text-[#163300]">Индустрия</span>
               <div className="flex flex-wrap gap-1.5">
                 {[
-                  { id: "all", label: "Все сферы" },
                   { id: "bigtech", label: "BigTech экосистемы" },
                   { id: "fintech", label: "FinTech & Банкинг" },
                   { id: "ecom", label: "E-Commerce" },
@@ -280,8 +360,8 @@ export default function CompaniesPage() {
                     key={item.id}
                     label={item.label}
                     count={countByIndustry(item.id)}
-                    isActive={selectedIndustry === item.id}
-                    onClick={() => setSelectedIndustry(item.id)}
+                    isActive={selectedIndustries.includes(item.id)}
+                    onClick={() => setSelectedIndustries((p) => p.includes(item.id) ? p.filter((x) => x !== item.id) : [...p, item.id])}
                   />
                 ))}
               </div>
@@ -292,7 +372,6 @@ export default function CompaniesPage() {
               <span className="text-xs font-bold text-[#163300]">Размер компании</span>
               <div className="flex flex-wrap gap-1.5">
                 {[
-                  { id: "all", label: "Все" },
                   { id: "medium", label: "1 000+ чел." },
                   { id: "corp", label: "5 000+ чел." },
                   { id: "bigtech", label: "10 000+ чел." },
@@ -301,8 +380,8 @@ export default function CompaniesPage() {
                     key={item.id}
                     label={item.label}
                     count={countBySize(item.id)}
-                    isActive={selectedSize === item.id}
-                    onClick={() => setSelectedSize(item.id)}
+                    isActive={selectedSizes.includes(item.id)}
+                    onClick={() => setSelectedSizes((p) => p.includes(item.id) ? p.filter((x) => x !== item.id) : [...p, item.id])}
                   />
                 ))}
               </div>
@@ -313,7 +392,6 @@ export default function CompaniesPage() {
               <span className="text-xs font-bold text-[#163300]">Формат работы</span>
               <div className="flex flex-wrap gap-1.5">
                 {[
-                  { id: "all", label: "Любой" },
                   { id: "remote", label: "Удаленно" },
                   { id: "hybrid", label: "Гибрид" },
                   { id: "relocation", label: "Релокация" },
@@ -322,14 +400,34 @@ export default function CompaniesPage() {
                   <FilterTagPill
                     key={item.id}
                     label={item.label}
-                    isActive={selectedFormat === item.id}
-                    onClick={() => setSelectedFormat(item.id)}
+                    isActive={selectedFormats.includes(item.id)}
+                    onClick={() => setSelectedFormats((p) => p.includes(item.id) ? p.filter((x) => x !== item.id) : [...p, item.id])}
                   />
                 ))}
               </div>
             </div>
 
-            {/* 4. Аккредитация */}
+            {/* 4. Страна / Релокация */}
+            <div className="flex flex-col gap-2.5 pt-3 border-t border-black/[0.06]">
+              <span className="text-xs font-bold text-[#163300]">Страна и релокация</span>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  { id: "Россия", label: "Россия" },
+                  { id: "Казахстан", label: "Казахстан" },
+                  { id: "Европа", label: "Европа / Мир" },
+                  { id: "Релокация", label: "С релокацией" },
+                ].map((item) => (
+                  <FilterTagPill
+                    key={item.id}
+                    label={item.label}
+                    isActive={selectedCountries.includes(item.id)}
+                    onClick={() => setSelectedCountries((p) => p.includes(item.id) ? p.filter((x) => x !== item.id) : [...p, item.id])}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* 5. Аккредитация */}
             <div className="pt-3 border-t border-black/[0.06]">
               <label
                 onClick={() => setOnlyAccredited(!onlyAccredited)}
@@ -351,6 +449,63 @@ export default function CompaniesPage() {
 
           {/* ================= RIGHT MAIN AREA: COMPANIES GRID (STRICTLY 4 IN A ROW) ================= */}
           <main className="flex-1 min-w-0 w-full flex flex-col gap-4">
+            {/* Active Filters Bar */}
+            {activeFilterChips.length > 0 && (
+              <div className="w-full h-14 min-h-14 bg-white rounded-2xl border border-black/[0.08] shadow-xs px-3 sm:px-4 flex items-center justify-between gap-2.5 sm:gap-3 animate-in fade-in-50 duration-200">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#163300] shrink-0">
+                  <SlidersHorizontal className="size-4 text-[#163300]" />
+                  <span className="hidden md:inline">Фильтры:</span>
+                  <span className="size-5 rounded-full bg-[#163300] text-[#9fe870] text-[11px] font-bold flex items-center justify-center">
+                    {activeFilterChips.length}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden flex-1 min-w-0 py-1">
+                  {activeFilterChips.map((chip) => (
+                    <span
+                      key={chip.id}
+                      className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-[#f4f7f5] hover:bg-[#ebf0ec] text-[#163300] text-xs font-medium border border-black/[0.06] shrink-0 transition-colors"
+                    >
+                      <span className="text-[#868685] text-[11px] font-normal hidden lg:inline">
+                        {chip.category}:
+                      </span>
+                      <span className="font-semibold text-[#163300]">{chip.label}</span>
+                      <button
+                        type="button"
+                        onClick={chip.onRemove}
+                        className="size-4 rounded-full flex items-center justify-center text-[#868685] hover:text-[#163300] hover:bg-black/10 transition-colors ml-0.5 cursor-pointer"
+                        title={`Удалить ${chip.label}`}
+                      >
+                        <X className="size-3 stroke-[2.5]" />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2.5 sm:gap-3 shrink-0 pl-2.5 sm:pl-3 border-l border-black/[0.08]">
+                  <span className="text-xs text-[#868685] hidden xl:inline font-medium">
+                    Найдено: <strong className="text-[#163300]">{filteredCompanies.length}</strong>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedIndustries([])
+                      setSelectedSizes([])
+                      setSelectedFormats([])
+                      setSelectedCountries([])
+                      setOnlyAccredited(false)
+                      setSearchQuery("")
+                    }}
+                    className="text-xs font-semibold text-[#868685] hover:text-[#163300] transition-colors cursor-pointer inline-flex items-center gap-1.5 py-1 px-1.5 rounded-lg hover:bg-black/5"
+                    title="Сбросить все выбранные фильтры"
+                  >
+                    <RotateCcw className="size-3" />
+                    <span className="hidden sm:inline">Сбросить все</span>
+                    <span className="sm:hidden">Сбросить</span>
+                  </button>
+                </div>
+              </div>
+            )}
             <div
               ref={gridRef}
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-4"
@@ -362,62 +517,46 @@ export default function CompaniesPage() {
                   onClick={() => router.push(`/companies/${company.id}`)}
                   className="bg-white rounded-3xl p-5 border border-black/[0.08] shadow-xs hover:shadow-md hover:border-[#163300]/30 transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer group"
                 >
-                  {/* Top: Logo & Name */}
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="size-14 rounded-2xl overflow-hidden shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
-                        <CompanyLogo company={company.name} />
-                      </div>
-                      <div className="flex flex-col min-w-0">
-                        <h3 className="font-bold text-base text-[#163300] truncate group-hover:underline">
-                          {company.name}
-                        </h3>
-                        <span className="text-xs text-[#868685] truncate">
-                          {company.sizeLabel}
-                        </span>
-                        {company.isAccredited && (
-                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-md inline-block w-fit mt-0.5">
-                            IT-аккредитация
-                          </span>
-                        )}
-                      </div>
+                  {/* Centered Company Logo (2x smaller) */}
+                  <div className="size-10 sm:size-12 mx-auto rounded-xl overflow-hidden bg-[#f2f5f4] border border-black/[0.06] relative flex items-center justify-center group-hover:scale-105 transition-transform duration-300 shrink-0">
+                    <div className="w-full h-full">
+                      <CompanyLogo company={company.name} />
                     </div>
+                  </div>
 
-                    <div className="flex items-center gap-1 bg-[#163300]/[0.06] px-2 py-1 rounded-xl shrink-0">
-                      <Star className="size-3.5 fill-[#163300] text-[#163300]" />
-                      <span className="text-xs font-bold text-[#163300]">
-                        {company.rating}
+                  {/* Centered Name & Tags */}
+                  <div className="flex flex-col items-center text-center gap-2">
+                    <h3 className="font-semibold text-lg sm:text-xl text-[#163300] group-hover:underline">
+                      {company.name}
+                    </h3>
+
+                    <div className="flex items-center justify-center gap-1.5 flex-wrap">
+                      <span className="text-xs font-medium px-2.5 py-1 rounded-lg bg-[#f8f7f1] text-[#163300] border border-black/[0.06]">
+                        {company.sizeLabel}
+                      </span>
+                      <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#f8f7f1] text-[#163300] border border-black/[0.06] inline-flex items-center gap-1">
+                        <Star className="size-3 fill-[#163300] text-[#163300]" />
+                        <span>{company.rating}</span>
+                      </span>
+                      <span className="text-xs font-medium px-2 py-1 rounded-lg bg-[#f8f7f1] text-[#163300] border border-black/[0.06] inline-flex items-center gap-1">
+                        <MapPin className="size-3 text-[#163300]/60" />
+                        <span>{company.location.split(",")[0].trim()}</span>
                       </span>
                     </div>
                   </div>
 
-                  {/* Middle: Description & Stack */}
-                  <div className="flex flex-col gap-2.5">
-                    <p className="text-xs text-[#163300]/80 line-clamp-2 leading-relaxed">
-                      {company.description}
-                    </p>
+                  <div className="border-t border-black/[0.08]" />
 
-                    <div className="flex items-center gap-1.5 text-xs text-[#868685]">
-                      <MapPin className="size-3.5 shrink-0 text-[#163300]/60" />
-                      <span className="truncate">{company.location}</span>
-                    </div>
+                  {/* Description */}
+                  <p className="text-xs text-[#737373] text-center line-clamp-3 leading-relaxed">
+                    {company.description}
+                  </p>
 
-                    {/* Stack tags */}
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {company.stack.slice(0, 3).map((stk, idx) => (
-                        <span
-                          key={idx}
-                          className="text-[11px] bg-black/[0.04] text-[#163300] px-2 py-0.5 rounded-lg font-medium"
-                        >
-                          {stk}
-                        </span>
-                      ))}
-                      {company.stack.length > 3 && (
-                        <span className="text-[11px] text-[#868685] px-1 py-0.5 font-medium">
-                          +{company.stack.length - 3}
-                        </span>
-                      )}
-                    </div>
+                  {/* Action Button */}
+                  <div className="mt-auto pt-1">
+                    <span className="w-full h-10 rounded-xl bg-[#9fe870] group-hover:bg-[#8fd95f] text-[#163300] text-xs font-semibold flex items-center justify-center transition-colors">
+                      Смотреть компанию
+                    </span>
                   </div>
 
                   {/* Bottom: Vacancies count & Button */}
